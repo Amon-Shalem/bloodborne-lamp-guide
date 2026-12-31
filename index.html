@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>血源詛咒提燈攻略</title>
+<meta name="claude:search" content="血源詛咒（Bloodborne）非官方中文攻略網站。左側選單預設依推薦遊玩順序分段，也可切換成依獵人夢境的墓碑分類，點開後列出各提燈（存檔點），每盞燈標出附近的 NPC、支線步驟、首領與重要收集品（標明交給 NPC、關鍵道具或可使用），並附原創的世界路線示意圖。每盞燈都有路線圖，畫出到下一盞燈的步驟（捷徑、電梯、梯子、NPC、收集品），並有「燈與燈之間的路線」總覽頁，照推薦遊玩順序排列，在會斷支線的路段標出「先做完再過」；另有「最佳 NPC 選擇路線」頁，依事件節點（擊敗神父、阿梅利亞、羅姆等）分段列出每個 NPC 最好的選擇、地點與獎勵，過了節點就做不到；以及 NPC 支線一覽頁，逐條列出步驟、分歧選擇、各自結局與獎勵，並標出各攻略網站說法不一之處。收集品包含卡雷爾符文、血石塊與狂人智慧的位置，每個收集品旁有「看圖」按鈕，連到 Fextralife 英文 wiki 的物品頁看遊戲內圖片，另有容易錯過的時機清單與聖杯地牢頁（金杯系統、深度與儀式材料、什麼時候進去、用代碼進別人地牢的注意事項、玩家分享的好東西地牢代碼（分 PS4 官方伺服器和 PC／shadPS4 模擬器用的 The Hunter's Dream 伺服器兩區）、固定金杯的取得順序表），「全獎盃收集」頁（40 個獎盃用遊戲繁中名稱，可勾選，含本篇 26 把武器、9 樣獵人道具、DLC 16 把武器的子清單和三個結局怎麼拿），以及「武器強化與攻擊力」頁（鋸肉刀、獵人斧、教會石槌、路德維希聖劍 +0 到 +10 的攻擊力折線圖與補正表、各級強化材料的取得和購買方式）。另有「3D 區域地圖」頁，用可旋轉、縮放的簡化方塊模型示意各區高低層次與路線，點提燈可跳頁；地圖上也用彩色菱形標出各區的收集品與首領掉落，可開關。每盞燈頁頂有「下一步」提示。深色夜晚配色，像一本可點選的地區手冊或互動地圖攻略。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141118;--panel:#1d1922;--line:#34303c;--ink:#ebe5d8;--dim:#a79fae;--red:#c8233f;--red2:#ff5a72;--moon:#9fb0c8;--stone:#2a2531}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:var(--red2)}
+button{font:inherit;color:inherit}
+.scrim{display:none}
+:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100%}
+aside{background:#0e0c11;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px 40px}
+.brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;line-height:1.15;margin:4px 6px 4px}
+.brand small{display:block;font:500 13px/1.4 "Noto Sans TC",sans-serif;color:var(--dim);margin-top:4px}
+#q{width:100%;font-size:16px;padding:10px 12px;margin:14px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.nav-top button,.lamp{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:9px 10px;min-height:44px;cursor:pointer}
+.nav-top button{font-weight:700}
+.nav-top button:hover,.lamp:hover{background:var(--stone)}
+.on{background:var(--red)!important;color:#fff}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:10px;min-height:44px;display:flex;align-items:center;gap:10px;font-family:"Noto Serif TC",serif;font-weight:600;font-size:17px;border-radius:6px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--stone)}
+summary svg{flex:none}
+summary .c{margin-left:auto;font:500 13px "Noto Sans TC",sans-serif;color:var(--dim)}
+details[open] summary .c{color:var(--ink)}
+.lamp{display:flex;gap:10px;align-items:baseline;padding-left:18px;font-size:15px}
+.lamp i{font-style:normal;color:var(--dim);font-size:13px;width:1.6em;flex:none}
+.lamp.on i{color:#fff}
+.lamp .e{display:block;font-size:12.5px;color:var(--dim);line-height:1.3}
+.lamp.on .e{color:#ffe1e6}
+.res{font-size:13px;color:var(--dim);padding:4px 10px}
+main{padding:0 clamp(16px,3.5vw,48px) 60px}
+.bar{display:none}
+.crumb{color:var(--dim);font-size:14px;padding-top:26px}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:8px 0 4px}
+.en{color:var(--moon);font-size:15px;margin:0 0 18px}
+.mapwrap{background:radial-gradient(120% 90% at 85% 0%,#2b2440 0%,#17131c 55%,#110e14 100%);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.mapwrap svg{display:block;width:100%;height:auto;max-height:56vh}
+.maphead{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;padding:10px 14px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+.key{display:flex;gap:14px;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key .dot{width:10px;height:10px;border-radius:50%;background:var(--moon)}
+.key .dash{width:22px;border-top:2px dashed #8b7fa0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+section.card.wide{grid-column:1/-1}
+h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+h2 b{font:500 13px "Noto Sans TC",sans-serif;color:var(--dim)}
+ul,ol{margin:0;padding-left:1.2em}
+li{margin:0 0 9px}
+li:last-child{margin-bottom:0}
+.nm{font-weight:700}
+.nm small,.sub{color:var(--dim);font-weight:400;font-size:13px}
+.none{color:var(--dim);margin:0}
+.boss{border-left:3px solid var(--red);padding-left:12px;margin:0 0 10px}
+.boss:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;background:var(--stone);color:var(--ink);margin-left:6px;vertical-align:2px}
+.tag.must{background:var(--red);color:#fff}
+.items{list-style:none;padding:0}
+.items li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
+.items input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--red)}
+.items li.got .nm{text-decoration:line-through;color:var(--dim)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;background:#120f15;color:var(--moon);cursor:pointer}
+.chip:hover{border-color:var(--red2);color:var(--ink)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.pn button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;max-width:48%}
+.pn button:hover{border-color:var(--red2)}
+.pn small{display:block;color:var(--dim);font-size:12.5px}
+.links a{display:inline-block;margin:0 14px 6px 0}
+.q{margin-bottom:22px}
+.q h3{font-family:"Noto Serif TC",serif;font-size:19px;margin:0 0 4px}
+.q p{margin:0 0 10px;color:var(--dim);font-size:14.5px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{position:relative;padding-left:36px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--stone);display:grid;place-items:center;font-size:13px}
+.it{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:99px;margin-left:6px;vertical-align:1px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.it-g{border-color:#b98a2e;color:#f0c46a}.it-k{border-color:#6d7fa0;color:var(--moon)}.it-u{border-color:#3f8a5c;color:#8fe0ab}.it-r{border-color:#7a4a8f;color:#d6a6ec}
+.legend{margin:12px 0 0;font-size:13px;color:var(--dim)}.legend .it{margin:0 4px 0 6px}
+.q h3 small{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--dim);font-weight:400}
+.q h4{font-size:14px;letter-spacing:.06em;color:var(--red2);margin:16px 0 6px}
+.miss{background:#2a1218;border-left:3px solid var(--red);border-radius:6px;padding:8px 12px;font-size:14.5px;margin:6px 0}
+.miss b,.src b{display:block;font-size:13px;color:var(--red2);margin-bottom:2px}
+.src{background:#1a1d26;border-left:3px solid var(--moon);border-radius:6px;padding:8px 12px;font-size:14px;margin-top:14px;color:var(--dim)}
+.src b{color:var(--moon)}
+.rw{list-style:none;padding:0;margin:0}.rw li{padding:3px 0;font-size:14.5px}.pl li{padding:6px 0}.pl .chip{margin-left:6px}
+.rw b{display:inline-block;min-width:64px;color:var(--dim);font-weight:500;margin-right:8px}
+.br{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.br>div{background:#151218;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.br p{margin:4px 0;color:var(--ink)}.br .bc{font-weight:600}.br .bo{color:var(--dim)}
+.br .good{border-color:#2f6a46}.br .bad{border-color:#6a2232}
+.bt{display:inline-block;font-size:12px;padding:0 8px;border-radius:99px;background:var(--stone)}
+.good .bt{background:#1f4a32;color:#bff0d0}.bad .bt{background:#5a1e2b;color:#ffd0d8}
+.qidx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.qidx a{font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--moon);text-decoration:none;background:#120f15}
+.qidx a:hover{border-color:var(--red2);color:var(--ink)}
+.q{scroll-margin-top:70px}
+.tbl{overflow-x:auto}small.both{color:#8fe07a}.upt{min-width:620px}.upt td,.upt th{text-align:center;padding:6px 5px}.upt td:first-child,.upt th:first-child{text-align:left;white-space:nowrap}.upt td.up{color:#8fe07a;font-weight:700}.upt td.jump{color:#ffe3a3;font-weight:700}code.glc{font:700 16px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#ffe3a3;background:#2a2412;border:1px solid #6b5a2e;border-radius:6px;padding:2px 7px;user-select:all;-webkit-user-select:all;white-space:nowrap}.tbl table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}.tbl th{color:var(--dim);font-weight:500;font-size:13px}.tbl small{color:var(--dim)}
+.warn{background:#2a1218;border:1px solid #5a1e2b;border-radius:10px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.end{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.end div{background:#120f15;border:1px solid var(--line);border-radius:10px;padding:14px}
+.end h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:18px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+footer p{margin:0 0 8px}
+@media(max-width:860px){
+.app{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;inset:0 auto 0 0;width:min(88vw,330px);z-index:20;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 40px #000}
+.open aside{transform:none}
+.bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;background:#0e0c11;border-bottom:1px solid var(--line);margin:0 calc(-1*clamp(16px,3.5vw,48px));padding:6px 16px}
+.bar button{background:var(--red);border:0;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer;color:#fff}
+.bar span{font-family:"Noto Serif TC",serif;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.open .scrim{display:block;position:fixed;inset:0;background:#0009;z-index:15}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+svg .ar{cursor:pointer}
+svg .lp{cursor:pointer}
+svg .lp:hover circle.b{stroke:#fff}
+.rt h2{display:flex;align-items:center;gap:10px}.rn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red,#c8233f);color:#fff;font-size:15px;flex:none}.rd{color:var(--dim);margin:4px 0 10px}.rl{list-style:none;padding:0;margin:0}.rl li{padding:12px 0;border-top:1px solid #3a3445}.rl li:first-child{border-top:0}.rh{margin-bottom:6px}.rh .chip{margin:0 6px 0 0}.chip.qn{background:#3a1622;border-color:#c8233f;color:#ffd0d8}.ra{margin:0 0 6px;font-weight:600}.rl p{margin:3px 0}.rl p b{display:inline-block;min-width:3.5em;margin-right:6px;color:var(--dim);font-weight:500}.rt2{border:1px dashed #8a6a2a;border-radius:8px;padding:6px 8px!important;margin-top:6px!important}.rt2 b{color:#e0b860!important}
+.rd2{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#18151d}.rd2.dash{border-style:dashed}.rhd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}.rhd .chip{margin:0}.arr{color:var(--red2);font-weight:700}.rst{font-size:12px;padding:2px 8px;border-radius:10px;margin-left:auto}.rst.ok{background:#1f3a2a;color:#9fe0b4}.rst.part{background:#3a2e14;color:#e0b860}.rsp{font-size:12px;padding:2px 8px;border-radius:10px;background:#2a2531;color:var(--dim)}.rpath{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid #4a3040;position:relative}.rs{position:relative;padding:5px 0 5px 12px;font-size:14px;line-height:1.55}.rs:before{content:'';position:absolute;left:-21px;top:11px;width:11px;height:11px;border-radius:50%;background:#6d6478;border:2px solid #141118}.rs.start:before,.rs.t-lamp:before{background:#ff5a72;width:15px;height:15px;left:-23px;top:9px;box-shadow:0 0 8px #ff5a72}.rs.t-boss:before{background:#c8233f}.rs.t-sc:before{background:#5fbf8a}.rs.t-up:before,.rs.t-ld:before{background:#6aa0e0}.rs.t-npc:before{background:#c49ae0}.rs.t-it:before{background:#e0b860}.rs.t-key:before{background:#e08a5f}.rs.t-lamp,.rs.start{font-weight:600}.rk{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-right:8px;vertical-align:1px;background:#2a2531;color:var(--dim)}.rk.lamp{background:#3a1622;color:#ffd0d8}.rk.boss{background:#4a1420;color:#ff9aa8}.rk.sc{background:#1f3a2a;color:#9fe0b4}.rk.up,.rk.ld{background:#1c2a40;color:#a8c8f0}.rk.npc{background:#2e2240;color:#d8b8f0}.rk.it{background:#3a2e14;color:#e8cc80}.rk.key{background:#3a2216;color:#f0b090}.rmiss{margin:8px 0 0;font-size:13px;color:#e0b860}.rmiss b{margin-right:6px}.rsrc{margin:4px 0 0;font-size:12px;color:var(--dim)}.rin{margin:10px 0 0;font-size:14px;color:var(--dim)}.rleg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.m3wrap{margin:6px 0 0}.m3box{position:relative;height:clamp(340px,64vh,640px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#2a2236,#141118 70%);touch-action:none;user-select:none;-webkit-user-select:none}
+.m3box canvas{display:block;width:100%;height:100%;cursor:grab}.m3box canvas:active{cursor:grabbing}
+.m3lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}.m3t{position:absolute;left:0;top:0;white-space:nowrap;font:600 13px/1.2 "Noto Sans TC",sans-serif}
+.m3t.lp,.m3t.ex{pointer-events:auto;border:1px solid #ff5a72;background:#2a1218e6;color:#ffe3e8;border-radius:99px;padding:6px 11px;cursor:pointer;min-height:32px}.m3t.lp.on{background:var(--red);color:#fff;box-shadow:0 0 14px #ff5a72}
+.m3t.ex{border-color:#6d6478;background:#1d1922e6;color:var(--ink);font-weight:500}.m3t.lm{color:#b9b0c4;font-weight:500;font-size:12px;text-shadow:0 1px 3px #000,0 0 6px #000}
+.m3t.itn{font-size:11px;color:#141118;border-radius:4px;padding:1px 5px;font-weight:700}.ilist b{color:#141118}
+.m3t.num{font-size:11px;color:#141118;background:#ebe5d8;border-radius:99px;min-width:18px;padding:1px 5px;text-align:center}.m3t.unc{font-size:15px;color:#141118;background:#e0a040;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.m3msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--dim)}
+.m3ctl{position:absolute;right:10px;top:10px;display:flex;gap:6px}.m3ctl button,.m3go{font:500 14px "Noto Sans TC",sans-serif;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:#1d1922e6;color:var(--ink);cursor:pointer}.m3go{background:var(--red);border-color:var(--red);color:#fff}
+.m3hint{font-size:13.5px;color:var(--dim);margin:8px 0}.m3info{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px;margin:0 0 10px}.m3info b,.alist b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;color:#141118;font-size:12px;margin-right:6px}
+.aleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--dim)}.aleg i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border-radius:50%}.aleg i.s-up{border-radius:2px}.aleg i.s-boss{transform:rotate(45deg);border-radius:2px}.aleg i.ln{width:22px;height:4px;border-radius:2px;background:#c8233f;vertical-align:3px}.aleg i.ln.dsh{background:repeating-linear-gradient(90deg,#9fb0c8 0 4px,transparent 4px 8px)}.aleg i.ln.unc{background:#e0a040}
+.alist{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:24px}.alist li{break-inside:avoid;padding:5px 0;font-size:14px}.ak{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-right:6px;background:#2a2531;color:var(--dim)}
+.m3tabs a.on{border-color:var(--red)}
+.m3t small{display:block;font-size:11px;font-weight:500;opacity:.85}.m3t.lp small{display:inline;margin-left:5px}.m3t.rl{font-size:11px;color:#ebe5d8;text-shadow:0 0 4px #000,0 0 4px #000;transform-origin:0 50%}
+.m3ctl{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px)}.m3ctl button.on{background:var(--red);border-color:var(--red);color:#fff}
+.hleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--dim);margin:0 0 8px}.hleg i{display:inline-block;width:120px;height:12px;border-radius:6px;background:linear-gradient(90deg,#24324f,#c98a4a)}
+@media(prefers-reduced-motion:reduce){.m3t{transition:none}}
+.msw{display:flex;gap:6px;margin:4px 0 12px}.msw button{flex:1;min-height:40px;font:500 13.5px "Noto Sans TC",sans-serif;border:1px solid var(--line);border-radius:8px;background:#120f15;color:var(--moon);cursor:pointer}
+.pno{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#3a1622;color:#ffd0d8;font:600 12px "Noto Sans TC",sans-serif;flex:none}
+.nextbox{border:2px solid #c9a24a;background:#2a2412;border-radius:10px;padding:12px 14px;margin:12px 0 16px;font-size:15px}.nextbox p{margin:0 0 6px}.nextbox .nxh{color:#ffe3a3;font-weight:700;font-size:17px}.nextbox ul{margin:6px 0 0;padding-left:20px}.nextbox li{margin:6px 0;line-height:1.55}.nextbox a{font-weight:600;white-space:nowrap}
+.rwarn{border:2px solid var(--red);background:#2a1218;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:14px}.rwarn p{margin:0 0 6px}.rwarn .rwh{color:#ffd0d8;font-weight:700;font-size:15px}.rwarn ul{margin:0 0 6px;padding-left:20px}.rwarn li{margin:2px 0}.rwarn a{font-weight:600}
+.opt{font:500 12px "Noto Sans TC",sans-serif;padding:2px 8px;border-radius:10px;background:#2a2531;color:var(--dim)}.pst h2{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.pcp{margin:0 0 8px;font-size:14px}.pst{scroll-margin-top:70px}
+a.wk{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--moon);text-decoration:none;white-space:nowrap;vertical-align:1px}a.wk:hover{background:rgba(255,255,255,.08)}.tg{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:9px;margin-left:4px;vertical-align:1px;color:#111}.tg-p{background:#cfd6e6}.tg-g{background:#d8b45a}.tg-s{background:#a9adb5}.tg-b{background:#b07a4f}.tdesc{color:var(--dim);font-size:13.5px}.tdet{margin-top:8px}.tdet summary{cursor:pointer;color:var(--moon);font-size:14px}.tsub{margin-top:8px}</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside id="side" aria-label="墓碑與提燈選單">
+  <div class="brand">血源詛咒<br>提燈攻略<small>依獵人夢境的墓碑 → 提燈整理</small></div>
+  <input id="q" type="search" placeholder="搜尋提燈、NPC、道具（中英皆可）" aria-label="搜尋">
+  <div class="nav-top" id="navtop">
+    <button data-go="dream">獵人夢境（據點與結局）</button>
+    <button data-go="quests">NPC 支線一覽</button>
+    <button data-go="route">最佳 NPC 選擇路線</button>
+    <button data-go="routes">燈與燈之間的路線</button>
+    <button data-go="maps3d">3D 區域地圖</button>
+    <button data-go="chalice">聖杯地牢</button>
+    <button data-go="upgrade">武器強化與攻擊力</button>
+    <button data-go="trophies">全獎盃收集</button>
+  </div>
+  <div id="tree"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main>
+  <div class="bar"><button id="menu" aria-controls="side" aria-expanded="false">選單</button><span id="bartitle">血源詛咒提燈攻略</span></div>
+  <div id="view"><p class="crumb">載入中…</p></div>
+  <footer>
+    <p>非官方玩家攻略，內容為依社群資料以自己的話整理的遊戲事實。地圖是原創的路線示意圖，只表示各提燈之間怎麼連接，不是實際地形比例；3D 區域地圖也是依攻略推估自己搭的示意模型，不是遊戲地形。中文名稱盡量對照官方中文版，並附英文原名方便對照其他攻略。</p>
+    <p>參考與交叉比對：<a href="https://dsmap.link/bloodborne/">dsmap.link 的 Bloodborne 3D 互動地圖</a>（只連結，未複製其圖資）、<a href="https://bloodborne.wiki.fextralife.com/Lamp">Bloodborne Fextralife Wiki</a>、<a href="https://bloodborne.fandom.com/wiki/Awakening_Headstone">Bloodborne Fandom Wiki</a>；NPC 支線另對照 <a href="https://www.gamerguides.com/bloodborne/guide/appendix/npc-quests/violas-daughter">GamerGuides</a>、<a href="https://game-checklists.com/bloodborne/all-questlines/">game-checklists</a>、<a href="https://www.thegamer.com/bloodborne-oedon-chapel-npc-survivor-guide/">TheGamer</a>、<a href="https://www.gamepressure.com/bloodborne/young-yharnam-girl-violas-daughter/z876fe">GamePressure</a>，說法不同的地方在支線頁標成「來源說法不一」。聖杯地牢只有簡介頁，沒有逐層攻略。勾選的「已取得」只存在你這台裝置的瀏覽器裡。</p>
+  </footer>
+</main>
+</div>
+<script>
+{
+/* ---------- data ---------- */
+const DS='https://dsmap.link/bloodborne/', FX='https://bloodborne.wiki.fextralife.com/';
+const HS=[
+ {id:'yh',n:'雅南墓碑',e:'Yharnam Headstone',l:['sick','cy','gb','tomb','cw','gc','ucw','lfg','aod','oy','cgc','gdb']},
+ {id:'fr',n:'邊境墓碑',e:'Frontier Headstone',l:['hcl','wa','fw','fg','byr','ml']},
+ {id:'un',n:'未見墓碑',e:'Unseen Headstone',l:['yv','yc','ap','hg','fcc','ls','vqc','aow']},
+ {id:'nm',n:'噩夢墓碑',e:'Nightmare Headstone',l:['lb','lb2','nf','ac','nom','mlb','mlm','wnl']},
+ {id:'dlc',n:'獵人的夢魘（DLC）',e:'The Old Hunters',l:['hn','nc','ucp','ngc','rh','lwg','act','fh','lh','coast']}
+];
+/* L: id: [zh, en, area key, x, y, how, npc[[name,desc]], quest[], boss[[name,desc,must]], item[[name,desc]]] */
+const L={
+sick:["一樓病房","1st Floor Sickroom","central",70,500,"遊戲起點，約瑟夫卡診所一樓。第一次醒來時房裡有隻野獸，沒武器打不贏，被殺回獵人夢境拿武器後再回來就好。",[["約瑟夫卡","Iosefka","二樓上鎖的門後。先去過獵人夢境再回來敲門，她不開門，但會給你輸血液。"]],["去過獵人夢境後回來敲二樓的門，拿「約瑟夫卡的輸血液」。","通過禁忌森林後，可從森林那頭的小路與梯子繞到診所後方，爬上屋頂從窗戶進入二樓。這時診所裡的「約瑟夫卡」是冒牌貨，被你送來避難的倖存者會被改造成天庭使者模樣的怪物。","血月（擊敗羅姆）前與冒牌約瑟夫卡開戰，會掉落亞丹蠕動符文；血月後她躺在手術台上不反擊，殺死她會得到「三分之一的臍帶」。兩者只能拿一個。"],[],[["該隱赫斯特召喚信","Cainhurst Summons","從後門進入二樓後，走廊右轉的主房間內。前往該隱赫斯特城堡的必要道具。"],["約瑟夫卡的輸血液","Iosefka's Blood Vial","約瑟夫卡隔著門給你。"],["三分之一的臍帶","One Third of Umbilical Cord","血月後殺死手術台上的冒牌約瑟夫卡取得（與亞丹蠕動符文二選一）。"],["聖餐符文","Communion","約瑟夫卡診所內，從禁忌森林後門進入後可取得。增加輸血液攜帶上限。"]]],
+cy:["雅南中部","Central Yharnam","central",140,450,"從診所庭院出來、爬上梯子後的第一盞燈。之後所有往大橋、下水道、亞丹之墓的路線都從這裡分出去。",[["吉爾伯特","Gilbert","提燈旁掛紅燈籠的窗戶。先聽他說情報；打倒神父、進過亞丹小教堂後再回來，他會送你火焰噴射器（要在擊敗阿梅利亞前）。血月後他在窗邊變成野獸，打倒掉爪印符文。"],["孤獨的老婆婆","Lonely Old Woman","過了狗在籠裡狂吠的區域、走過小橋，門前有一隻狗的那扇門。去過亞丹小教堂後再來，指引她去小教堂，之後她會給鎮靜劑。"],["烏鴉獵人艾琳","Eileen the Crow","老婆婆附近、下水道入口旁的建築。打破樓梯底的木桶上樓，在上層小房間外連續對話兩次：大膽獵人標記×4、「抖披風」手勢。"],["找媽媽的小女孩","Young Yharnam Girl","從下水道繞到聖職者野獸大橋附近，爬長梯、過小橋再往上，閘門捷徑旁掛紅燈籠的窗戶。要在擊敗阿梅利亞前先和她說話。"]],["小女孩：答應幫她找媽媽，拿到「小音樂盒」（可使用，蓋斯科恩神父戰時用會讓他短暫停下）。","小女孩：打倒神父拿到紅寶石胸針後，回來決定給或不給、要不要指引避難所。四種結果都救不了她，差別只在獎勵，詳見支線頁。","艾琳：這裡錯過沒關係，她之後會改在大教堂區出現。","老婆婆、小女孩、吉爾伯特的步驟都跟「進過亞丹小教堂」有關，先推進到大教堂區再回來。"],[],[["鋸矛","Saw Spear","渡槽建築裡，往下跳進有一群老鼠的房間，清掉老鼠後就在裡面。"],["鋸刃獵人徽章","Saw Hunter Badge","渡槽梯子後方的隧道裡，由食人豬守著。讓信使商店多賣幾樣東西。"],["獵人套裝","Hunter Set","下水道盡頭、往下跳的地方左側，有持長兵器的大個子守著。"],["狂人智慧","Madman's Knowledge","下水道兩個：老鼠和小船所在的死路；往噴水池廣場捷徑附近、爬梯後被烏鴉圍著的屍體。使用得 1 點啟蒙。"],["爪印符文（第 2 級）","Clawmark","血月後，打倒在窗邊野獸化的吉爾伯特。"]]],
+gb:["巨大橋梁","Great Bridge","central",210,390,"從雅南中部往大橋前進，橋中段會遇到聖職者野獸，擊敗後點亮這盞燈。",[],["大橋本身是死路，打完聖職者野獸後回頭走下水道往亞丹之墓。"],[["聖職者野獸","Cleric Beast",false,"可選。橋中段突然跳下來。擊敗它（加上蓋斯科恩神父）後，可在獵人夢境的浴盆信使以 10,000 血之回響買「獵人首領紋章」。"]],[["獵人首領紋章","Hunter Chief Emblem","不是在這裡撿，而是打完聖職者野獸與神父後在夢境購買，可打開大教堂區通往大廣場的大門。"]]],
+tomb:["亞丹之墓","Tomb of Oedon","central",290,450,"從雅南中部下水道走到底，搭升降梯上去就是墓園，也是蓋斯科恩神父的戰場。打完神父點燈。",[["亨利克","Old Hunter Henryk","艾琳支線第三步：與艾琳一起打倒他，她不能死。掉落繼承人符文。"],["亞莉安娜（擊敗米寇賴許後）","Arianna","送到小教堂的亞莉安娜會來到亞丹之墓與大教堂區之間的通道生產。"]],["紅寶石胸針有兩種用法：交給小女孩（她會出門，死在下水道的食人豬那裡，你之後拿到兩條緞帶），或自己使用變成一顆血寶石（等於選「不給」，仍可指引她去避難所）。","亞莉安娜支線：她被送到小教堂後，擊敗米寇賴許時會離開，出現在亞丹之墓與大教堂區之間的通道生下嬰兒。殺死嬰兒得三分之一的臍帶，但她也會死。","艾琳支線第三步在這裡：還沒進禁忌森林前回來，幫她打倒亨利克。"],[["蓋斯科恩神父","Father Gascoigne",true,"必打。可用小音樂盒讓他停頓。擊敗後掉落「亞丹之墓鑰匙」。"]],[["紅寶石胸針","Red Jeweled Brooch","打完神父後走上墓園階梯，從左邊柵欄缺口跳到屋頂，穿紅衣的女性屍體身上（小女孩的媽媽）。可交給小女孩，或自己使用變成一顆血寶石，兩者擇一。"],["亞丹之墓鑰匙","Oedon Tomb Key","神父掉落。打開附近上鎖的門，經過積水房間、爬梯到小圖書室。"],["血寶石工坊工具","Blood Gem Workshop Tool","用亞丹之墓鑰匙開門後，小圖書室的寶箱。之後才能在夢境鑲血寶石。"],["三分之一的臍帶","One Third of Umbilical Cord","擊敗米寇賴許後，殺死亞莉安娜生下的嬰兒（她需曾被送到亞丹小教堂；她也會死）。"],["繼承人符文","Heir","艾琳支線：和她一起打倒老獵人亨利克後掉落。"]]],
+cw:["大教堂區","Cathedral Ward","cathedral",380,400,"打完神父後穿過大門，提燈就在亞丹小教堂裡。這裡是全遊戲最重要的中繼點，往舊雅南、醫療教會工坊、大教堂、禁忌森林的路都從這裡出發。",[["亞丹小教堂居民","Oedon Chapel Dweller","小教堂入口門邊。先跟他說話，之後才能指引倖存者來小教堂避難。"],["阿爾弗雷德","Alfred","亞丹之墓上層往舊雅南的路上，在墓碑前。選擇合作：火紙×3、「祈禱」手勢。擊敗阿梅利亞後他移到往禁忌森林的路上，未拆封的召喚信要交到那裡。"],["亞莉安娜","Arianna","提燈出門左轉，上樓梯過紋章閘門再左轉，往下到有四扇紅燈籠窗戶的街道，盡頭左邊的門。打倒大教堂區、舊雅南、漢威克或亞哈古爾任一首領後，她才肯去避難所。建議送小教堂。"],["偏執的老人","Bigoted Old Man","亞莉安娜家正對面的窗戶。他會反著做：叫他去診所，他就會去小教堂並活下來。"],["烏鴉獵人艾琳","Eileen the Crow","打開區域內三道閘門、還沒打阿梅利亞時，從提燈出門直走再左轉。給你「噓」手勢並提醒亨利克的事。"],["小教堂的倖存者","Oedon Chapel survivors","被你指引來的人都在小教堂裡：亞莉安娜、修女艾德拉、孤獨的老婆婆、偏執的老人。別把可疑的乞丐送來。"]],["往舊雅南：走到俯瞰祭壇的陽台、拉下拉桿，祭壇移開露出往下的路。","醫療教會工坊：擊敗渴血怪獸後，提燈右邊的門會打開。","獵人首領紋章可打開往大廣場、大教堂的門；沒有紋章的話，要先打倒舊雅南的渴血怪獸，從醫療教會工坊繞過去。","擊敗阿梅利亞主教並拿到 DLC 的「血醉獵人之眼」後，提燈出門左轉、墓碑圍成一圈處的樹下屍體旁，被看不見的巨手抓走即可進入獵人的夢魘。"],[],[["黑色教會套裝","Black Church Set","過第二道閘門後的下層。穿教會服裝才能和修女艾德拉說話。"],["木盾","Wooden Shield","開啟附近捷徑旁可取得。"],["單眼望遠鏡","Monocular","斷橋盡頭、兩隻大個子所在的空地附近。"],["聖餐符文","Communion","擊敗渴血怪獸後，提燈旁的門打開，搭電梯上去，第一個房間的寶箱。"],["狂人智慧","Madman's Knowledge","提燈外廣場地上一個、墓園拉桿旁一個、拉桿下方一個；上層大廣場周圍還散落五個。使用得 1 點啟蒙。"],["無形的亞丹（第 3 級）","Formless Oedon","殺死亞丹小教堂居民掉落。他是避難所的主人，建議最後再考慮。"]]],
+gc:["大教堂","Grand Cathedral","cathedral",450,330,"大教堂區大階梯往上、經大廣場抵達大教堂門口。擊敗阿梅利亞主教後點亮，同時天色入夜。",[["烏鴉獵人艾琳（血月後）","Eileen the Crow","擊敗羅姆後，她負傷坐在大教堂階梯上，請你一起對付裡面的「該隱赫斯特的血腥烏鴉」。"]],["檢查祭壇上的頭骨，得到禁忌森林的通關密語。","擊敗阿梅利亞後回獵人夢境，信使會給「血醉獵人之眼」（需安裝 DLC）。","身上帶著扁桃石時，在大教堂附近被看不見的巨手（小亞彌達拉）抓住，會被送到教學大樓；沒有扁桃石會直接被捏死。","擊敗羅姆（血月）後，可經大教堂附近進入未見之村亞哈古爾。"],[["阿梅利亞主教","Vicar Amelia",true,"必打。擊敗後得到金色掛墜，可在祭壇得到通關密語。"],["該隱赫斯特的血腥烏鴉","Bloody Crow of Cainhurst",false,"血月後艾琳支線。協助艾琳擊敗他，艾琳會給你烏鴉獵人徽章與獵人符文，並可加入「獵人的獵人」契約。"]],[["禁忌森林密語","Password","祭壇頭骨，不是道具但為必要進度。"],["血之著迷符文（第 3 級）","Blood Rapture","完成艾琳支線時，打倒該隱赫斯特的血腥烏鴉掉落。"]]],
+ucw:["大教堂區上層","Upper Cathedral Ward","upper",520,230,"在未見之村亞哈古爾拿到「上層大教堂鑰匙」後，到醫療教會工坊頂樓打開原本上鎖的門進入。",[["陽台的燒焦雕像","Make Contact","陽台上一尊不會動的人像，檢查後學會「交感」手勢（之後在曼希斯的夢魘會用到）。"]],["孤兒院鑰匙打開主廳底部的大門，往明花花園。"],[],[["孤兒院鑰匙","Orphanage Key","梯子上方陽台的腦吸怪掉落（引出第二隻一起處理）。"],["聖歌團套裝","Choir Set","有天之幼蟲的半圓區域之後，腦吸怪埋伏的暗房。"],["宇宙之眼獵人徽章","Cosmic Eye Watcher Badge","主廳右側後方的窄走廊，腦吸怪守著。"],["大湖符文","Great Lake","提燈上方的階梯頂右轉。"],["血石塊","Blood Stone Chunk","吊燈房左側走廊的竄逃野獸，掉 2 個。"]]],
+lfg:["明花花園","Lumenflower Gardens","upper",590,170,"從大教堂區上層用孤兒院鑰匙開門往前，花園就是天庭使者的戰場，擊敗後點亮。",[],["花園後方繼續往前是絕望祭壇。"],[["天庭使者","Celestial Emissary",false,"可選。混在一群小天之使者裡、之後會變大的那隻才是本體。"]],[["聖餐符文","Communion","擊敗天庭使者（這裡的首領）掉落。"]]],
+aod:["絕望祭壇","Altar of Despair","upper",660,120,"明花花園後方，擊敗伊碧塔絲後點亮。",[],["在該隱赫斯特拿到的「女王之肉」可以帶到這座祭壇使用。"],[["宇宙之女伊碧塔絲","Ebrietas, Daughter of the Cosmos",false,"可選。擊敗後得到伊茲大金杯（聖杯地牢用）。"]],[["伊茲大金杯","Great Isz Chalice","伊碧塔絲掉落。"]]],
+oy:["舊雅南","Old Yharnam","oldy",345,560,"大教堂區拉下陽台拉桿，祭壇移開後一路走下階梯，提燈就在階梯底。這盞燈本身沒有首領；渴血怪獸在往下走到底的教會裡，打倒後點亮下一盞「良善金杯教會」。",[["古獵人杜拉","Djura","鐘樓頂用加特林機槍掃射你的老獵人，一開始敵對。先去地下監獄走進帕爾的首領房間一次，回來時避開塔前空地、不殺塔附近的野獸，爬梯上去和他說話，選「饒過野獸」得火藥桶獵人徽章。"],["阿爾弗雷德（召喚）","Alfred","若在大教堂區選了「合作」，往首領的斜坡旁可召喚他。"]],["杜拉支線：選「饒過野獸」得火藥桶獵人徽章與「拍去灰塵」手勢；選「獵殺」或之後在塔附近殺野獸，他會再度敵對。拿到徽章後殺了他，夢境商店開始賣灰燼獵人套裝。"],[],[["獵人火把","Hunter's Torch","第一段往下跳之後，兩隻披斗篷野獸埋伏的陷阱後方。"],["步槍長矛","Rifle Spear","下層房間之後往上的路，花瓶底下的屍體。"],["焦黑獵人套裝","Charred Hunter Set","步槍長矛之後的樓梯頂。"],["血染信使頭繃帶","Bloody Messenger Head Bandage","大型廢棄建築內，從屋梁跳到陽台取得。"],["狂人智慧","Madman's Knowledge","兩個：有祭壇的建築底部凹處；從往杜拉鐘樓的梯子爬到一半，跳到祭壇建築頂的橫梁上。"]]],
+cgc:["良善金杯教會","Church of the Good Chalice","oldy",260,600,"擊敗渴血怪獸後，在首領戰場旁點亮。",[],["擊敗渴血怪獸後，各地開始出現綁架者；被抓走會送到地下監獄（修女艾德拉、帕爾都在那條路上）。"],[["渴血怪獸","Blood-starved Beast",false,"在上一盞燈「舊雅南」往下走到底的教會裡打；打倒後點亮這盞燈。技術上可選，但擊敗後才會開放醫療教會工坊的門，各地也會開始出現綁架者。掉落蘇美魯金杯。"]],[["蘇美魯金杯","Pthumeru Chalice","渴血怪獸掉落，第一個聖杯地牢的鑰匙。"]]],
+gdb:["黑暗怪獸墳場","Graveyard of the Darkbeast","oldy",400,640,"從地下監獄一路往下（被綁架者抓走的路線），擊敗黑暗怪獸帕爾後點亮，並打開通往舊雅南下層的門。",[],["杜拉支線只需要走進帕爾的首領房間一次，不必打贏。"],[["黑暗怪獸帕爾","Darkbeast Paarl",false,"可選。全身帶電的巨獸，抗雷屬性，別帶雷屬性武器。掉落火花獵人徽章。"]],[["火花獵人徽章","Spark Hunter Badge","帕爾掉落。"]]],
+hcl:["漢威克陰森小巷","Hemwick Charnel Lane","hemwick",560,330,"從大教堂附近的岔路穿過隧道往墓園方向。到處是拿鐮刀的老婆婆。",[["點燈小屋的女人","","一間點燈的小屋，裡面的人只會尖叫，沒有支線。"]],["靠近塔的拉桿可打開主路上的閘門捷徑。"],[],[["湖泊符文","Lake","兩個處刑者之後往左，打開捷徑閘門，清掉五隻獵犬和墓地老婆婆，地圖邊緣懸崖前。"],["鍛鍊血寶石","Tempering Blood Gemstone","捷徑前的岔路走坡道，右邊處刑者守著的寶箱。"],["熟練血寶石","Adept Blood Gemstone","穀倉區域，輪椅獵人附近。"],["狂人智慧","Madman's Knowledge","兩個：點燈小屋與捷徑電梯旁的屍體；馬廄上方的隱藏房間（從外面看得到）。"]]],
+wa:["女巫的住處","Witch's Abode","hemwick",640,300,"擊敗漢威克女巫後點亮。",[],["持有「該隱赫斯特召喚信」時，到住處附近的大石碑（方尖碑）旁，會有馬車來接你去該隱赫斯特城堡。"],[["漢威克女巫","Witch of Hemwick",false,"可選。兩隻女巫，殺掉一隻後另一隻會復活它，要盡快一起解決。"]],[["符文工坊工具","Rune Workshop Tool","擊敗漢威克女巫後，首領房間之後那個房間的屍體上。有了它才能在夢境刻印符文。"],["狂人智慧","Madman's Knowledge","女巫住處入口內，桶子後方。"]]],
+fw:["禁忌森林","Forbidden Woods","woods",560,430,"擊敗阿梅利亞拿到密語後，從大教堂區墓園側門往下、經過阿爾弗雷德所在的階梯，對上鎖的門說出密語。進森林後在第一個岔路走左邊就是提燈。",[["聯盟長瓦爾特","Valtr, Master of the League","提燈右邊的捷徑小屋。答應加入聯盟拿不潔符文；裝備後擊碎 5 隻害蟲，回小屋撿「聯盟長的鐵盔」。"],["可疑的乞丐","Afflicted Beggar","中段大房子的屋頂上，會打砲彈的地方上方。送去約瑟夫卡診所；送去小教堂的話，他每在你打倒一隻首領後就殺一位倖存者。"],["蜘蛛帕奇（偽裝）","Patches the Spider","擊敗阿梅利亞並來過森林後，犬籠附近的紅燈籠窗戶會換成他。對話給「扁桃石」，是進入教學大樓的必要道具。"]],["村子左側有條不起眼的小路，經過有毒沼和巨人的洞穴、走到有梯子的小通道，可抵達約瑟夫卡診所後門。","瑪達拉斯雙子的弟弟會在森林出現，殺了他會掉馬達拉斯之哨；想在拜爾金沃斯召喚他就別殺。"],[],[["扁桃石","Tonsil Stone","犬籠附近房子裡的人給予。"],["野獸咆哮","Beast Roar","岔路支線、抓人怪區域之後的小屋裡。"],["加農砲","Cannon","村子街道，從高處跳下後貼左牆前進。"],["白色教會套裝","White Church Set","岔路支線，烏鴉守著的梯子上方。"],["守墓人套裝","Graveguard Set","中路山壁的獨立一塊上有面具，往下跳取得其餘部位。"],["順時針／逆時針變形符文","Metamorphosis","逆時針：中段藍色天庭使者附近的屍體。順時針：首領附近樓梯上去、上鎖柵門後方。"],["清澈的深海符文","Clear Deep Sea","大墓碑後方。"],["深海符文（第 2 級）","Deep Sea","兩個蛇坑旁。"],["消散的湖泊符文","Dissipating Lake","巨大纏繞樹根底下、有一隻豬的地方。"],["血石塊","Blood Stone Chunk","蛇人區：沿主路走到第一個蛇坑，小洞穴裡三隻蛇人守著的屍體。"],["野獸符文（第 2 級）","Beast","殺死可疑的乞丐（他在森林、或被送去診所後變成的怪物都會掉）。"]]],
+fg:["禁忌墓地","Forbidden Grave","woods",640,460,"森林深處，擊敗雅南暗影後點亮。",[],["點燈後沿林間小路往前走就是拜爾金沃斯。"],[["雅南暗影","Shadow of Yharnam",true,"必打。三人一組，先集中解決一隻。掉落血之著迷符文。"]],[["血之著迷符文","Blood Rapture","雅南暗影掉落。"]]],
+byr:["拜爾金沃斯","Byrgenwerth","byr",710,480,"從禁忌墓地走出林間小路，提燈就在正前方。",[["威廉大師","Master Willem","湖邊陽台的搖椅上。對話增加啟蒙；殺死他得眼睛符文。"],["尤里","Yurie, the Last Scholar","建築內的敵對獵人，難纏。擊敗掉藍色秘藥×3。"],["召喚：小瑪達拉斯雙子","Younger Madaras Twin","裝備不潔符文、且沒在森林殺他時，可在提燈附近召喚。"],["召喚：曼希斯學者達米安","Mensis Scholar Damian","陽台門旁。"]],["三樓桌上的「月象觀測台鑰匙」打開下一層的門到陽台，跟威廉說完話後跳進湖裡。"],[],[["月象觀測台鑰匙","Lunarium Key","三樓桌上。"],["空洞的幻象外殼","Empty Phantasm Shell","頂樓寶箱。"],["秘法湖泊符文","Arcane Lake","提燈左邊的樹旁，腦吸怪守著。"],["學生制服","Student Set","二樓上樓後正前方休息區的寶箱。"],["眼睛符文","Eye","殺死威廉大師後取得。"]]],
+ml:["月畔湖","Moonside Lake","byr",790,500,"從拜爾金沃斯陽台跳進湖裡，擊敗羅姆後點亮。",[],["擊敗羅姆後隱藏之物被揭露，月亮變紅，進入「血月」：敵人更兇、部分 NPC 換位置，很多支線在此後才會推進（艾琳、亞莉安娜、冒牌約瑟夫卡等）。"],[["愚笨蜘蛛羅姆","Rom, the Vacuous Spider",true,"必打。會不斷召喚小蜘蛛，留意她瞬移的位置。"]],[]],
+hg:["地下監獄","Hypogean Gaol","yahargul",470,640,"擊敗渴血怪獸後，大教堂區、漢威克等地會出現扛麻袋的「綁架者」。被它打倒會被裝進麻袋送到這裡的牢房。擊敗羅姆後這盞燈會無法使用，改用亞哈古爾小教堂。",[["修女艾德拉","Adella, Nun of the Healing Church","出牢房右轉、下樓梯，沿牆右轉，她在罈子旁禱告。穿白色或黑色教會套裝才肯說話。送小教堂，但別在小教堂拿三次亞莉安娜之血，否則她會殺了亞莉安娜。"]],["從提燈附近、兩隻綁架者守的桌子那邊往下跳，可到黑暗怪獸帕爾。"],[],[["雷霆錘","Tonitrus","地面區域最左邊，兩隻狂犬和綁架者守著。"],["亞哈古爾套裝","Yahar'gul Set","馬車車夫身上。"],["月亮符文","Moon","提燈下樓梯，兩隻綁架者守著。"],["狂人智慧","Madman's Knowledge","穿醫療教會服裝和修女艾德拉說話時，她會給你。"]]],
+yv:["未見之村亞哈革","Yahar'gul, Unseen Village","yahargul",540,570,"擊敗羅姆（血月）後，經大教堂附近進入。和血月前的地下監獄是同一個地方，敵人不同。",[],["在這裡拿到上層大教堂鑰匙，回醫療教會工坊頂樓開門。"],[],[["上層大教堂鑰匙","Upper Cathedral Key","鐘聲女巫所在的暗房中央，掛著的鐵籠裡。"],["小型雷霆","Tiny Tonitrus","打開閘門、處理磚頭巨人與輪椅機槍手之後的寶箱。"],["亞哈古爾頭盔","Yahar'gul Helm","右側樓梯，過了獵人與輪椅敵人之後。"],["繼承人符文（第 2 級）","Heir","敲鐘女巫的房間、磚頭巨人附近的屍體。"],["血石塊","Blood Stone Chunk","這一帶最多：提燈旁屍體、第二盞燈前的樓梯、電梯往下時跳窗的竄逃野獸、壞掉提燈外大街左轉的綁架者屍體等，合計十多個。"]]],
+yc:["亞哈古爾小教堂","Yahar'gul Chapel","yahargul",610,610,"進入小亞彌達拉趴著的那棟建築即點亮。",[],["血月後的亞哈古爾獵人會在附近圍攻你。"],[],[["爪印符文","Clawmark","小教堂的獵人戰中，拿野獸爪的獵人掉落。"]]],
+ap:["降生廣場","Advent Plaza","yahargul",690,640,"從亞哈古爾往山丘下的拱門走，擊敗重生古神後點亮。",[],["擊敗後到廣場檢查一具乾屍，會被送到教學大樓二樓，往曼希斯的夢魘。"],[["重生古神","The One Reborn",true,"必打。先清掉高台上的鐘聲女巫，召喚會少很多。"]],[]],
+fcc:["被遺忘的該隱赫斯特城堡","Forsaken Castle Cainhurst","cainhurst",730,300,"持該隱赫斯特召喚信到女巫的住處附近大石碑，坐馬車抵達。過橋進城門後就是提燈。",[],["在屋頂一路往上可到烈士洛格力斯。"],[],[["Reiterpallasch（騎士劍槍）","Reiterpallasch","一樓樓梯右側。"],["伊芙琳（槍）","Evelyn","電梯捷徑附近、很多尖叫女鬼的房間寶箱。"],["騎士套裝","Knight's Set","書架與寡婦很多的圖書室寶箱，旁邊還有處刑者手套。"],["血石塊","Blood Stone Chunk","入口上方陽台、第一隻石像鬼附近的小塔頂、圖書室中層開窗那側各一個；圖書室頂層的竄逃野獸掉 2 個。"]]],
+ls:["洛格力斯的座椅","Logarius' Seat","cainhurst",800,260,"城堡屋頂的拱門後，擊敗烈士洛格力斯後點亮。",[],["擊敗後拿到「幻象王冠」，在他的王座前戴上，就會現出通往女王的路。"],[["烈士洛格力斯","Martyr Logarius",false,"可選，但想見女王或推進阿爾弗雷德支線就要打。"]],[["幻象王冠","Crown of Illusions","擊敗洛格力斯後取得。"]]],
+vqc:["污穢之血族女王的房間","Vileblood Queen's Chamber","cainhurst",870,230,"戴幻象王冠開路後抵達女王的房間。",[["安娜莉絲女王","Annalise, Queen of the Vilebloods","向她跪拜可加入污穢之血族契約，得到腐敗符文與該隱赫斯特徽章。"]],["阿爾弗雷德支線：女王右邊桌上的「未拆封的召喚信」交給他後，他會來這裡把女王打成肉泥，之後在王座取得「女王之肉」。想留女王當契約主就先別給。"],[],[["未拆封的召喚信","Unopened Summons","女王右側桌上。"],["腐敗符文、該隱赫斯特徽章","Corruption / Cainhurst Badge","加入契約時由女王給予。"]]],
+aow:["廢棄舊工場","Abandoned Old Workshop","aow",460,470,"擊敗渴血怪獸後，從大教堂區提燈右邊的門進入醫療教會工坊。搭電梯上去，穿過輪椅機槍獵人房間與橋，繞到下一棟右側往下跳到門口，在黑暗的塔裡往下跳平台，最後進門。這裡和獵人夢境的小屋一模一樣。",[],["把「小髮飾」交給獵人夢境的人偶，她會給你「淚石」。","醫療教會工坊沿路也有不少好東西，一併列在右邊。"],[],[["小髮飾","Small Hair Ornament","主屋內的衣櫃。"],["三分之一的臍帶","One Third of Umbilical Cord","屋內記憶祭壇上。"],["古老獵人骨頭","Old Hunter Bone","出屋後左轉，對應夢境中墓碑的位置附近。"],["光輝之劍獵人徽章","Radiant Sword Hunter Badge","醫療教會工坊上層，梯子後方房間的寶箱。"],["無形的亞丹","Formless Oedon","工坊電梯窗戶跳出、沿屋頂走到小陽台的寶箱。"],["野獸符文","Beast","工坊下層長井底部的野獸附身靈魂掉落。"],["狂人智慧","Madman's Knowledge","醫療教會工坊兩個：往下跳時的橫梁上；塔底街道、綁架者附近。"]]],
+lb:["教學大樓","Lecture Building","lecture",740,380,"身上帶著扁桃石，在大教堂附近被看不見的巨手（小亞彌達拉）抓住，就會傳送到一樓。",[],["一樓黏液學者房盡頭的雙門，或主廳大門出去，可前往噩夢邊境。"],[],[["講堂鑰匙","Lecture Theatre Key","黏液學者房前方講台的桌上。"],["伊碧塔絲的預兆","Augur of Ebrietas","用講堂鑰匙打開的房間角落寶箱。"],["學生制服","Student Set","黏液學者房中央的屍體。"]]],
+lb2:["教學大樓二樓", "Lecture Building 2nd Floor", "lecture2", 770, 620, "擊敗重生古神後，在降生廣場檢查乾屍，傳送到二樓提燈。", [["蜘蛛帕奇", "Patches the Spider", "主廳往下梯子旁的房間門後可以和他對話。就是在噩夢邊境推你下崖的那個人。"]], ["二樓的出口通往曼希斯的夢魘。"], [], [["血石塊", "Blood Stone Chunk", "會吐水銀的融化學生旁。"], ["逆時針變形符文（第 2 級）", "Anti-Clockwise Metamorphosis", "蜘蛛帕奇支線的獎勵，在二樓梯子下的房間和他對話。"], ["聖餐符文", "Communion", "教學大樓二樓：主走廊右邊的門通到講堂陽台，繞到對面房間的寶箱。"]]],
+nf:["噩夢邊境","Nightmare Frontier","frontier",830,390,"從教學大樓一樓的發光門／大門出去。",[["蜘蛛帕奇","Patches the Spider","三條岔路後的橋邊，用「禮物」引誘你，然後把你推下懸崖。"]],["被推下去的毒沼也有東西可撿，別急著回頭。"],[],[["信使的禮物","Messenger's Gift","被推下去的毒沼中段，大洞穴裡、冬之燈附近。"],["消逝的湖泊符文","Fading Lake","兩個獵人 NPC 之後的左側斜坡往上、跳過缺口。"],["清澈的深海符文（第 2 級）","Clear Deep Sea","山丘上丟石頭的巨人後方。"],["偉大的深海符文","Great Deep Sea","懸崖上腦吸怪旁有洞的小洞穴，往下跳進毒沼後右轉。"],["順時針變形符文（第 2 級）","Clockwise Metamorphosis","過石橋後的洞穴。"],["血石塊","Blood Stone Chunk","冬之燈附近下層懸崖的大型竄逃野獸掉 2 個；首領附近、電梯捷徑旁毒池的大型竄逃野獸掉 2 個。"]]],
+ac:["亞彌達拉的房間","Amygdala's Chamber","frontier",910,365,"噩夢邊境深處，擊敗亞彌達拉後點亮。",[],[],[["亞彌達拉","Amygdala",false,"可選。會用多隻手臂連續猛擊，看清抬手時機再翻滾。"]],[["衰弱羅倫金杯","Ailing Loran Chalice","亞彌達拉掉落，聖杯地牢用。"]]],
+nom:["曼希斯的夢魘","Nightmare of Mensis","mensis",850,610,"從教學大樓二樓的出口進入。這盞燈本身沒有首領。從這裡往右走到底是「梅高的房間：底部」；往左進城堡、穿過骷髏人偶的迷宮打倒米寇賴許，橋升起後才到「梅高的房間：中央」。",[["雅南，蘇美魯的女王","Yharnam, Pthumerian Queen","鐘聲女巫後方階梯頂。現在還無法和她互動。"]],["米寇賴許一開始會在迷宮裡逃跑，追到最後的小房間才會真正和你對決。"],[],[["約瑟夫卡的輸血液","Iosefka's Blood Vial","蘇美魯女王左手邊樓梯往下的寶箱。"],["月亮符文（第 2 級）","Moon","米寇賴許戰中，螺旋樓梯底部。"],["血石塊","Blood Stone Chunk","第一盞燈前的竄逃野獸掉 3 個；米寇賴許戰的螺旋樓梯下也有竄逃野獸掉 3 個，沿路屍體上還有好幾個。"]]],
+mlb:["梅高的房間：底部","Mergo's Loft: Base","mensis",910,570,"從「曼希斯的夢魘」提燈往右，經過丟石頭的雪人走到底，不能動的裝置旁就是這盞燈。往上的升降梯一開始鎖著，要從城堡裡梅高侍從房間的捷徑打開。這盞燈本身沒有首領；米寇賴許在另一條路（往左的城堡迷宮）。",[],[],[],[["眼睛符文（第 1 級）","Eye","梅高的房間：底部提燈旁的屍體。"]]],
+mlm:["梅高的房間：中央","Mergo's Loft: Middle","mensis",950,510,"從「曼希斯的夢魘」往左進城堡，穿過骷髏人偶的迷宮打倒米寇賴許，從迷宮上方出口出去，升起的橋通到這盞燈。",[],["從這盞燈往前，過了冬之燈守著的橋可以拿到本篇唯一固定的血之岩；之後梅高首席侍從附近會多一座籠子升降梯，下到黑暗中可見到曼希斯之腦。對它使用「交感」手勢約 30 秒到 1 分鐘，得到「月亮」符文；殺死它則得到活體絲線。","繼續往塔頂走就是奶媽。"],[["噩夢之主米寇賴許","Micolash, Host of the Nightmare",true,"必打。在「曼希斯的夢魘」往左的城堡裡：他會先在迷宮裡逃跑，追到最後的小房間才真正對決。打倒後從迷宮上方出口出去，橋升起就到這盞燈。掉落曼希斯牢籠。"]],[["曼希斯牢籠","Mensis Cage","米寇賴許掉落的頭部裝備。"],["聖歌團之鈴","Choir Bell","往血之岩那條路上的建築裡，冬之燈守著的寶箱。"],["血之岩","Blood Rock","過了冬之燈守著的橋，無底深坑對面的屍體上。本篇唯一固定的一個，武器 +9 升 +10 用。"],["月亮符文","Moon","對曼希斯之腦持續「交感」。"],["活體絲線","Living String","殺死曼希斯之腦。聖杯地牢最後一關的儀式材料。"]]],
+wnl:["奶媽的月象觀測台","Wet Nurse's Lunarium","mensis",960,450,"梅高的房間塔頂，擊敗梅高的奶媽後點亮。",[],["擊敗後回到燒起來的獵人夢境。這時還能用墓碑回各地繼續收集；到夢境後方花丘上和杰爾曼說話選結局，才會進下一輪、這一輪回不去。找他之前先到「全獎盃收集」頁看檢查清單。"],[["梅高的奶媽","Mergo's Wet Nurse",true,"必打（本篇最後的首領）。掉落三分之一的臍帶。"]],[["三分之一的臍帶","One Third of Umbilical Cord","奶媽掉落。"]]],
+hn:["獵人的夢魘","The Hunter's Nightmare","nightmare",70,200,"擊敗阿梅利亞主教後回夢境，信使給你「血醉獵人之眼」。到大教堂區提燈出門左轉、墓碑圍成一圈的地方，在樹下屍體旁被看不見的巨手抓走即可進入。",[["西蒙","Simon the Harrowed","第一條通回提燈的捷徑旁。對話時選肯定的回答推進支線；攻擊他支線就會中斷。"]],[],[],[["迴旋鋸","Whirligig Saw","處刑區上層正下方的血池。"],["爆裂錘","Boom Hammer","左側暗屋一樓，有陷阱。"],["火槌獵人徽章","Firing Hammer Badge","暗屋二樓的獸爪獵人掉落。"],["獵獸曲刀","Beasthunter Saif","血河區梯子路線旁，紅眼的曲刀獵人。"],["亞彌達拉之臂","Amygdalan Arm","河上橋左側的可選洞穴，有機槍獵人與弱化版渴血怪獸。"],["血石塊","Blood Stone Chunk","血河盡頭、機槍獵人前的洞口竄逃野獸掉 2 個；過機槍獵人後的洞穴裡還有 2 個。"]]],
+nc:["噩夢教會","Nightmare Church","nightmare",130,120,"沿血河一路推進到山丘上的教會時點亮。從這裡繼續往下可找到路德維希。",[],[],[],[]],
+ucp:["地下屍堆","Underground Corpse Pile","nightmare",170,215,"屍體堆成的地下空間，路德維希的戰場；擊敗後點亮。旁邊是關著人的地下牢房。",[["西蒙","Simon the Harrowed","打完路德維希後會出現在提燈附近。"],["布拉多","Brador, Church Assassin","地下牢房內側，要用「地下牢房內室鑰匙」才能打開。"],["山村","Old Hunter Yamamura","地下牢房，用「地下牢房鑰匙」打開。"]],["擊敗路德維希後，跟他的頭說話可取得「神聖月光之劍」。"],[["被詛咒的路德維希","Ludwig the Accursed / Holy Blade",true,"必打。第二階段會拔出月光聖劍。"]],[["神聖月光之劍","Holy Moonlight Sword","與路德維希的頭對話取得。"],["葛拉提亞之拳","Fist of Gratia","牢房走廊上一間開著的牢房裡、大屍體身上。"],["引導符文（第 2 級）","Guidance","擊敗神聖之劍路德維希取得。"]]],
+ngc:["噩夢大教堂","Nightmare Grand Cathedral","nightmare",210,130,"夢魘中的大教堂，第一代主教勞倫斯在這裡。",[],["在研究大廳取得「勞倫斯的頭骨」後，帶到這裡的第一隻野獸聖職者處，即可開啟勞倫斯戰。"],[["第一代主教勞倫斯","Laurence, the First Vicar",false,"可選。身體會一直流下岩漿，注意地面。"]],[["擁抱野獸","Beast's Embrace","擊敗初代教區長勞倫斯取得（契約符文）。"]]],
+rh:["研究大廳","Research Hall","research",290,170,"從手術祭壇的升降梯上去，抵達研究大廳。",[["聖女艾德琳","Saint Adeline","左側電梯下到底的房間。給她腦液：第一次換到她的血、第二次換陽台鑰匙、第三次換乳草符文。"],["西蒙","Simon the Harrowed","升起樓梯後出現在大廳前，請你去打瑪利亞。"]],["升降梯上去後再送它上去、自己留在原層，下方會升起一座附有祭壇的平台，上面就是勞倫斯的頭骨。"],[],[["勞倫斯的頭骨","Laurence's Skull","升降梯下方升起的平台祭壇。"],["地下牢房鑰匙","Underground Cell Key","三樓病房，畸形手臂病患身上。"],["腦液×3","Brain Fluid","三個來源：打倒 NPC 獵人後的腦怪、鐘樓橫梁上的腦怪、艾德琳的頭。"],["陽台鑰匙","Balcony Key","艾德琳給予，打開一樓陽台的門。"],["乳草符文","Milkweed","艾德琳給予（第三次腦液）。"],["洛克盾","Loch Shield","擊倒蟲形病患後屍體旁。"],["引導符文","Guidance","研究大廳頂樓的腐鴉掉落。"],["血石塊","Blood Stone Chunk","電梯提燈過去的大廳裡兩隻竄逃野獸共掉 4 個；頂樓橫梁旁一個（烏鴉守著）。"]]],
+lwg:["明樹花園","Lumenwood Garden","research",290,80,"研究大廳上方的花園，擊敗失敗者後點亮。",[],[],[["失敗者","Living Failures",false,"擊敗後掉落星辰鐘塔鑰匙。"]],[["星辰鐘塔鑰匙","Astral Clocktower Key","失敗者掉落。"],["黑天之眼","Blacksky Eye","花園最遠端。"]]],
+act:["星辰鐘塔","Astral Clocktower","research",360,120,"用星辰鐘塔鑰匙開門，擊敗瑪利亞後在戰場點亮。",[],["擊敗後舉起「天體鐘盤」打開通往小漁村的入口，從中央的洞跳下去。"],[["星辰鐘塔的瑪利亞","Lady Maria of the Astral Clocktower",true,"DLC 必經。第三階段地面會起火，留意距離。"]],[["天體鐘盤","Celestial Dial","瑪利亞戰後掉在地上。"]]],
+fh:["小漁村","Fishing Hamlet","hamlet",300,250,"從星辰鐘塔中央的洞跳下來，過了路上的無名 NPC 後點亮。",[["布拉多","Brador, Church Assassin","會多次入侵你，每次被擊退會掉一件服裝。在地下牢房殺了他，他就不會再到別處出現。"]],[],[],[["血石塊","Blood Stone Chunk","好幾個：燈塔小屋後左邊第一間房子的竄逃野獸掉 3 個，屋外地上 2 個，附近房子和第一隻鯊魚巨人附近也有。"]]],
+lh:["燈塔小屋","Lighthouse Hut","hamlet",370,260,"沿第二盞燈籠區往上爬，左邊進入燈塔即可點亮。",[["西蒙（最終）","Simon the Harrowed","倒在燈塔門口附近。和他對話兩次後他會死去，留下西蒙的弓刃與地下牢房內室鑰匙。"]],["地下牢房內室鑰匙可打開布拉多的牢房。"],[],[["西蒙的弓刃","Simon's Bowblade","西蒙死後留下。"],["地下牢房內室鑰匙","Underground Cell Inner Chamber Key","西蒙死後留下。"]]],
+coast:["海岸","Coast","hamlet",440,240,"穿過有祈禱半人魚的洞窟、經燈塔小屋電梯區抵達海邊，擊敗科斯的孤兒後點亮。",[],[],[["科斯的孤兒","Orphan of Kos",true,"DLC 最終首領。第二階段攻擊範圍極大。"]],[["科斯寄生蟲","Kos Parasite","科斯的孤兒掉落的武器。"]]]
+};
+const AREAS={central:['雅南中部',DS+'central-yharnam/',FX+'Central+Yharnam'],cathedral:['大教堂區',DS+'cathedral-ward/',FX+'Cathedral+Ward'],upper:['大教堂區上層',DS+'upper-cathedral-ward/',FX+'Upper+Cathedral+Ward'],oldy:['舊雅南',DS+'old-yharnam/',FX+'Old+Yharnam'],hemwick:['漢威克',DS+'hemwick-charnel-lane/',FX+'Hemwick+Charnel+Lane'],woods:['禁忌森林',DS+'forbidden-woods/',FX+'Forbidden+Woods'],byr:['拜爾金沃斯',DS+'byrgenwerth/',FX+'Byrgenwerth'],yahargul:['亞哈古爾',DS+'yahargul-unseen-village/',FX+'Hypogean+Gaol'],cainhurst:['該隱赫斯特',DS+'forsaken-castle-cainhurst/',FX+'Forsaken+Castle+Cainhurst'],aow:['舊工場',DS+'cathedral-ward/',FX+'Abandoned+Old+Workshop'],lecture:['教學大樓',DS+'lecture-building/',FX+'Lecture+Building'],lecture2:['教學大樓二樓',DS+'lecture-building/',FX+'Lecture+Building'],frontier:['噩夢邊境',DS+'nightmare-frontier/',FX+'Nightmare+Frontier'],mensis:['曼希斯的夢魘',DS+'nightmare-of-mensis/',FX+'Nightmare+of+Mensis'],nightmare:['獵人的夢魘',DS+'hunters-nightmare/',FX+"Hunter's+Nightmare"],research:['研究大廳',DS+'research-hall/',FX+'Research+Hall'],hamlet:['小漁村',DS+'fishing-hamlet/',FX+'Fishing+Hamlet']};
+const EDGES='sick-cy cy-gb cy-tomb tomb-cw cw-gc cw-hcl cw-oy oy-cgc cw-aow aow-ucw ucw-lfg lfg-aod gc-hcl hcl-wa ls-vqc fcc-ls cw-fw fw-fg fg-byr byr-ml gdb-oy hg-gdb hg-yv yv-yc yc-ap ap-lb2 lb2-nom nom-mlb mlb-mlm mlm-wnl lb-nf nf-ac hn-nc nc-ucp ucp-ngc ngc-rh rh-lwg lwg-act act-fh fh-lh lh-coast'.split(' ');
+const DASH='wa-fcc fw-sick gc-lb gc-yv cw-hn cw-hg'.split(' ');
+const QUESTS=[
+ {k:'eileen',n:'烏鴉獵人艾琳',e:'Eileen the Crow',d:'專門獵殺失控獵人的「獵人的獵人」。照順序做完，可拿到烏鴉獵人徽章並加入契約。',
+  miss:'先進禁忌森林再去亞丹之墓，她會消失；攻擊她太多下會變敵對；亨利克戰中她死掉，支線就結束。',
+  s:[['cy','從提燈往下水道入口方向，進入老婆婆附近的建築，打破樓梯底的木桶上樓，在上層小房間外找到她，連續對話兩次。這一步錯過沒關係，她之後會改到大教堂區。'],
+     ['cw','條件：打開大教堂區的三道閘門，而且還沒擊敗阿梅利亞。從提燈出門直走再左轉，她就站在那裡。'],
+     ['tomb','回到亞丹之墓（打神父的墓園），她正和老獵人亨利克交戰。加入戰鬥一起打倒亨利克，過程中她不能死。'],
+     ['gc','擊敗羅姆（血月）後，她負傷坐在大教堂外的階梯上。先和她說話，再進大教堂打「該隱赫斯特的血腥烏鴉」。'],
+     ['gc','打贏後回到階梯，再和她說話一次，她把徽章交給你後離開。']],
+  r:[['第 1 步','大膽獵人標記×4、「抖披風」手勢'],['第 2 步','「噓」手勢'],['第 3 步','「贊同」手勢；亨利克掉落繼承人符文（Heir）'],['第 5 步','烏鴉獵人徽章（信使商店多賣東西）、獵人符文（Hunter），可加入「獵人的獵人」契約']],
+  b:[['每一步都照做，血腥烏鴉由你打倒','她交出徽章後離開，支線完成','烏鴉獵人徽章、獵人符文、契約','good'],
+     ['亨利克戰中她死掉','支線直接結束','只剩亨利克的繼承人符文','bad'],
+     ['先進禁忌森林，還沒和她一起打亨利克','她消失，後面全部錯過','無','bad'],
+     ['血月後沒先在階梯和她說話，或前面步驟漏了','她會敵對或不在，拿不到徽章','無','bad']]},
+
+ {k:'girl',n:'找媽媽的小女孩',e:"Young Yharnam Girl（Viola's daughter）",d:'蓋斯科恩神父與薇奧拉的女兒，在雅南中部窗後等媽媽。這條支線沒有讓她活下來的走法，差別只在你拿到什麼。',
+  miss:'要在擊敗阿梅利亞主教（入夜）前先和她說過話，否則之後只會顯示「沒有回應」。',
+  s:[['cy','從雅南中部走下水道，到聖職者野獸大橋附近爬長梯、過小橋，打倒敵人後再往上，閘門捷徑旁那扇掛紅燈籠的窗戶就是她家。答應幫她找媽媽，拿到「小音樂盒」。'],
+     ['tomb','神父戰中使用小音樂盒，蓋斯科恩會短暫停下。打倒他後走上墓園階梯，從左邊柵欄缺口往下跳到屋頂，穿紅衣的女性屍體（她的母親薇奧拉）身上有「紅寶石胸針」。'],
+     ['cy','回到她的窗前做選擇：把胸針交給她，或不給。不給的話，可以再指引她去避難所（亞丹小教堂要先去過；約瑟夫卡診所要先和約瑟夫卡談過）。結果看下方分歧表。'],
+     ['cy','交出胸針或指引去小教堂之後，重新讀取區域，到下水道最後一段隧道打倒食人豬，掉落「紅色信使緞帶」，就是她頭上的緞帶。'],
+     ['cy','擊敗羅姆（血月）後，窗前換成她的姊姊，請你找戴白緞帶的妹妹。把紅色信使緞帶交給姊姊，離開並重新讀取區域，從窗戶旁的梯子往下，屍體上有「白色信使緞帶」。']],
+  r:[['第 1 步','小音樂盒（可使用，神父戰用）'],['第 4 步','紅色信使緞帶（信使的裝飾，交給姊姊用）'],['第 5 步','白色信使緞帶（信使的裝飾）']],
+  b:[['把胸針交給她','她出門找家人，死在下水道的食人豬那裡','紅色信使緞帶，之後換白色信使緞帶','bad'],
+     ['不給胸針，指引去亞丹小教堂（大教堂區提燈所在的建築）','從雅南中部出發，走下水道前往小教堂途中被食人豬殺害','同上：紅色信使緞帶，之後換白色信使緞帶','bad'],
+     ['不給胸針，指引去約瑟夫卡診所','被改造成天庭使者模樣的怪物，在診所主走廊徘徊；拿不到兩條緞帶','回去找約瑟夫卡拿鉛秘藥（Lead Elixir）；殺死怪物型態的她掉一顆符文','bad'],
+     ['什麼都不說','她過一陣子自己從窗前消失','沒有獎勵','bad']],
+  note:'診所路線的獎勵各網站寫法不同：Fextralife 寫鉛秘藥與「無形的亞丹」符文，GamerGuides 寫鉛秘藥×2，game-checklists 寫卡雷爾符文。'},
+
+ {k:'iosefka',n:'約瑟夫卡與冒牌貨',e:'Iosefka',d:'起點診所的醫生。打倒神父後，隔著門說話的已經是冒牌貨；送去診所的倖存者都會被改造成怪物。',
+  s:[['sick','去過獵人夢境後回到一樓病房，上樓敲提燈後方那扇門。她不開門，但會給你「約瑟夫卡的輸血液」。'],
+     ['sick','打倒神父後再來敲門，她會請你把遇到的倖存者送來診所。這時門後已是冒牌貨。'],
+     ['fw','後門路線：禁忌森林過了狗籠區，走左側不起眼的小路，經過毒水洞穴和巨人，到有梯子的小通道。開柵門、打倒天庭使者，爬梯上屋頂，從開著的窗戶進入診所二樓後側走廊。'],
+     ['sick','走廊右轉進主房間，有「該隱赫斯特召喚信」。走廊左轉會看到冒牌約瑟夫卡叫你別靠近。被你送來的倖存者在後側區域，已變成溫和的怪物。'],
+     ['sick','決定什麼時候處理冒牌約瑟夫卡（見分歧表）。']],
+  r:[['第 1 步','約瑟夫卡的輸血液（可使用，回血）'],['第 4 步','該隱赫斯特召喚信（關鍵道具，搭馬車去該隱赫斯特城堡）']],
+  b:[['血月前就靠近或攻擊她','她變敵對，打倒後掉符文；之後不能再隔門和她說話','亞丹蠕動符文（Oedon Writhe）','neutral'],
+     ['等血月後再來','她躺在手術台上不反抗，殺死她','三分之一的臍帶（孩童的開始結局要用）','good']],
+  note:'Fextralife 的符文總表寫明：亞丹蠕動要在擊敗羅姆前殺她才拿得到；診所頁則只寫「二選一」。想拿臍帶就等血月後再處理。'},
+
+ {k:'arianna',n:'亞莉安娜',e:'Arianna, Woman of Pleasure',d:'大教堂區下層掛紅燈籠的女子。她的血可回血並加快耐力恢復，她生下的嬰兒是臍帶的來源之一。',
+  miss:'要在血月前送她去避難所，也要在血月前向她要血；血月後她會說「今天沒有血」。',
+  s:[['cw','從提燈出門左轉，上樓梯過紋章閘門再左轉，往下走到一條有四扇紅燈籠窗戶的街道，盡頭左邊那扇門就是她。'],
+     ['cw','條件：至少打倒大教堂區、舊雅南、漢威克或亞哈古爾其中一隻首領，她才會請你找避難所。'],
+     ['cw','指引她去亞丹小教堂。重新讀取後到小教堂找她說話，可重複索取「亞莉安娜之血」。'],
+     ['tomb','擊敗米寇賴許（曼希斯的夢魘）後，她離開小教堂，出現在亞丹之墓與大教堂區之間的通道，生下一個嬰兒。接近時得 3 點啟蒙。'],
+     ['tomb','決定要不要殺死嬰兒（見分歧表）。嬰兒用石子丟兩下就會死（二週目要四下）。']],
+  r:[['第 3 步','「行屈膝禮」手勢、亞莉安娜之血（可使用）']],
+  b:[['送去小教堂，最後放過她和嬰兒','她和嬰兒都活下來','屈膝禮手勢、亞莉安娜之血','good'],
+     ['送去小教堂，殺死嬰兒','嬰兒死時她也會死','三分之一的臍帶、亞莉安娜的鞋子','neutral'],
+     ['送去約瑟夫卡診所','被改造成怪物，之後拿不到臍帶','約瑟夫卡給麻痺霧×2','bad'],
+     ['小教堂也有修女艾德拉，而你拿了三次亞莉安娜之血','艾德拉嫉妒，殺死亞莉安娜','無','bad'],
+     ['可疑的乞丐也被送到小教堂','她可能被乞丐殺死','無','bad']],
+  note:'生產時機：Fextralife 與 GamerGuides 寫「擊敗米寇賴許後」，game-checklists 寫「擊敗羅姆後」。Fextralife 支線總表另寫「拿過她的血就拿不到臍帶」，和其他來源（包括 Fextralife 自己的亞莉安娜頁）矛盾，本頁不採用。'},
+
+ {k:'adella',n:'修女艾德拉',e:'Adella, Nun of the Healing Church',d:'醫療教會的修女，被綁架者抓到亞哈古爾的地下監獄。',
+  miss:'沒穿教會服裝她不會跟你說話。',
+  s:[['hg','到達方式：擊敗舊雅南的渴血怪獸後，在大教堂區被扛麻袋的綁架者抓走（被打倒就會），醒來在地下監獄牢房。出牢房右轉、下樓梯，沿牆右轉，她在罈子旁禱告。'],
+     ['hg','穿白色或黑色教會套裝和她說話，指引她去避難所。'],
+     ['cw','到小教堂後方和她說話，拿「艾德拉之血」。身上有亞莉安娜之血時，要先丟掉才拿得到她的血。']],
+  r:[['第 2 步','狂人智慧（穿教會服裝和她說話時給）'],['第 3 步','「教會鞠躬」手勢、艾德拉之血（可使用）']],
+  b:[['送去小教堂，只拿她的血（或完全不拿亞莉安娜之血）','兩人都平安','教會鞠躬手勢、艾德拉之血','good'],
+     ['送去小教堂，但你拿了三次亞莉安娜之血','她殺死亞莉安娜','無','bad'],
+     ['送去約瑟夫卡診所','被改造成怪物','約瑟夫卡給一份獎勵（各網站沒寫明）','bad'],
+     ['殺死她（在地下監獄、小教堂或診所都可以）','她死亡，小教堂少一人','亞丹蠕動符文（第 1 級）','neutral']],
+  note:'服裝條件：GamerGuides 與 game-checklists 寫白色或黑色教會套裝，TheGamer 另說神父套裝任一件也可以。'},
+
+ {k:'oldwoman',n:'孤獨的老婆婆',e:'Lonely Old Woman',d:'雅南中部門後的毒舌老人，送到小教堂後會給你鎮靜劑。',
+  s:[['cy','位置：雅南中部過了狗在籠子裡狂吠的區域，走過小橋，門前有一隻狗。先清掉附近的狗。'],
+     ['cy','去過亞丹小教堂後再來敲門，指引她去小教堂。'],
+     ['cw','在小教堂和她說話，她態度很差。每打倒一隻首領後再聊，回答「我也有我的煩惱」（I have my woes）後，她開始免費給你鎮靜劑。']],
+  r:[['第 3 步','鎮靜劑（可使用，消除發狂）']],
+  b:[['送去小教堂，正常聊天','安全，持續給你鎮靜劑','鎮靜劑','good'],
+     ['連續向她要鎮靜劑太多次（約三次）','她出門去找，死在小教堂左側出口外','無','bad'],
+     ['可疑的乞丐也被送到小教堂','她可能被乞丐殺死','無','bad'],
+     ['送去約瑟夫卡診所','被改造成怪物（診所的通則）','無','bad']],
+  note:'「我也有我的煩惱」這個回答條件只有 game-checklists 寫到。'},
+
+ {k:'oldman',n:'偏執的老人',e:'Bigoted Old Man',d:'亞莉安娜家對面窗戶的老人，什麼都反著做。',
+  s:[['cw','位置：亞莉安娜家正對面的窗戶。先處理好亞莉安娜、也和約瑟夫卡談過診所的事，再多和他說幾次話，避難所選項才會出現。']],
+  b:[['叫他去約瑟夫卡診所','他不信你，跑去亞丹小教堂，安全活到最後','無（之後在小教堂一直說反話）','good'],
+     ['叫他去亞丹小教堂','他反著做，跑去診所被改造','無','bad']]},
+
+ {k:'beggar',n:'可疑的乞丐',e:'Afflicted Beggar',d:'禁忌森林大房子屋頂上的乞丐，其實是野獸。',
+  s:[['fw','位置：禁忌森林中段的大房子屋頂上，就在會打砲彈的地方上方、靠近通往提燈的捷徑。和他說話，指引去處。']],
+  b:[['送去約瑟夫卡診所（建議）','變成溫和的天庭使者模樣怪物，在診所可輕鬆殺死','野獸符文（TheGamer）','good'],
+     ['送去亞丹小教堂','每打倒一隻首領，他就殺掉小教堂的一位倖存者','每殺一人，和他說話可拿一顆野獸血丸','bad'],
+     ['不理他','留在原地','無','neutral']],
+  note:'已經誤送小教堂的話，趁大家還活著先殺了他，他會現出野獸原形。game-checklists 只寫診所路線掉「一件道具」，沒寫是野獸符文。'},
+
+ {k:'djura',n:'古獵人杜拉',e:'Djura',d:'在舊雅南鐘樓上用加特林機槍守護野獸的老獵人。',
+  s:[['oy','鐘樓頂的機槍老獵人一開始是敵對的。避開塔前的空地，可從舊雅南後方（良善金杯教會或黑暗怪獸墳場提燈）繞過去。'],
+     ['hg','擊敗渴血怪獸後被綁架者抓到地下監獄，走進黑暗怪獸帕爾的首領房間一次，不必打贏。已經打倒羅姆的話，Fextralife 寫改從未見之村走進帕爾的房間。這一步沒有時限，打倒阿梅利亞、入夜都不影響。'],
+     ['oy','回舊雅南，從後方繞到鐘樓，爬梯子上去和他說話，做出選擇（見分歧表）。舊雅南的野獸是一般敵人，照樣會攻擊你；只是在塔附近不能讓牠們死，被你打死、摔死、燒死都算，他會再度敵對。']],
+  b:[['選「饒過舊雅南的野獸」','他變友善','火藥桶獵人徽章、「拍去灰塵」手勢','good'],
+     ['選「獵殺舊雅南的野獸」，或之後在塔附近殺野獸','他再度敵對','無','bad'],
+     ['拿到徽章後再殺了他','夢境信使開始賣他的灰燼獵人套裝','灰燼獵人套裝可購買','neutral']],
+  note:'Fextralife 提到：帶著大膽獵人標記離開帕爾房間，他可能仍敵對。怎麼選最划算：先饒過拿徽章和手勢，想要灰燼獵人套裝（洞見信使賣，6 洞見，要他死後才有）再殺他。Fextralife 的杜拉頁沒提到他在後面的劇情或其他支線還有用處，所以他活著與否不影響之後的內容。'},
+
+ {k:'alfred',n:'阿爾弗雷德',e:'Alfred, Hunter of Vilebloods',d:'一心想消滅該隱赫斯特污穢之血族的獵人，支線和女王安娜莉絲互相衝突。',
+  s:[['cw','初次見面：亞丹之墓上層往舊雅南的路上，他在墓碑前。選擇合作。'],
+     ['oy','可在渴血怪獸霧門前召喚他。'],
+     ['cw','擊敗阿梅利亞後，他移到往禁忌森林的路上。'],
+     ['ls','擊敗烈士洛格力斯，在王座前戴上幻象王冠，重新讀取後走進女王房間，女王右邊桌上拿「未拆封的召喚信」。'],
+     ['cw','把召喚信交給他（往禁忌森林路上的位置）。'],
+     ['vqc','回女王房間，他已把女王打碎，和他說話。王座上可撿「女王之肉」。'],
+     ['cw','重新讀取幾次，回到初次見面的位置，只剩他的遺體。']],
+  r:[['第 1 步','火紙×3、「祈禱」手勢'],['第 5 步','車輪獵人徽章'],['第 6 步','「咆哮」手勢、女王之肉'],['第 7 步','光輝符文（Radiance，契約符文）。在他殺死女王前就殺了他，就拿不到']],
+  b:[['交出召喚信','女王被殺；女王之肉可帶到絕望祭壇讓她復活','車輪獵人徽章、女王之肉、光輝符文','neutral'],
+     ['不交召喚信','女王留著，可加入污穢之血族契約','腐敗符文、該隱赫斯特徽章、「敬意」手勢','good']],
+  note:'女王復活後能不能再加入契約，Fextralife 說可以，game-checklists 說沒有新對話。'},
+
+ {k:'annalise',n:'女王安娜莉絲',e:'Annalise, Queen of the Vilebloods',d:'該隱赫斯特城堡深處的女王，污穢之血族契約的主人。',
+  s:[['ls','擊敗烈士洛格力斯，拿到幻象王冠，在他的王座前戴上，就會現出通往女王的路。'],
+     ['vqc','向女王跪拜（Kneel），答應加入，把對話聽完。']],
+  r:[['第 2 步','腐敗符文（Corruption）、該隱赫斯特徽章、「敬意」手勢']],
+  b:[['阿爾弗雷德把她打碎','王座留下女王之肉；打倒伊碧塔絲後，在絕望祭壇使用女王之肉可讓她復活','女王之肉','neutral'],
+     ['用聖杯地牢的訂婚戒指向她求婚','她拒絕，沒有獎勵','無','neutral']]},
+
+ {k:'gilbert',n:'吉爾伯特',e:'Gilbert',d:'雅南中部第一盞燈旁窗後生病的外地人。',
+  miss:'要在擊敗阿梅利亞（入夜）前和他談過，才拿得到火焰噴射器。',
+  s:[['cy','爬梯、拉拉桿後，雅南中部第一盞提燈旁的窗戶。和他說話聽情報。'],
+     ['cy','打倒神父、去過大教堂區並進過亞丹小教堂（時間變成傍晚）後回來找他，他會送你火焰噴射器。'],
+     ['cy','擊敗羅姆（血月）後，他在窗邊變成敵對的舊雅南野獸。']],
+  b:[['錯過送火焰噴射器的時機','拿到光輝劍獵人徽章後，可在信使商店購買','無','neutral'],
+     ['血月後打倒野獸化的他','他死亡','爪印符文（Clawmark）','neutral']]},
+
+ {k:'patches',n:'蜘蛛帕奇',e:'Patches the Spider',d:'偽裝成窗後居民的蜘蛛頭男子，會設陷阱推你下崖。',
+  s:[['fw','擊敗阿梅利亞並去過禁忌森林後，他會冒充某扇紅燈籠窗戶的居民（常見於禁忌森林犬籠附近，或雅南中部吉爾伯特那扇窗附近）。對話拿到「扁桃石」。'],
+     ['gc','帶著扁桃石到大教堂右側的陰暗教會附近，被看不見的小亞彌達拉抓住，會被送到教學大樓一樓。'],
+     ['lb','在提燈房外的門，可以隔門和他說話。'],
+     ['nf','三條岔路後的橋邊，他用發光的道具引你過去，再把你推下毒沼。毒沼裡也有不少東西。'],
+     ['lb2','教學大樓二樓走梯子下去，打倒火手巨人，他就在門後；擊敗亞彌達拉後他會從背後出現。']],
+  r:[['第 1 步','扁桃石（關鍵道具，進教學大樓）']],
+  b:[['和他對話（兩個回答結果相同）','他求饒，說要去找別的神','逆時針變態符文','good'],
+     ['先殺了他','他死亡','5,453 血之回響、偉大存在的智慧','neutral'],
+     ['拿到符文、把對話聽完後再殺他','他死亡','可能多拿偉大存在的智慧（來源說法不一）','neutral']],
+  note:'Fextralife 教學大樓二樓頁說拿符文後再殺他會掉偉大存在的智慧；帕奇頁則說之後在教學大樓殺他什麼都不掉。'},
+
+ {k:'valtr',n:'聯盟長瓦爾特',e:'Valtr, Master of the League',d:'獵殺「害蟲」的聯盟領袖。',
+  s:[['fw','位置：禁忌森林第一盞提燈右邊的捷徑小屋。答應加入聯盟，得到不潔符文（Impurity）。'],
+     ['fw','裝備不潔符文後，部分敵人身上會出現「害蟲」，擊碎 5 隻。'],
+     ['fw','回到他的小屋，撿起「聯盟長的鐵盔」。']],
+  b:[['拒絕加入','沒有後果，之後可再找他','無','neutral'],
+     ['攻擊他','變敵對','無','bad']],
+  note:'有 DLC 時，裝備不潔符文可在獵人的夢魘召喚他幫忙。'},
+
+ {k:'simon',n:'西蒙（DLC）',e:'Simon the Harrowed',d:'夢魘中的老獵人，攻擊他支線就中斷。',
+  s:[['hn','在血河那邊打開第一條捷徑時遇到他，回答「夢魘很迷人」這類肯定的話。'],
+     ['ucp','擊敗路德維希後，他出現在地下屍堆提燈附近，把對話聽完。'],
+     ['rh','在研究大廳拉下拉桿後，他出現在提燈旁，請你去打瑪利亞。'],
+     ['lh','燈塔小屋提燈房間裡，他倒在地上。和他說話幾次，他交出道具後死去。']],
+  r:[['第 4 步','西蒙的弓刃、地下牢房內室鑰匙（打開布拉多的牢房）']],
+  b:[['全程不攻擊他','在燈塔小屋死去並留下道具','西蒙的弓刃、地下牢房內室鑰匙','good'],
+     ['攻擊他','支線中斷','無','bad']]},
+
+ {k:'adeline',n:'聖女艾德琳（DLC）',e:'Saint Adeline',d:'研究大廳裡想要腦液的病患。',
+  s:[['rh','從三樓槍手實驗室搭電梯往下，就是她的房間。'],
+     ['rh','拉頂層拉桿、搭兩座電梯，下到中央平台，打倒血色怪物，拿第一份腦液。'],
+     ['rh','到最上層，打倒橫梁上的怪物，拿第二份腦液。'],
+     ['rh','把腦液交給她。她之後會變成怪物，打倒後拿最後一份腦液再交給她。']],
+  r:[['第 1 份腦液','艾德琳之血'],['第 2 份','陽台鑰匙'],['第 3 份','乳草符文（Milkweed）']],
+  b:[['身上帶著其他 NPC 的血','可能無法觸發；重新讀取幾次','無','bad']],
+  note:'第一份腦液的獎勵：Fextralife 寫艾德琳之血；game-checklists 寫前兩份一起交才換到陽台鑰匙。'},
+
+ {k:'brador',n:'布拉多（DLC）',e:'Brador, Church Assassin',d:'在夢魘裡多次入侵你的教會刺客。',
+  s:[['lh','燈塔小屋一帶的屋頂上第一次入侵，打倒他：血染臂帶。'],
+     ['fh','水邊第二次入侵：野獸皮外套。'],
+     ['fh','從崖邊梯子進寄生蟲洞穴，在隧道裡第三次：血染長褲。'],
+     ['ucp','地下屍堆的監獄大廳攻擊你：布拉多的證詞。'],
+     ['ucp','用西蒙給的內室鑰匙打開他的牢房，殺死他：放血者（Bloodletter）。']],
+  b:[['在牢房裡殺死他','他不再到別處入侵','放血者','good']]}
+];
+const IT={g:['交給 NPC','g'],k:['關鍵道具','k'],u:['可使用','u'],t:['道具（可重複用）','t'],b:['徽章：解鎖商店商品','b'],c:['聖杯：開聖杯地牢','k'],r:['符文：夢境刻印','r'],m:['材料','m'],x:['裝備','x'],d:['信使裝飾','x'],j:['血寶石：鑲進武器','r']};
+const ITYPE={'Red Jeweled Brooch':['g','u'],'Small Hair Ornament':['g'],'Unopened Summons':['g'],'Brain Fluid':['g'],
+'Cainhurst Summons':['k'],'Oedon Tomb Key':['k'],'Hunter Chief Emblem':['k'],'Password':['k'],'Orphanage Key':['k'],'Lunarium Key':['k'],'Upper Cathedral Key':['k'],'Crown of Illusions':['k'],'Tonsil Stone':['k'],'Lecture Theatre Key':['k'],"Laurence's Skull":['k'],'Underground Cell Key':['k'],'Balcony Key':['k'],'Astral Clocktower Key':['k'],'Celestial Dial':['k'],'Underground Cell Inner Chamber Key':['k'],'Blood Gem Workshop Tool':['k'],'Rune Workshop Tool':['k'],
+"Iosefka's Blood Vial":['u'],'One Third of Umbilical Cord':['u'],
+'Monocular':['t'],'Beast Roar':['t'],'Old Hunter Bone':['t'],'Augur of Ebrietas':['t'],'Choir Bell':['t'],'Empty Phantasm Shell':['t'],"Messenger's Gift":['t'],'Tiny Tonitrus':['t'],'Blacksky Eye':['t'],
+'Living String':['m'],'Blood Stone Chunk':['m'],"Madman's Knowledge":['u'],'Blood Rock':['m'],'Adept Blood Gemstone':['j'],'Tempering Blood Gemstone':['j'],
+'Corruption / Cainhurst Badge':['r','b'],'Bloody Messenger Head Bandage':['d']};
+const RUNESET=new Set(['Communion','Guidance','Heir','Deep Sea','Dissipating Lake','Clockwise Metamorphosis','Anti-Clockwise Metamorphosis',"Beast's Embrace",'Oedon Writhe','Lake','Arcane Lake','Great Lake','Metamorphosis','Moon','Eye','Clawmark','Beast','Formless Oedon','Fading Lake','Clear Deep Sea','Great Deep Sea','Blood Rapture','Milkweed']);
+function itypes(en){if(ITYPE[en])return ITYPE[en];if(/Badge$/.test(en))return['b'];if(/Chalice$/.test(en))return['c'];if(RUNESET.has(en))return['r'];return['x']}
+const itag=en=>itypes(en).map(t=>'<span class="it it-'+IT[t][1]+'">'+IT[t][0]+'</span>').join('');
+const DREAM={
+ npc:[['人偶','The Doll','用血之回響提升等級。把廢棄舊工場的小髮飾交給她，會換到淚石。'],['杰爾曼','Gehrman, the First Hunter','輪椅上的老獵人，結局的關鍵人物。'],['信使','Messengers','購買道具；浴盆信使在擊敗聖職者野獸與神父後賣獵人首領紋章（10,000 血之回響）；擊敗阿梅利亞後給「血醉獵人之眼」（DLC）。']],
+ item:[['人偶套裝','Doll Set','夢境中浴盆信使所在處的寶箱。'],['武器與槍','Starting weapons','初次來到夢境時，台階上的信使給你選一把武器、一把槍和筆記本。']],
+ end:[['雅南的日出','Yharnam Sunrise','擊敗梅高的奶媽後，答應杰爾曼讓他「解放」你。'],['尊重遺願','Honoring Wishes','拒絕杰爾曼並擊敗他。'],['孩童的開始','Childhood\'s Beginning','拒絕前先吃下三個「三分之一的臍帶」，擊敗杰爾曼後還要面對月之精靈。全遊戲共四個：冒牌約瑟夫卡、亞莉安娜之子、廢棄舊工場、梅高的奶媽。']]
+};
+
+/* recommended play order (Fextralife: Game Progress Route). [title, note, lamps, route segments, optional, NPC checkpoint index or -1] */
+const PLAY=[
+ ['雅南中部：開場到蓋斯科因神父','從診所醒來，經過噴泉廣場和大橋，在歐頓墓地打倒神父。聖職者野獸可選，但打了才能買獵人首領紋章。',['sick','cy','gb','tomb'],['sick-cy','cy-gb','cy-tomb'],0,0],
+ ['大教堂區','打倒神父後從墓地上方進入大教堂區。下一步先去舊雅南（推薦）：沒有獵人首領紋章的話，一定要先打倒舊雅南的渴血怪獸，往大教堂的路才會通；有紋章也建議先去。',['cw'],['tomb-cw'],0,-1],
+ ['舊雅南：渴血怪獸','從大教堂區往下。杜拉在這裡。沒有獵人首領紋章就一定要打渴血怪獸，打倒牠工坊的門才會開，才能繞到大教堂；有紋章的話可以晚點再來。綁架者也是打倒牠之後才出現。',['oy','cgc'],['cw-oy','oy-cgc'],0,-1],
+ ['醫療教會工坊與廢棄舊工場（可選）','要先打倒渴血怪獸。廢棄舊工場有聖餐符文，還有固定的一條臍帶。',['aow'],['cw-aow'],1,-1],
+ ['大教堂：阿梅利亞主教','沒有獵人首領紋章的話，要先打倒渴血怪獸，從醫療教會工坊繞過去。打完阿梅利亞就入夜，世界開始改變。',['gc'],['cw-gc'],0,1],
+ ['漢威克陰森小巷（可選）','大教堂左邊下去，打倒漢威克魔女。該隱赫斯特的馬車就在這裡的盡頭。',['hcl','wa'],['cw-hcl','gc-hcl','hcl-wa'],1,-1],
+ ['地下監獄（可選，被綁架者帶走）','打倒渴血怪獸後，被扛麻袋的綁架者打倒就會被帶來。艾德拉在這裡（要穿教會服裝），杜拉支線也要來這裡走一趟。',['hg','gdb'],['cw-hg','hg-gdb','gdb-oy'],1,-1],
+ ['教學大樓一樓與噩夢邊境（可選）','要帶著帕奇給的扁桃石。Fextralife 提醒噩夢邊境這時候會很難，也可以等打完羅姆再來。',['lb','nf','ac'],['gc-lb','lb-nf','nf-ac'],1,-1],
+ ['禁忌森林','打倒阿梅利亞後由大教堂區的看門人開門。森林裡的捷徑能回到診所後門，上二樓可拿該隱赫斯特的召喚信。',['fw','fg'],['cw-fw','fw-fg','fw-sick'],0,2],
+ ['該隱赫斯特城堡（可選）','要有召喚信，也要先打倒漢威克魔女，馬車才會來。',['fcc','ls','vqc'],['wa-fcc','fcc-ls','ls-vqc'],1,5],
+ ['拜爾金沃斯：打倒羅姆','打倒湖底的羅姆後進入血月，世界永久改變，沒送去避難所的人就救不了。',['byr','ml'],['fg-byr','byr-ml'],0,3],
+ ['血月之後：未見之村亞哈古爾','從月畔湖提燈回到大教堂區，原本上鎖的門會開。血月後才出現的支線收尾也在這時做。',['yv','yc','ap'],['gc-yv','hg-yv','yv-yc','yc-ap'],0,4],
+ ['大教堂區上層與孤兒院（可選）','打倒天之使者和宇宙之女伊碧塔絲。',['ucw','lfg','aod'],['aow-ucw','ucw-lfg','lfg-aod'],1,-1],
+ ['DLC：獵人的夢魘（可選）','打倒阿梅利亞後信使會給「血醉獵人之眼」，那時就能進，但難度很高。Fextralife 把 DLC 另外列出，這裡放在進入最終區域之前。打倒梅高的奶媽後其實還能回去做 DLC；真正回不去的是回夢境和杰爾曼說話選結局，DLC 要在那之前做完。',['hn','nc','ucp','ngc','rh','lwg','act','fh','lh','coast'],['cw-hn','hn-nc','nc-ucp','ucp-ngc','ngc-rh','rh-lwg','lwg-act','act-fh','fh-lh','lh-coast'],1,-1],
+ ['教學大樓二樓到曼希斯的夢魘（最終區域）','打倒再誕者後查看木乃伊可到教學大樓二樓，再進入曼希斯的夢魘。打倒米寇賴許後亞莉安娜會離開小教堂。打倒梅高的奶媽後會回到燒起來的獵人夢境，還能用墓碑回各地；和杰爾曼說話選結局才會進下一輪。',['lb2','nom','mlb','mlm','wnl'],['ap-lb2','lb2-nom','nom-mlb','mlb-mlm','mlm-wnl'],0,7]];
+/* "finish first" warnings on route segments: [NPC checkpoint index, why, only these quests?] */
+const WARN={'cy-tomb':[0,'這段的終點要打倒蓋斯科因神父，神父一倒，診所裡的約瑟夫卡就換人。'],
+ 'cw-gc':[1,'這段要打倒阿梅利亞主教，打完就入夜。'],
+ 'cw-fw':[2,'一進禁忌森林，艾琳和亨利克的戰鬥就不會再出現。'],
+ 'byr-ml':[3,'這段要打倒羅姆，打完進入血月，世界永久改變。'],
+ 'wa-fcc':[5,'進城堡本身不會斷支線，但把召喚信交給阿爾弗雷德前要先拿完女王那邊的東西。'],
+ 'mlm-wnl':[7,'打倒梅高的奶媽後還能用墓碑回各地繼續收集；回夢境和杰爾曼說話選結局才會進下一輪，之後這一輪就回不去了。找他之前先看「全獎盃收集」頁的檢查清單。',['__none'],'提醒：找杰爾曼前'],
+ 'cw-oy':[8,'第一次來時杜拉在鐘樓上用機槍掃你，這時還不能跟他說話；他的支線要先去地下監獄帕爾的房間（第 7 段），沒有時限，入夜也不影響。舊雅南的野獸照樣會攻擊你，但和他交好後別在鐘樓附近讓牠們死。',['djura'],'小心：舊雅南的杜拉'],
+ 'cw-hg':[3,'被帶到地下監獄時，可以順便把艾德拉送去小教堂（要在打倒羅姆前）。',['adella']],
+ 'cw-hn':[7,'DLC 要在和杰爾曼說話選結局之前做完（打倒梅高的奶媽後還能回來做）。',['__none'],'提醒：DLC 的時限']};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const HORDER=HS.flatMap(h=>h.l),PORDER=PLAY.flatMap(p=>p[2]);let ORDER=HORDER;
+const stOf=id=>PLAY.findIndex(p=>p[2].includes(id));
+const hsOf=id=>HS.find(h=>h.l.includes(id));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let got=new Set(st.get('bb-got',[]));
+let mode=st.get('bb-mode','play');ORDER=mode==='hs'?HORDER:PORDER;
+const modeSw=()=>'<div class="msw" role="group" aria-label="排列方式"><button type="button" data-mode="play"'+(mode!=='hs'?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>依推薦遊玩順序</button><button type="button" data-mode="hs"'+(mode==='hs'?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>依墓碑</button></div>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lampSVG='<svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M3 4h10l-1.5 11h-7z" fill="#c8233f"/><path d="M6 1h4v3H6zM4 15h8v4H4z" fill="#6d6478"/><circle cx="8" cy="9" r="2.2" fill="#ffd0d8"/></svg>';
+
+/* ---------- sidebar ---------- */
+function tree(cur){
+ const q=$('#q').value.trim().toLowerCase();
+ if(q){
+  const hits=ORDER.filter(id=>JSON.stringify(L[id]).toLowerCase().includes(q));
+  $('#tree').innerHTML='<p class="res">找到 '+hits.length+' 盞提燈</p>'+hits.map(id=>btn(id,cur)).join('')+(hits.length?'':'<p class="res">換個關鍵字試試，例如英文名稱。</p>');
+  return;
+ }
+ if(mode!=='hs'){const os=stOf(cur);
+  $('#tree').innerHTML=modeSw()+PLAY.map((p,i)=>'<details data-p="'+i+'"'+(os===i?' open':'')+'><summary><span class="pno">'+(i+1)+'</span><span>'+esc(p[0])+'</span><span class="c">'+p[2].length+'</span></summary>'+p[2].map(id=>btn(id,cur)).join('')+'</details>').join('');return}
+ const open=hsOf(cur);
+ $('#tree').innerHTML=modeSw()+HS.map(h=>'<details data-h="'+h.id+'"'+(open&&open.id===h.id?' open':'')+'><summary>'+lampSVG+'<span>'+h.n+'<span class="sub" style="display:block;font-family:Noto Sans TC,sans-serif">'+h.e+'</span></span><span class="c">'+h.l.length+'</span></summary>'+h.l.map(id=>btn(id,cur)).join('')+'</details>').join('');
+}
+function btn(id,cur){const d=L[id],h=hsOf(id);return '<button class="lamp'+(id===cur?' on':'')+'" data-go="'+id+'"><i>'+(mode==='hs'?h.l.indexOf(id)+1:PORDER.indexOf(id)+1)+'</i><span>'+d[0]+'<span class="e">'+esc(d[1])+'</span></span></button>'}
+
+/* ---------- map ---------- */
+function map(cur){
+ const pos=id=>[L[id][3],L[id][4]];
+ const groups={};ORDER.forEach(id=>{(groups[L[id][2]]=groups[L[id][2]]||[]).push(id)});
+ const ca=L[cur]?L[cur][2]:null;
+ let s='<svg viewBox="0 0 1000 690" role="img" aria-label="提燈路線示意圖"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ff5a72" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a72" stop-opacity="0"/></radialGradient></defs>';
+ s+='<circle cx="930" cy="70" r="46" fill="#e9e2d2" opacity=".9"/><circle cx="944" cy="60" r="46" fill="#1d1828" opacity=".35"/>';
+ for(const k in groups){
+  const ps=groups[k].map(pos),xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);
+  let x0=Math.min(...xs)-28,x1=Math.max(...xs)+28;const y0=Math.min(...ys)-34,y1=Math.max(...ys)+20;
+  if(x1-x0<96){const m=(x0+x1)/2;x0=m-48;x1=m+48}
+  const on=k===ca;
+  s+='<g class="ar" data-go="'+groups[k][0]+'"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" rx="14" fill="'+(on?'#3a1622':'#231e2b')+'" stroke="'+(on?'#c8233f':'#3a3445')+'" opacity=".92"/><text x="'+(x0+10)+'" y="'+(y0+18)+'" font-size="13" fill="'+(on?'#ffd0d8':'#a79fae')+'" font-family="Noto Sans TC,sans-serif">'+AREAS[k][0]+'</text></g>';
+ }
+ const line=(e,d)=>{const[a,b]=e.split('-'),p=pos(a),q=pos(b);return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+(d?'#8b7fa0':'#6f7d93')+'" stroke-width="2" '+(d?'stroke-dasharray="6 6"':'')+' opacity=".75"/>'};
+ s+=EDGES.map(e=>line(e)).join('')+DASH.map(e=>line(e,1)).join('');
+ ORDER.forEach(id=>{const[x,y]=pos(id),on=id===cur;
+  s+='<g class="lp" data-go="'+id+'"><title>'+esc(L[id][0]+'（'+L[id][1]+'）')+'</title>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="30" fill="url(#gl)"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="16" fill="transparent"/><circle class="b" cx="'+x+'" cy="'+y+'" r="'+(on?9:6)+'" fill="'+(on?'#ff5a72':'#9fb0c8')+'" stroke="#141118" stroke-width="2"/></g>';
+ });
+ if(L[cur]){const[x,y]=pos(cur),t=L[cur][0],w=t.length*15+20,lx=Math.min(Math.max(x-w/2,4),996-w);
+  s+='<g pointer-events="none"><rect x="'+lx+'" y="'+(y-46)+'" width="'+w+'" height="26" rx="6" fill="#c8233f"/><text x="'+(lx+w/2)+'" y="'+(y-28)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Noto Sans TC,sans-serif">'+esc(t)+'</text></g>';}
+ return s+'</svg>';
+}
+function mapBlock(cur){return '<div class="mapwrap">'+map(cur)+'<div class="maphead"><div class="key"><span><i class="dot"></i>提燈（點選切換）</span><span><i class="dash"></i>特殊移動：被抓走、馬車、捷徑</span></div><span>原創路線示意圖，非實際比例</span></div></div>'}
+
+/* ---------- views ---------- */
+const chip=id=>'<span class="chip" data-go="'+id+'">'+L[id][0]+'</span>';
+/* explicit "next step" guidance at lamps where play order branches; generic for the rest */
+const NEXT={
+ cw:['下一步：先去舊雅南（推薦）','從提燈往下，過了樓梯上的瘋狗和步槍獵人，進門到祭壇上方的陽台拉拉桿，祭壇移開就是往舊雅南的路。',[
+  ['沒有獵人首領紋章','一定要先去舊雅南打倒渴血怪獸。牠死後醫療教會工坊的門才會開，才能從工坊繞到大教堂。','oy'],
+  ['已經有獵人首領紋章','也就是打過聖職者野獸和神父，在獵人夢境花 10,000 血之回響買了。可以直接去大教堂，舊雅南之後再回來也行；但打完阿梅利亞就入夜，入夜前的 NPC 選擇要先做完。','gc',1]]],
+ oy:['下一步：往下打渴血怪獸','沒有獵人首領紋章的話這隻必打，牠是往大教堂的鑰匙。',[['舊雅南的首領','打倒後點亮良善金杯教會提燈。','cgc']]],
+ cgc:['下一步：回大教堂區，往大教堂','渴血怪獸死後，大教堂區提燈出門右邊、醫療教會工坊的門會開。',[
+  ['可選：先去廢棄舊工場','搭工坊的升降梯上去，有聖餐符文和一條固定的臍帶。','aow'],
+  ['往大教堂打阿梅利亞','沒有紋章就走工坊的大洞，沿底部走搭升降梯，再從平台跳到閘門另一邊。打完就入夜，入夜前的 NPC 選擇要先做完。','gc',1]]],
+ aow:['下一步：去大教堂打阿梅利亞','回大教堂區。沒有紋章就走醫療教會工坊的大洞繞過去。',[['大教堂','打完阿梅利亞就入夜，入夜前的 NPC 選擇要先做完。','gc',1]]],
+ gc:['下一步：禁忌森林（必走），之前有三個可選區','這三區都可以跳過或晚點再來，但進禁忌森林前，要先把該做的 NPC 選擇做完。',[
+  ['可選：漢威克陰森小巷','打倒漢威克的女巫；該隱赫斯特的馬車在這裡。','hcl'],
+  ['可選：地下監獄','被扛麻袋的綁架者打倒就會被帶去，修女艾德拉在那裡。','hg'],
+  ['可選：教學大樓一樓','要帶著帕奇給的扁桃石，噩夢邊境這時候很難。','lb'],
+  ['必走：禁忌森林','擊敗阿梅利亞後摸她身後的祭壇拿暗號，到往森林的上鎖門前說出來。','fw',2]]]
+};
+function nextBox(id){
+ const nb=o=>'<li><b>'+esc(o[0])+'</b>：'+esc(o[1])+' <span class="chip" data-go="'+o[2]+'">'+L[o[2]][0]+' →</span>'+(o.length>3?' <a href="#route" data-go="route" data-rti="'+o[3]+'">先看「'+esc(ROUTE[o[3]][0])+'」→</a>':'')+'</li>';
+ const n=NEXT[id];
+ if(n)return '<section class="nextbox"><p class="nxh">'+esc(n[0])+'</p><p>'+esc(n[1])+'</p><ul>'+n[2].map(nb).join('')+'</ul></section>';
+ const si=stOf(id),P=PLAY[si],j=P[2].indexOf(id);
+ if(j<P[2].length-1){const nx=P[2][j+1];return '<section class="nextbox"><p class="nxh">下一步：'+L[nx][0]+'</p><p>同一段（第 '+(si+1)+' 段：'+esc(P[0])+'）的下一盞燈。 <span class="chip" data-go="'+nx+'">'+L[nx][0]+' →</span></p></section>'}
+ const opt=[];let k=si+1;while(k<PLAY.length&&PLAY[k][4]){opt.push(k);k++}
+ const st=i=>'第 '+(i+1)+' 段：'+esc(PLAY[i][0])+' <span class="chip" data-go="'+PLAY[i][2][0]+'">'+L[PLAY[i][2][0]][0]+' →</span>';
+ if(k>=PLAY.length&&!opt.length)return '<section class="nextbox"><p class="nxh">下一步：這是推薦順序的最後一段</p><p>還沒做的可選區域，可以從左邊選單回去補。</p></section>';
+ return '<section class="nextbox"><p class="nxh">下一步：'+(k<PLAY.length?esc(PLAY[k][0].replace(/（.*）/,''))+(opt.length?'（必走），之前有可選區':''):'可選區域')+'</p><ul>'+opt.map(i=>'<li><b>可選</b>：'+st(i)+'</li>').join('')+(k<PLAY.length?'<li><b>必走</b>：'+st(k)+'</li>':'')+'</ul></section>';
+}
+const WIKI_FIX={"Yahar'gul Helm":"Yahar'gul Set",'Password':'','Metamorphosis':'Anti-Clockwise Metamorphosis / Clockwise Metamorphosis'};
+function wikiA(en){if(!en||(en in WIKI_FIX&&!WIKI_FIX[en]))return '';const parts=en.split(' / ').flatMap(x=>(x in WIKI_FIX?WIKI_FIX[x]:x).split(' / ')).filter(Boolean);
+ return parts.map(n=>'<a class="wk" target="_blank" rel="noopener" href="https://bloodborne.wiki.fextralife.com/'+encodeURIComponent(n.replace(/ /g,'_')).replace(/'/g,'%27')+'" title="在 Fextralife 看 '+esc(n)+' 的圖">看圖'+(parts.length>1?'：'+esc(n):'')+' ↗</a>').join('')}
+function lampView(id){
+ const d=L[id],h=hsOf(id),i=ORDER.indexOf(id),A=AREAS[d[2]];
+ const pv=ORDER[i-1],nx=ORDER[i+1],si=stOf(id);
+ const li=(a)=>'<li><span class="nm">'+esc(a[0])+(a[1]?' <small>'+esc(a[1])+'</small>':'')+'</span><br>'+esc(a[2])+'</li>';
+ const npc=d[6].length?'<ul>'+d[6].map(li).join('')+'</ul>':'<p class="none">這盞燈附近沒有需要特別留意的 NPC。</p>';
+ const qs=d[7].length?'<ul>'+d[7].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p class="none">沒有特別的支線步驟。</p>';
+ const rel=QUESTS.filter(q=>q.s.some(s=>s[0]===id));
+ const boss=d[8].length?d[8].map(b=>'<div class="boss"><span class="nm">'+esc(b[0])+' <small>'+esc(b[1])+'</small></span><span class="tag'+(b[2]?' must':'')+'">'+(b[2]?'必打':'可選')+'</span><br>'+esc(b[3])+'</div>').join(''):'<p class="none">這盞燈沒有首領戰。</p>';
+ const items=d[9].length?'<ul class="items">'+d[9].map(it=>{const k=id+':'+it[0],g=got.has(k);return '<li'+(g?' class="got"':'')+'><input type="checkbox" data-k="'+esc(k)+'" aria-label="已取得 '+esc(it[0])+'"'+(g?' checked':'')+'><div><span class="nm">'+esc(it[0])+' <small>'+esc(it[1])+'</small></span>'+itag(it[1])+wikiA(it[1])+'<br>'+esc(it[2])+'</div></li>'}).join('')+'</ul>':'<p class="none">沒有特別重要的收集品。</p>';
+ return '<p class="crumb">'+(mode==='hs'?h.n+' › 第 '+(h.l.indexOf(id)+1)+' 盞燈':'遊玩順序第 '+(si+1)+' 段：'+esc(PLAY[si][0])+' › 第 '+(PORDER.indexOf(id)+1)+' 盞燈')+'</p><h1>'+d[0]+'</h1><p class="en">'+esc(d[1])+'</p>'+nextBox(id)+mapBlock(id)+
+ '<div class="grid"><section class="card wide"><h2>怎麼到這裡</h2><p style="margin:0">'+esc(d[5])+'</p></section>'+routeBlock(id)+m3Card(id)+
+ '<section class="card"><h2>NPC <b>'+d[6].length+'</b></h2>'+npc+'</section>'+
+ '<section class="card"><h2>支線與流程</h2>'+qs+(rel.length?'<p style="margin:12px 0 0;font-size:14px;color:var(--dim)">相關支線：'+rel.map(q=>'<span class="chip" data-go="q-'+q.k+'">'+q.n+'</span>').join('')+'</p>':'')+'</section>'+
+ '<section class="card"><h2>首領</h2>'+boss+'</section>'+
+ '<section class="card"><h2>重要收集品 <b>勾選表示已取得</b></h2>'+items+'<p class="legend">標籤：<span class="it it-g">交給 NPC</span>不是給自己用的；<span class="it it-k">關鍵道具</span>開門或推進劇情；<span class="it it-u">可使用</span>從道具欄使用後消失。<br>「看圖 ↗」會在新分頁打開 Fextralife Bloodborne Wiki（英文）的物品頁，有遊戲內圖示和截圖；圖片屬原網站與遊戲版權方，本站不轉載。</p></section>'+
+ '<section class="card wide"><h2>對照其他玩家地圖</h2><p class="links" style="margin:0"><a href="'+A[1]+'">dsmap 3D 互動地圖：'+esc(A[0])+'</a><a href="'+A[2]+'">Fextralife Wiki：'+esc(A[0])+'</a></p></section></div>'+
+ '<div class="pn">'+(pv?'<button data-go="'+pv+'"><small>上一盞</small>'+L[pv][0]+'</button>':'<span></span>')+(nx?'<button data-go="'+nx+'"><small>下一盞</small>'+L[nx][0]+'</button>':'')+'</div>';
+}
+const PLACES=[
+ ['亞丹小教堂','cw','就是「大教堂區」提燈所在的那棟建築。打倒蓋斯科恩神父後，從亞丹之墓穿過大門往上走就會到，點亮的第一盞燈就在小教堂裡。要先和門邊的「亞丹小教堂居民」說過話，NPC 才會出現「去小教堂」的選項。'],
+ ['約瑟夫卡診所','sick','遊戲一開始醒來的那間診所，提燈是「一樓病房」。約瑟夫卡在二樓提燈後方的門後；要進到裡面得從禁忌森林繞到後門。'],
+ ['亞丹之墓','tomb','打蓋斯科恩神父的墓園。從雅南中部下水道走到底搭升降梯上去，打完神父點亮「亞丹之墓」提燈。'],
+ ['下水道','cy','雅南中部往亞丹之墓的那段下水道，從「雅南中部」提燈出發；最後一段隧道有食人豬。'],
+ ['大教堂','gc','大教堂區最上方、打阿梅利亞主教的大建築。要有獵人首領紋章開門，或先打倒舊雅南的渴血怪獸，從醫療教會工坊繞過去。提燈是「大教堂」。'],
+ ['地下監獄','hg','亞哈古爾的牢房區。擊敗渴血怪獸後，在大教堂區等地被扛麻袋的綁架者抓走就會被送去，提燈是「地下監獄」。'],
+ ['禁忌森林','fw','擊敗阿梅利亞拿到密語後，從大教堂區往下、經過阿爾弗雷德所在的路，對上鎖的門說出密語進入。'],
+ ['舊雅南','oy','大教堂區俯瞰祭壇的陽台拉下拉桿，祭壇移開後往下走。杜拉在這裡的鐘樓上。'],
+ ['女王房間','vqc','該隱赫斯特城堡最深處的房間。拿著該隱赫斯特召喚信到女巫住處附近搭馬車去城堡，擊敗洛格力斯後戴幻象王冠才會出現。'],
+ ['絕望祭壇','aod','大教堂區上層、明花花園後方，伊碧塔絲所在的地方。'],
+ ['教學大樓','lb','帶著扁桃石在大教堂附近被看不見的小亞彌達拉抓走，就會被送到這裡。'],
+ ['噩夢邊境','nf','從教學大樓一樓出去。蜘蛛帕奇在這裡設陷阱。'],
+ ['曼希斯的夢魘','nom','擊敗降生者後，從教學大樓二樓進入。米寇賴許在這裡。'],
+ ['地下屍堆','ucp','DLC：獵人的夢魘裡，擊敗路德維希的地方。'],
+ ['研究大廳','rh','DLC：獵人的夢魘後段，聖女艾德琳在這裡。'],
+ ['燈塔小屋','lh','DLC：小漁村裡的燈塔，西蒙最後倒在這裡。']];
+const MISS=[['cy','擊敗阿梅利亞（入夜）前','先和小女孩說話；打倒神父、進過亞丹小教堂後找吉爾伯特拿火焰噴射器。'],
+ ['tomb','進禁忌森林前','回亞丹之墓和艾琳一起打亨利克，否則艾琳支線斷掉。'],
+ ['cw','擊敗羅姆（血月）前','把亞莉安娜、老婆婆、艾德拉送到小教堂並拿血；想拿亞丹蠕動符文要在這之前殺冒牌約瑟夫卡。'],
+ ['oy','和杜拉說話前後','野獸照樣會攻擊你，但別在鐘樓附近讓牠們死（打死、摔死、燒死都算），他會再度敵對。從舊雅南後方繞路比較安全。'],
+ ['vqc','交出未拆封的召喚信前','想留女王當契約主就別交；交了之後也別提早殺阿爾弗雷德，否則拿不到光輝符文。'],
+ ['fw','可疑的乞丐','只送約瑟夫卡診所，送小教堂會害死其他倖存者。'],
+ ['hg','擊敗羅姆後','地下監獄提燈不能用，改從亞哈古爾小教堂提燈走。']];
+const ROUTE=[
+ ['打倒蓋斯科因神父之前','開場到亞丹之墓。神父一倒，診所裡的約瑟夫卡就換人了。',[
+  ['iosefka','sick','去過獵人夢境後回來，敲診所二樓的門','約瑟夫卡的輸血液','真正的約瑟夫卡才會給；之後隔著門的已經是冒牌貨'],
+  ['girl','cy','到掛紅燈籠的窗前答應幫她找媽媽','小音樂盒','神父戰可用來讓他停頓，也是開啟這條支線的唯一機會'],
+  ['gilbert','cy','和第一盞燈旁窗後的吉爾伯特說話','（下一階段的火焰噴射器）','先認識他，之後才拿得到火焰噴射器'],
+  ['eileen','cy','在下水道入口附近的建築上層找到艾琳，對話兩次','大膽獵人標記×4、手勢','可錯過，但先拿到比較省事']]],
+ ['擊敗阿梅利亞主教（入夜）之前','打完阿梅利亞天色就變了，以下幾件事會做不到。',[
+  ['','cw','先和亞丹小教堂門邊的「亞丹小教堂居民」說話','解鎖「指引去小教堂」選項','不先說話，所有 NPC 都只能送去診所'],
+  ['girl','cy','回窗前：不給胸針，指引她去亞丹小教堂','紅色信使緞帶（之後換白色）；胸針留在身上','兩種選擇的緞帶一樣，留下胸針多拿一件東西','給胸針也能拿到兩條緞帶；送診所則拿不到緞帶'],
+  ['gilbert','cy','打倒神父、進過小教堂後回來找他','火焰噴射器','入夜後就不給了（錯過只能等光輝劍徽章後買）'],
+  ['oldwoman','cy','敲門指引老婆婆去亞丹小教堂','之後陸續拿鎮靜劑','在小教堂才會給東西；送診所會被改造'],
+  ['eileen','cw','三道閘門打開後，在大教堂區和艾琳說話','「噓」手勢','她在大教堂區出現的條件就是阿梅利亞還活著'],
+  ['alfred','cw','在往舊雅南路上的墓碑前和阿爾弗雷德說話，選合作','火紙×3、「祈禱」手勢','他是後面該隱赫斯特支線的起點']]],
+ ['進入禁忌森林之前','禁忌森林是走過阿梅利亞之後的下一區。',[
+  ['eileen','tomb','回亞丹之墓幫艾琳打老獵人亨利克，別讓她死','「贊同」手勢、繼承人符文','先進森林她就消失，烏鴉獵人徽章跟著沒了']]],
+ ['擊敗羅姆（血月）之前','打完拜爾金沃斯湖底的羅姆，世界進入血月，沒送到避難所的人就救不了。',[
+  ['arianna','cw','她開口後，指引亞莉安娜去亞丹小教堂','亞莉安娜之血、「行屈膝禮」手勢；之後的臍帶來源','血月後她不在家，也不再給血','同時收留艾德拉時，不要拿亞莉安娜之血超過兩次'],
+  ['adella','hg','穿教會套裝和地下監獄的艾德拉說話，指引她去小教堂','狂人智慧、艾德拉之血、「教會鞠躬」手勢','不穿教會服裝她不理你','想要亞丹蠕動符文可以在拿完東西後殺她，代價是失去她的血'],
+  ['oldman','cw','對偏執的老人說「去約瑟夫卡診所」','他反著跑去小教堂，平安活下來','他什麼都反著做'],
+  ['beggar','fw','把可疑的乞丐送去約瑟夫卡診所','野獸符文（診所裡殺掉怪物化的他）','送小教堂他會一個個殺掉其他倖存者'],
+  ['iosefka','sick','二選一：血月前從後門上二樓殺冒牌約瑟夫卡','亞丹蠕動符文','只在血月前拿得到','改等血月後再殺就拿臍帶。拿符文的話，三條臍帶要靠亞莉安娜的嬰兒補上']]],
+ ['擊敗羅姆之後才做','這幾步要等血月才會出現，不必急。',[
+  ['eileen','gc','先和大教堂外階梯上的艾琳說話，再進去打該隱赫斯特的血腥烏鴉，最後回來找她','烏鴉獵人徽章、獵人符文','順序錯了她會敵對'],
+  ['girl','cy','把紅色信使緞帶交給窗前的姊姊，重新讀取後到窗下梯子撿屍體','白色信使緞帶','這是女孩支線唯一的收尾'],
+  ['iosefka','sick','（若血月前沒殺）手術台上的冒牌約瑟夫卡不反抗，殺死她','三分之一的臍帶','孩童的開始結局要三條臍帶'],
+  ['gilbert','cy','窗邊野獸化的吉爾伯特，打倒他','爪印符文','血月前送的火焰噴射器不受影響']]],
+ ['交出未拆封的召喚信之前','該隱赫斯特城堡（要先拿到診所二樓的召喚信）。兩邊都想要的話，順序很重要。',[
+  ['annalise','vqc','先在王座戴上幻象王冠，向女王跪拜加入污穢之血族','腐敗符文、該隱赫斯特徽章、「敬意」手勢','先拿女王這邊的東西，再走阿爾弗雷德那條'],
+  ['alfred','cw','裝著腐敗符文時，把未拆封的召喚信交給阿爾弗雷德，之後回女王房間和他說話，再回初遇地點','車輪獵人徽章、「咆哮」手勢、女王之肉、光輝符文','Fextralife 寫明加入污穢之血族後交信是安全的','交信後女王會被打碎；打倒伊碧塔絲後可在絕望祭壇用女王之肉讓她復活。只想留女王當契約主就別交信']]],
+ ['擊敗米寇賴許（曼希斯的夢魘）之後','亞莉安娜會從小教堂離開。',[
+  ['arianna','tomb','到亞丹之墓往大教堂區的通道找她，決定要不要殺嬰兒','殺：三分之一的臍帶、亞莉安娜的鞋子；不殺：她和嬰兒都活著','照你的臍帶需求選','若約瑟夫卡那邊拿的是臍帶，就能三條湊齊而不必殺嬰兒']]],
+ ['和杰爾曼說話之前','擊敗梅高的奶媽後還能回各地收集；回夢境和杰爾曼說話選結局就進下一輪，這一輪的東西要在那之前拿完。',[
+  ['','aow','廢棄舊工場撿臍帶，並把小髮飾交給夢境的人偶','三分之一的臍帶、淚石','臍帶四條裡固定的一條'],
+  ['','wnl','擊敗梅高的奶媽','三分之一的臍帶','另一條固定的臍帶'],
+  ['','dream','想看孩童的開始結局：和杰爾曼說話前先吃下三條臍帶','第三個結局','吃兩條以下只能看前兩個結局']]],
+ ['沒有時限，但要照順序','這幾條不會因為劇情推進而消失，照步驟做就好。',[
+  ['djura','oy','去地下監獄帕爾的房間走一趟，再從舊雅南後方繞回鐘樓，選「饒過舊雅南的野獸」','火藥桶獵人徽章、「拍去灰塵」手勢','野獸照樣會攻擊你，但別在鐘樓附近讓牠們死；入夜不影響這條支線','拿到徽章後再殺他，信使會開始賣灰燼獵人套裝'],
+  ['patches','fw','從紅燈籠窗戶拿扁桃石，跟著他的陷阱走，最後在教學大樓一樓和他說話','「求饒」手勢、逆時針變態符文','對話兩個選項結果相同，選完再跟他說一次話才給符文','Fextralife 教學大樓二樓頁寫：把對話聽完後再殺他，可拿偉大存在的智慧；但帕奇頁另寫「之後在教學大樓殺他什麼都不掉」，兩頁說法不一'],
+  ['valtr','fw','加入聯盟，裝備不潔符文擊碎 5 隻害蟲，回小屋','不潔符文、聯盟長的鐵盔','不攻擊他就不會錯過'],
+  ['simon','hn','DLC：一路不攻擊西蒙，到燈塔小屋多和他說幾次話','西蒙的弓刃、地下牢房內室鑰匙','鑰匙是布拉多支線最後一步要用的'],
+  ['brador','ucp','DLC：每次入侵都打倒他，最後用內室鑰匙開牢房殺他','三件布拉多裝備、布拉多的證詞、放血者','鑰匙只有西蒙給'],
+  ['adeline','rh','DLC：身上不帶其他 NPC 的血，把腦液交給聖女艾德琳','艾德琳之血、陽台鑰匙、乳草符文','帶著亞莉安娜之血等東西可能無法觸發']]]];
+function routeView(){
+ const qn=k=>{const q=QUESTS.find(x=>x.k===k);return q?'<span class="chip qn" data-go="q-'+k+'">'+q.n+'</span>':''};
+ const lamp=id=>id==='dream'?'<span class="chip" data-go="dream">獵人夢境</span>':chip(id);
+ return '<p class="crumb">總覽</p><h1>最佳 NPC 選擇路線</h1><p class="en">照遊戲進度排，每一段都是「過了這個事件就做不到」</p>'+
+ '<div class="warn">每列寫做什麼、在哪盞燈附近、拿到什麼，以及為什麼這樣選。點 NPC 名字可看完整支線，點提燈名字可跳到那盞燈。標「取捨」的地方兩邊都有好處，照你想要的選。</div>'+
+ '<nav class="qidx">'+ROUTE.map((c,i)=>'<a href="#rt-'+i+'" data-rt="'+i+'">'+(i+1)+'. '+c[0]+'</a>').join('')+'</nav>'+
+ ROUTE.map((c,i)=>'<section class="card wide rt" id="rt-'+i+'"><h2><span class="rn">'+(i+1)+'</span>'+esc(c[0])+'</h2><p class="rd">'+esc(c[1])+'</p><ol class="rl">'+
+  c[2].map(r=>'<li><div class="rh">'+(r[0]?qn(r[0]):'')+lamp(r[1])+'</div><p class="ra">'+esc(r[2])+'</p><p class="rr"><b>拿到</b>'+esc(r[3])+'</p><p class="rw2"><b>為什麼</b>'+esc(r[4])+'</p>'+(r[5]?'<p class="rt2"><b>取捨</b>'+esc(r[5])+'</p>':'')+'</li>').join('')+
+  '</ol></section>').join('')+
+ '<p class="src" style="margin-top:14px"><b>來源</b>Fextralife Bloodborne Wiki（Game Progress Route、各 NPC 頁）與 game-checklists.com 的支線總表。兩邊說法不一時，取較保守的時限。</p>';
+}
+const RT={
+'sick-cy':['ok','Fextralife：雅南中部',[['go','從一樓病房走出診所，到外面的庭院'],['ld','爬上庭院的梯子'],['sc','上面拉拉桿打開閘門。之後打倒持木盾的獵人和四人巡邏隊，這道閘門會把診所、梯子和提燈連起來'],['lamp','雅南中部提燈'],['npc','提燈旁掛紅燈籠的窗戶：吉爾伯特']]],
+'cy-gb':['ok','Fextralife：雅南中部',[['go','吉爾伯特家右邊，下樓梯往左；橋上木箱後有拿斧頭的獵人'],['it','噴泉廣場：烏鴉、兩個油罐；磚塊巨人守著火把和輸血液'],['sc','某戶窗前左邊的木桶可以打破，通往狗籠和「黑屋」，屋裡的拉桿打開回提燈的閘門'],['go','上層廣場有瘋狗和四名獵人，閘門後有冷血露'],['npc','台階上的信使給召喚鈴和靜默鈴'],['boss','大橋上：馬車、烏鴉、磚塊巨人，接著是可選首領聖職者野獸'],['lamp','打倒後在大橋盡頭點亮巨大橋梁提燈']]],
+'cy-tomb':['ok','Fextralife：雅南中部',[['go','大橋樓梯對面的樓梯上去，平台有石子×10和血石碎片'],['ld','打破木桶的小路通到梯子，往下進下水道'],['it','下水道：橫梁上的粗冷血露；拿矛的大獵人守著獵人套裝；梯子和平台上方有小音樂盒'],['npc','過橋到有磚塊巨人的教堂：小女孩的窗前。旁邊的梯子連回噴泉捷徑'],['npc','狗籠和神殿一帶：孤獨的老婆婆在門後；烏鴉獵人艾琳給大膽獵人標記×4'],['it','水道：鋸槍；食人豬守著冷血露和鋸獵人徽章'],['ld','食人豬後隧道左邊的梯子，上面有滾火球的磚塊巨人'],['up','升降梯捷徑：搭上去連回提燈附近'],['boss','搭升降梯回來，走上最後一段樓梯到墓園，打蓋斯科恩神父'],['lamp','打倒後點亮亞丹之墓提燈']]],
+'tomb-cw':['ok','Fextralife：雅南中部',[['it','要拿約瑟夫卡的輸血液就趁現在：觸發亞丹小教堂的動畫之後就拿不到了'],['it','可選：打倒神父後走上墓地的樓梯，左邊柵欄的缺口通到屋頂，屍體身上有紅寶石胸針'],['go','回到最上層，打開大門，沿著沒有敵人的路走到亞丹小教堂'],['ld','進大教堂區路上有梯子通往一間書房，裡面有筆記'],['lamp','大教堂區提燈，就在亞丹小教堂裡'],['npc','門邊的亞丹小教堂居民：先和他說話，NPC 才能送來這裡']]],
+'cw-gc':['part','Fextralife：大教堂區',[['key','進大教堂要二選一：有獵人首領紋章（打倒聖職者野獸和神父後，在獵人夢境向浴盆信使買，10,000 血之回響），或先在舊雅南打倒渴血怪獸，醫療教會工坊的門才會開，才能從工坊繞過去。照本站順序，這段排在舊雅南之後'],['go','出小教堂下樓梯打倒教會醫師，往下到小營火；火把暴民和獵犬。這一段和往舊雅南的路一樣，有瘋狗和步槍獵人的樓梯是往舊雅南祭壇，不是往大教堂'],['sc','第一道閘門：等教堂巨人爬上樓梯，往他走來的方向跑，拉拉桿關上身後的閘門'],['it','教堂巨人那條路往左，有兩隻磚塊巨人和烏鴉的空地：斷橋盡頭附近有單眼望遠鏡'],['key','有獵人首領紋章：回到第一隻教堂巨人那裡走上樓梯，打開往圓形廣場的門。沒有紋章：要先在舊雅南打倒渴血怪獸，醫療教會工坊的門才會開；進工坊的大洞，沿底部走，搭升降梯上去，再從平台跳到閘門另一邊'],['it','第二道閘門前後：粗冷血露、毒飛刀×12'],['npc','下層的窗戶：亞莉安娜、偏執的老人'],['ld','附近教堂的梯子上屋頂，拉拉桿打開圓形廣場的門；左邊梯子上有麻痺霧和黑色信使帽'],['boss','從圓形廣場走上大階梯，正前方是阿梅利亞主教'],['lamp','打倒後點亮大教堂提燈']],'Fextralife 沒寫清楚從小營火到教堂巨人那條路的確切方向，到了現場請以遊戲為準。'],
+'cw-oy':['ok','Fextralife：大教堂區',[['go','從提燈往下，過了樓梯上的瘋狗和步槍獵人'],['sc','進門到祭壇上方的陽台，拉拉桿讓祭壇移開，露出往舊雅南的路'],['it','拉桿房上方左邊的平台：狂人智慧'],['it','祭壇底下：回火血寶石'],['lamp','經過狼人的房間，階梯底就是舊雅南提燈，房裡有解毒劑×4']]],
+'oy-cgc':['ok','Fextralife：舊雅南',[['go','打開提燈前的黑色大門，跳下去有血石碎片和獵人火把，下面兩隻披風野獸埋伏'],['npc','經過營火往右會聽到杜拉警告；鐘樓上的加特林機槍就是他，先別理他'],['it','教堂附近：火紙；右邊房間的血寶石'],['it','出口 A 旁的開口跳下去：寶箱裡回火血寶石，樓上有步槍矛和焦黑獵人套裝'],['go','兩條路選一條：A 爬梯從陽台割斷繩子讓油落下；B 走廢棄大樓，底層祭壇有狂人智慧和儀式之血'],['ld','入口 B 直走有輸血液×6，右邊梯子爬上去打開捷徑，通到杜拉那層'],['key','走廊盡頭往黑暗怪獸帕爾的門，現在打不開'],['sc','往 C 點：過橋左轉有野獸血丸×6，野獸撞開的門露出捷徑 C'],['boss','穿過有火堆和披風野獸的空地，觸發渴血怪獸（坡道旁的紙條可召喚阿爾弗雷德）'],['lamp','打倒後點亮良善金杯教會提燈；之後各地會出現綁架者']]],
+'cw-aow':['ok','Fextralife：廢棄舊工場、聖餐符文',[['key','條件：打倒渴血怪獸後，提燈出門右邊的門才會開'],['up','搭升降梯上去；上去後第一個房間的寶箱有聖餐符文'],['go','穿過有加特林輪椅獵人的房間，過橋'],['go','別進下一棟建築，繞到右側跳下去，進前方門口，是一座有木頭鷹架、往下的暗塔'],['go','先跳到走道前左下方的小平台，再往下一層進門。可以丟發光硬幣照亮落點'],['lamp','廢棄舊工場提燈，在建築中央'],['it','記憶祭壇上的三分之一的臍帶、衣櫃裡的小髮飾、門外左邊的古老獵人之骨']]],
+'aow-ucw':['ok','Fextralife：大教堂區上層',[['key','先在未見之村亞哈古爾拿到上層大教堂鑰匙'],['go','起點其實是醫療教會工坊（往舊工場路上的那棟），走到頂樓打開原本上鎖的門'],['go','打倒第一隻天之幼蟲，上樓梯，閘門邊有藍色秘藥'],['lamp','過橋打倒兩名教會僕人，後面就是大教堂區上層提燈']]],
+'ucw-lfg':['ok','Fextralife：大教堂區上層、孤兒院',[['it','提燈後右邊的半圓區盡頭：大湖符文'],['go','爬樓梯到營火，有拿火焰鐮刀的教會僕人'],['it','暗房：吸腦者、聖歌團套裝；右邊走廊盡頭狂人智慧'],['go','走廊盡頭的門到大廳上方陽台，下樓時天花板會掉下野獸'],['it','右後方窄廊：宇宙之眼觀察者徽章；大門旁：儀式之血'],['ld','爬梯子上陽台，打倒兩隻吸腦者，其中一隻掉孤兒院鑰匙'],['sc','下樓梯打開狼撞破窗戶旁的捷徑；陽台雕像教你「交感」手勢'],['key','走到大廳底，用孤兒院鑰匙開巨大的門'],['boss','左轉上樓梯過橋，盡頭的大房間打天庭使者'],['lamp','打倒後點亮明花花園提燈']]],
+'lfg-aod':['ok','Fextralife：絕望祭壇',[['go','打破明花花園提燈旁的窗戶跳下去'],['go','落地後先打兩個藍色的外星人模樣敵人'],['up','搭升降梯往下'],['boss','宇宙之女伊碧塔絲'],['lamp','打倒後點亮絕望祭壇提燈']]],
+'cw-hcl':['ok','bloodborne-wiki.com：大教堂區；Fextralife：漢威克陰森小巷',[['key','不用先打阿梅利亞，但要先到得了大教堂前的圓形廣場：有獵人首領紋章，或先打倒舊雅南的渴血怪獸，從醫療教會工坊繞過去（同「大教堂區 → 大教堂」那段）'],['go','照「大教堂區 → 大教堂」的路線走到圓形廣場，走上大階梯'],['go','大階梯頂：正前方是大教堂（阿梅利亞），往左走（從大教堂出來是右邊），穿過隧道到墓地。往右是斷崖和通往噩夢邊境、教學大樓的房間'],['go','墓地有很多步槍獵人和獵犬；直走到大木門'],['lamp','門後找到漢威克陰森小巷提燈；附近會有第二波獵犬和步槍獵人']]],
+'gc-hcl':['ok','Fextralife：漢威克、大教堂區',[['go','大階梯頂往左（從大教堂出來是右邊），穿過隧道到墓地'],['go','直走到大木門'],['lamp','門後找到漢威克陰森小巷提燈；附近會有第二波獵犬和步槍獵人']]],
+'hcl-wa':['ok','Fextralife：漢威克陰森小巷',[['go','下樓梯打倒墓地老婦，左邊推車上有充血的眼球'],['it','面對斷頭推車往右：雙血石碎片×2、尖叫的 NPC 房子、狂人智慧；左邊的電梯捷徑暫時不能用'],['go','推車旁樓梯往上，樹上屍體有粗冷血露；第二段樓梯有磚塊巨人'],['go','上坡左轉上樓梯，小心左邊埋伏，到烏鴉區'],['up','這裡可以啟動電梯捷徑'],['go','右邊窄路走到臨時木橋，後面有骨髓灰×8；過橋進穀倉'],['ld','爬穀倉的梯子，打倒徘徊的瘋子拿充血的眼球'],['sc','穿過破損的圓形建築下樓，外面兩名處刑人；左轉打開捷徑閘門'],['it','閘門外懸崖邊：湖符文'],['it','回岔路往上坡：處刑人守著有回火血寶石的寶箱'],['boss','進建築下樓梯，打漢威克的女巫'],['lamp','打倒後點亮女巫的住處提燈']]],
+'wa-fcc':['ok','Fextralife：該隱赫斯特召喚信；bloodborne-wiki.com、Twinfinite：該隱赫斯特',[['key','條件：打倒漢威克的女巫，並帶著約瑟夫卡診所二樓的該隱赫斯特召喚信'],['go','從女巫之家提燈走出房間，門外有兩個處刑人模樣的敵人'],['go','到漢威克十字路口，中間有一根很大的方尖碑'],['go','走近方尖碑會播動畫，馬車來接你；上車就直接到該隱赫斯特'],['go','下車走過橋'],['lamp','城門打開就是被遺忘的該隱赫斯特城堡提燈']]],
+'fcc-ls':['ok','Fextralife：被遺忘的該隱赫斯特城堡；game-checklists：提燈清單',[['go','往左走向金色大門（右邊是第一條捷徑），路上三對吸血野獸，有麻痺霧'],['go','大廳：搜屍體會叫出寡婦；樓梯左上打倒契約騎士'],['it','寡婦房間寶箱：貴族服；城牆上打石像鬼，塔頂有血石塊'],['sc','圖書館：往左跑進小房間，打開回第一盞燈的捷徑；升降梯旁寶箱有污穢之血名冊'],['ld','從房間左側跳下小屋頂，進開著的窗戶，拉桿放下梯子，捷徑通回圖書館'],['go','屋頂：沿著塔頂邊緣、窄橋跳到另一個圓屋頂，爬梯，拿血族冷血露和狂人智慧'],['boss','屋頂的拱門進去：殉教者洛格力斯'],['lamp','洛格力斯的座椅提燈']]],
+'ls-vqc':['ok','Fextralife：被遺忘的該隱赫斯特城堡',[['it','撿起並裝備洛格力斯掉的幻象王冠'],['go','走到王座原本的位置，觸發動畫，出現隱藏房間'],['go','進建築爬樓梯到女王房間'],['it','往前走，右邊有未拆封的召喚信'],['npc','女王安娜莉絲：跪拜後選擇要不要加入污穢之血族'],['lamp','轉身就是女王房間的提燈']]],
+'cw-fw':['ok','Fextralife：禁忌森林',[['key','條件：擊敗阿梅利亞，摸她身後的祭壇得到暗號'],['go','走出教堂，下到有兩隻睡著的教堂巨人的墓地'],['go','從巨人身後的側門往左，下樓梯經過阿爾弗雷德，到上鎖的門前說出暗號'],['npc','門內坐在椅子上的人；拿狂人智慧，走螺旋梯下到森林'],['it','樹後粗冷血露；大獵人和丟油罐的敵人守著石子'],['it','第一個岔路往右：處刑人守著狂人智慧和精良血寶石'],['lamp','左邊路走下去就是禁忌森林提燈'],['npc','提燈右邊的小屋（之後的捷徑）：聯盟長瓦爾特']]],
+'fw-fg':['ok','Fextralife：禁忌森林',[['go','村子：清房子拿野獸血丸，小心中間的陷阱坑'],['go','大砲街：等砲彈落地，或從右邊第一間房子後面繞過去'],['npc','風車屋頂：可疑的乞丐（送去診所）'],['up','搭升降梯到上層，穿過閘門，打開回第一盞燈的捷徑'],['it','左、中、右三條路：蛇群、守墓人套裝、逆時針變態符文'],['go','「豬灣」：打倒食人豬，走到閘門'],['boss','雅南之影'],['lamp','打倒後點亮禁忌墓地提燈']]],
+'fw-sick':['ok','Fextralife：該隱赫斯特召喚信、禁忌森林',[['go','從禁忌森林提燈過橋，貼著左邊的牆走，經過村子入口和掛紅燈的房子'],['go','繞到房子後面，進有毒水的洞穴（水裡有慢性毒）'],['ld','爬兩段長梯回到雅南中部，打開上面左邊的閘門'],['ld','再爬最後一段梯子到診所屋頂，從二樓窗戶進去'],['it','走廊右轉：該隱赫斯特召喚信；後側寶箱：聖餐符文'],['npc','走廊左轉：冒牌約瑟夫卡'],['lamp','診所的一樓病房提燈']]],
+'fg-byr':['ok','Fextralife：拜爾金沃斯',[['go','從禁忌墓地提燈往森林反方向走，穿過拱門進入狹窄的林間隧道'],['go','隧道盡頭右邊的樹後有眼球怪埋伏'],['it','左邊屍體：狂人智慧'],['lamp','走出林間小路，正前方就是拜爾金沃斯提燈']]],
+'byr-ml':['ok','Fextralife：拜爾金沃斯、月畔湖',[['go','提燈右邊樓梯上去，打倒三隻眼球怪；右邊小樓梯的樹旁有奧秘湖符文'],['go','下到庭院往湖邊，走橋下中間的路，左邊有狂人智慧'],['it','左邊陽台下：偉大存在的智慧；對面：鎮靜劑×5'],['sc','回到房子，提燈旁閘門另一邊的拉桿打開捷徑'],['npc','一樓：獵人尤莉耶會攻擊，打倒後打開另一側的捷徑門'],['ld','二樓後面的梯子上三樓，桌上拿月下觀測室鑰匙'],['npc','用鑰匙開二樓陽台門：威廉老師（說話得 2 啟蒙）'],['go','走到陽台盡頭，跳進湖裡'],['boss','羅姆（打倒後進入血月）'],['lamp','點亮月畔湖提燈；第一次使用會把你送到大教堂區右側']]],
+'gdb-oy':['ok','bloodborne-wiki.com：未見之村亞哈古爾；Fextralife：舊雅南',[['boss','打倒黑暗怪獸帕爾，得到火花獵人徽章，點亮黑暗怪獸墳場提燈'],['sc','打開附近的大木門，通到舊雅南後段'],['go','這扇門就是舊雅南那條死巷：披風野獸巡邏處右邊、有兩個血石碎片的走廊，原本打不開往帕爾的門'],['lamp','之後黑暗怪獸墳場提燈就是到舊雅南後段的捷徑']]],
+'cw-hg':['ok','Fextralife：地下監獄',[['key','條件：打倒渴血怪獸後，各地出現扛麻袋的綁架者'],['go','被綁架者打倒，會被裝進麻袋，在沒上鎖的牢房醒來'],['npc','出牢房右轉、下樓梯，盡頭房間是修女艾德拉（要穿教會服裝）'],['lamp','回牢房往前走小樓梯跑到四樓，先點亮地下監獄提燈（綁架者很危險）']]],
+'hg-gdb':['ok','Fextralife：地下監獄',[['sc','提燈兩側的門可從外面打開，是捷徑'],['go','二樓房間有兩隻漢威克女巫埋伏，衝出門外再一隻一隻打'],['go','過閘門有兩個綁架者在桌邊，從平台跳下去就是帕爾。跳下去就回不去了，先準備好再跳'],['boss','黑暗怪獸帕爾（杜拉支線只要走進房間一次）'],['lamp','打倒後點亮黑暗怪獸墳場提燈']]],
+'hg-yv':['ok','bloodborne-wiki.com：未見之村亞哈古爾；game-checklists：提燈清單',[['key','血月前走不到未見之村提燈：這盞燈在血月後的亞哈古爾，要打倒羅姆後，從大教堂區那扇門進去（見「大教堂 → 未見之村亞哈古爾」）'],['go','血月前從監獄出去，只走得到亞哈古爾小教堂、主街西側和往外的小路；主街的閘門關著，升降梯也還不能用'],['up','監獄提燈附近有一座升降梯，Fextralife 建議先不要搭'],['it','往外的路：一隻食人豬守著雷紙×5；遠處左邊有小雷霆；三個狂人智慧和亞哈古爾套裝在上鎖的門附近'],['key','打倒羅姆之後，地下監獄提燈就壞掉不能用了，之後要從亞哈古爾小教堂提燈走過來'],['lamp','未見之村亞哈古爾提燈（打倒羅姆後）']]],
+'gc-yv':['ok','Fextralife：未見之村亞哈古爾、月畔湖',[['key','條件：擊敗羅姆，進入血月'],['go','使用月畔湖提燈，會被送到大教堂區右側、小亞彌達拉所在的地方'],['go','原本上鎖的門現在開了，通往亞哈古爾'],['go','下樓梯到廣場，鐘女會叫出兩群獵人暴民；樓梯和牆之間有狂熱冷血露'],['lamp','繼續往下就是未見之村亞哈古爾提燈']]],
+'yv-yc':['ok','Fextralife：未見之村亞哈古爾',[['go','走左邊樓梯，或從右邊欄杆跳下；暴民後面有血石塊'],['up','右邊樓梯：亞哈古爾頭盔、小亞彌達拉，還有之後才能用的電梯捷徑'],['go','左邊樓梯進暗屋，先殺樓上的鐘女，籠子裡有雷電濕血寶石'],['sc','右邊的門打開捷徑；打倒另一個鐘女和輪椅暴民後，打開她身後的捷徑'],['it','從欄杆缺口跳到平台，打倒鐘女後跳進中央籠子：上層大教堂鑰匙；寶箱：小雷霆'],['lamp','衝下樓梯，進小亞彌達拉下方的建築：亞哈古爾小教堂提燈']]],
+'yc-ap':['ok','Fextralife：未見之村亞哈古爾',[['go','從右邊庭院門出去，過樹後從破欄杆跳下，往下打瘋狗、鐘女、暴民、磚塊巨人，有輸血液×8'],['go','原本監獄提燈那棟建築現在有三名敵對獵人（可引進牢房關門），掉狂人智慧和爪印符文'],['go','出門後食人豬換成亡者融合體，怕雷'],['up','回到主提燈附近啟動電梯捷徑，搭到一半翻滾跳到屋頂'],['go','打倒兩隻瘋狗，進有小浴缸的房間，調查浴缸進入下一區'],['ld','打倒會叫出強敵的鐘女，爬梯子下到街上'],['boss','跑下坡到拱門：再誕者'],['lamp','打倒後點亮降生廣場提燈']]],
+'ap-lb2':['ok','Fextralife：教學大樓二樓、降生廣場',[['go','經過降生廣場提燈往前'],['npc','調查廣場上的木乃伊（米寇賴許）'],['lamp','被傳送到教學大樓二樓提燈']]],
+'lb2-nom':['ok','Fextralife：教學大樓二樓、曼希斯的夢魘',[['go','出提燈房，打開正對面的門；繞圓形房間拿鎮靜劑×5，回門口時黏液學者從天花板掉下'],['it','主走廊右邊的門到講堂陽台，對面房間寶箱：聖餐符文；地上有血石塊'],['ld','教堂巨人後面的梯子下到一樓，帕奇在那裡（手勢和逆時針變態符文；之後殺他可拿偉大存在的智慧）'],['go','爬回梯子，打開右邊的大門'],['lamp','進入曼希斯的夢魘，過了第一隻銀色野獸往左，斜坡上打倒野獸，提燈在破牆後']]],
+'gc-lb':['ok','Fextralife：教學大樓',[['key','帶著帕奇給的扁桃石'],['go','到大教堂右邊的教堂，讓看不見的小亞彌達拉抓住你'],['lamp','動畫後在教學大樓一樓提燈旁醒來']]],
+'lb-nf':['ok','Fextralife：教學大樓、噩夢邊境',[['npc','左邊門出去，對面的門可以聽到帕奇說話'],['it','有黏液學者掉下來的房間：講桌上有講堂鑰匙，中間屍體有學生套裝'],['go','主走廊盡頭的雙開門通往噩夢邊境'],['go','走進發光的門'],['lamp','到洞穴裡的噩夢邊境提燈']]],
+'nf-ac':['ok','Fextralife：噩夢邊境',[['go','出洞穴走左邊坡道，坡道頂有狂人智慧；下面是通往首領的電梯井捷徑，先鎖著'],['go','靠右邊平台走，過橋會被兩名獵人埋伏'],['it','左邊坡道跳過缺口：消退湖符文'],['go','走右邊岔路（比毒沼好走），三隻雪人會丟石頭'],['sc','三岔路往左。直走會回提燈，站在墓碑尾端讓它倒下，變成捷徑'],['npc','橋上帕奇用寶物引你過去，再把你推下崖'],['it','掉下去後：冷血花苞、輸血液；毒沼裡有偉大存在的智慧（先吃解毒劑）'],['go','出隧道左轉到大沼澤往右，藍色燈籠和雪人旁是出口；冬日提燈會讓你發狂'],['sc','打倒樓梯上最後一隻銀色野獸，走電梯井捷徑'],['boss','亞彌達拉'],['lamp','打倒後點亮亞彌達拉的房間提燈']]],
+'nom-mlb':['ok','Fextralife：曼希斯的夢魘',[['go','從曼希斯提燈走右邊，經過丟石頭的雪人'],['lamp','不能動的裝置旁就是梅高的房間：底部提燈（往上的升降梯先鎖著）']]],
+'mlb-mlm':['ok','Fextralife：曼希斯的夢魘',[['go','從曼希斯提燈走左邊：三隻銀色野獸、過橋、四隻雪人，到城堡門；進門左邊有血石塊'],['go','先殺陽台上的鐘女，拿血族冷血露；清掉吊著的夢魘使徒'],['npc','過橋打敵對獵人：聖歌團情報員艾德加；隔壁寶箱有黃色背骨×2'],['up','梅高侍從的房間右邊有綠光：升降梯捷徑回底部提燈，同時解鎖那座升降梯'],['up','打倒梅高的侍從長，搭升降梯上去；吊籠裡的狗頭烏鴉掉回火濕血寶石'],['go','左邊門過橋，打骷髏人偶，到米寇賴許的門'],['boss','米寇賴許（迷宮裡有鐵門鑰匙）'],['lamp','從迷宮上方出口出去，橋已升起：梅高的房間：中央提燈']]],
+'mlm-wnl':['ok','Fextralife：曼希斯的夢魘',[['it','可選：左邊樓梯上去，搭吊籠下去，經秘道到冬日提燈的橋，坑對面屍體有血石塊'],['go','回到剛才跳下的地方走左邊：雅南之影、食人豬；路邊有濕血寶石和血族冷血露'],['go','走過四個雅南之影，左邊樓梯下再兩個，殺鐘女'],['npc','上樓梯遇到蘇美魯女王雅南；她左邊往下有約瑟夫卡的輸血液'],['up','門口的升降梯是回中央提燈的捷徑'],['boss','穿過大門搭升降梯：梅高的奶媽（掉三分之一的臍帶）'],['lamp','打倒後點亮奶媽的月象觀測台提燈']]],
+'cw-hn':['ok','Fextralife：獵人的夢魘',[['key','擊敗阿梅利亞後，在獵人夢境拿到血醉獵人之眼'],['go','大教堂區走下樓梯到墓碑區，讓發藍光的敵人抓住你'],['lamp','獵人的夢魘提燈（一座陰森的小教堂）']]],
+'hn-nc':['ok','Fextralife：獵人的夢魘；bloodborne-wiki.com：獵人的夢魘',[['it','提燈旁：狂熱冷血露、雙血石碎片、古老獵人手套；有野獸鉈獵人'],['sc','往右穿過烏鴉後面的閘門，打開回起點的捷徑'],['sc','下層拉桿打開閘門和第一條捷徑；閃開滾下來的火球'],['it','大教堂祭壇上的生物身上：眼之吊墜'],['go','下洞穴經過砲台獵人，暗屋裡有延遲汽油彈和爆炸錘；左門通雅南中部，右門通血河'],['npc','血河：上樓梯到橋，走廊盡頭是西蒙（回答肯定的話）；盡頭的門是回小教堂的捷徑'],['ld','過洞穴後爬梯子上高處：警察服'],['go','越過山丘到寬廣區域：拿教會砲和拿刀的兩名牧師'],['lamp','上鎖閘門右邊的建築裡是第二盞燈：噩夢教會提燈，在教會裡的石棺旁']]],
+'nc-ucp':['ok','Fextralife：獵人的夢魘；bloodborne-wiki.com：獵人的夢魘',[['it','燈後：雙血石碎片、老獵人亨利艾特的召喚記號'],['it','跳進血池：輸血液、油罐、迴旋鋸'],['go','斜坡上小心收眼者的石子陷阱，從懸崖背後打她'],['boss','路德維希（房間前可召喚瓦爾特），打倒後拿到月光聖劍'],['npc','重新讀取後，西蒙在遺體旁，把對話聽完'],['lamp','打倒路德維希後，首領房間裡出現地下屍堆提燈']]],
+'ucp-ngc':['ok','Fextralife：獵人的夢魘；bloodborne-wiki.com：獵人的夢魘',[['go','路德維希後的走廊：教會僕人、輪椅暴民；左邊牢房有狂熱冷血露'],['npc','布拉多等人被關在牢房（鑰匙在研究大廳）；開著的牢房有格拉迪亞之拳'],['it','樓梯上的床房：偉大存在的智慧；三隻大老鼠守著血石塊'],['up','祭壇升到研究大廳後，再出現第二座祭壇和勞倫斯的頭骨；搭下去有教會砲寶箱'],['boss','帶頭骨回夢魘大教堂（拿眼之吊墜的地方）打初代教區長勞倫斯'],['lamp','打倒勞倫斯後，夢魘大教堂（首領房間）出現提燈']]],
+'ngc-rh':['ok','bloodborne-wiki.com、Fextralife：獵人的夢魘、研究大廳',[['key','條件：打倒路德維希，並拿到夢魘大教堂祭壇上的眼之吊墜'],['go','實際上是從地下屍堆出發：走到恢復室，兩名教會醫生守著手術祭壇，先打倒他們'],['up','把眼之吊墜放進房間後面的祭壇，播完動畫祭壇升到研究大廳'],['lamp','出升降梯後，左前方就是研究大廳提燈']]],
+'rh-lwg':['ok','Fextralife：研究大廳；game-checklists：提燈清單',[['go','爬樓梯清掉病患，到小平台'],['up','秘密通道：搭左邊電梯，貼左牆跳進隱藏走廊，打倒 NPC 獵人後從腦袋生物拿第一份腦液'],['npc','左邊電梯往下是聖女艾德琳的房間，交腦液'],['up','對面的升降梯到最上層陽台；五樓病房拿大頭會引來腦袋生物'],['it','鐘樓：偉大存在的智慧、血石塊；中央平台的拉桿讓中柱和樓梯升起'],['it','橫梁上的腦袋生物：第二份腦液；附近有地下牢房鑰匙；交給艾德琳換陽台鑰匙'],['go','從艾德琳房間搭電梯上去，左門到陽台右轉，上平台再走下一段樓梯到首領門'],['boss','失敗者群，掉星辰鐘塔鑰匙'],['lamp','打倒失敗者群後，出現明樹花園提燈']]],
+'lwg-act':['ok','Fextralife：研究大廳',[['key','用星辰鐘塔鑰匙打開前方的門'],['boss','瑪利亞'],['lamp','打倒後首領房間出現星辰鐘塔提燈，拿到天體鐘盤']]],
+'act-fh':['ok','Fextralife：小漁村',[['key','用天體鐘盤打開往漁村的入口'],['go','從中央的洞跳下鐘塔，沿路走'],['it','右邊鉛秘藥、前方狂人智慧；經過一位說著拜爾金沃斯的無名 NPC'],['lamp','小漁村提燈']]],
+'fh-lh':['ok','Fextralife：小漁村',[['go','右邊路：輸血液×3 旁會冒出魚人'],['it','掛綠燈的房子左邊房間：回火濕血寶石；井邊屍體：鉛秘藥×2'],['go','可選：下井打錨鯊巨人，小巨人掉落落葉'],['ld','船邊的東西先別拿；左邊山坡上屋頂，放下梯子當捷徑，穿牆洞拿悔恨套裝'],['go','過河邊的路：標槍魚人、深海獵犬、魚女巫，最後才打錨鯊巨人'],['lamp','爬到左邊燈塔：燈塔小屋提燈'],['npc','門口的西蒙：說兩次話，他留下弓刃和地下牢房內室鑰匙']]],
+'lh-coast':['ok','Fextralife：小漁村；game-checklists：提燈清單',[['go','出燈塔門左轉過橋（布拉多可能在這裡入侵）'],['ld','平台前的梯子；過橋時小心屋頂的破洞'],['go','碼頭下面爬樓梯；碼頭盡頭布拉多第二次入侵'],['go','回到第一個雷電召喚者處，爬梯和坡道進洞穴'],['sc','打開右邊閘門直走：通回燈塔小屋提燈的捷徑'],['go','左邊梯子往下，貝殼少女和半少女；洞穴半路布拉多第三次入侵'],['up','跳下平台拉拉桿，電梯下降時中間的梯子可拿詛咒濕血寶石；搭上去開閘門回燈塔房'],['up','燈塔小屋的電梯往下，經過祈禱的半少女洞穴'],['boss','科斯的孤兒'],['lamp','打倒科斯的孤兒後，出現海岸提燈']]]
+};
+
+const RTT={go:['路線','go'],sc:['捷徑','sc'],up:['電梯','up'],ld:['梯子','ld'],npc:['NPC','npc'],it:['收集','it'],boss:['首領','boss'],key:['條件','key'],lamp:['提燈','lamp']};
+function routeDiagram(k){
+ const r=RT[k];if(!r)return '';const [a,b]=k.split('-');
+ return '<div class="rd2'+(DASH.includes(k)?' dash':'')+'"><div class="rhd">'+chip(a)+'<span class="arr">→</span>'+chip(b)+'<span class="rst '+r[0]+'">'+(r[0]==='ok'?'已畫':'部分待補')+'</span>'+(DASH.includes(k)?'<span class="rsp">特殊移動</span>':'')+'</div>'+warnBox(k)+
+ '<ol class="rpath"><li class="rs start"><span class="rk lamp">起點</span>'+L[a][0]+'</li>'+r[2].map(s=>'<li class="rs t-'+s[0]+'"><span class="rk '+RTT[s[0]][1]+'">'+RTT[s[0]][0]+'</span>'+esc(s[1])+'</li>').join('')+'</ol>'+
+ (r[3]?'<p class="rmiss"><b>還缺</b>'+esc(r[3])+'</p>':'')+'<p class="rsrc">來源：'+esc(r[1])+'</p></div>';
+}
+function warnBox(k){const w=WARN[k];if(!w)return '';const c=ROUTE[w[0]],rows=c[2].filter(r=>!w[2]||w[2].includes(r[0]));
+ const qn=q=>{const x=QUESTS.find(y=>y.k===q);return x?'<b>'+x.n+'</b>：':''};
+ return '<div class="rwarn"><p class="rwh">'+esc(w[3]||'先做完再過：'+c[0])+'</p><p>'+esc(w[1])+'</p>'+(rows.length?'<ul>'+rows.map(r=>'<li>'+qn(r[0])+esc(r[2])+'</li>').join('')+'</ul>':'')+'<a href="#route" data-go="route" data-rti="'+w[0]+'">看「'+esc(c[0])+'」的完整 NPC 選擇 →</a></div>'}
+const SO=PLAY.flatMap(p=>p[3]),soI=k=>{const i=SO.indexOf(k);return i<0?999:i},bySO=(a,b)=>soI(a)-soI(b);
+function routeBlock(id){
+ const out=Object.keys(RT).filter(k=>k.split('-')[0]===id).sort(bySO),inn=Object.keys(RT).filter(k=>k.split('-')[1]===id);
+ return '<section class="card wide"><h2>路線圖 <b>從這盞燈出發</b></h2>'+(out.length?out.map(routeDiagram).join(''):'<p class="none">這盞燈是這一帶的盡頭，沒有再往下的路線。</p>')+
+ (inn.length?'<p class="rin">從這些燈走過來：'+inn.map(k=>'<span class="chip" data-go="'+k.split('-')[0]+'">'+L[k.split('-')[0]][0]+' →</span>').join('')+'</p>':'')+'</section>';
+}
+function routesView(){
+ const ks=Object.keys(RT),ok=ks.filter(k=>RT[k][0]==='ok').length;
+ const play='<div class="warn">現在照推薦遊玩順序排列，順序依 Fextralife 的「Game Progress Route」。每段路線本身是兩盞燈之間怎麼走；照這個順序走，並在紅框「先做完再過」的地方把該做的事做完，就不會錯過支線。標「可選」的區域可以跳過或晚點再來。紅框的內容和「最佳 NPC 選擇路線」頁同一份資料。</div>'+
+ '<nav class="qidx">'+PLAY.map((p,i)=>'<a href="#pl-'+i+'" data-pl="'+i+'">'+(i+1)+'. '+esc(p[0].replace(/（.*）/,''))+'</a>').join('')+'</nav>'+
+ PLAY.map((p,i)=>'<section class="card wide pst" id="pl-'+i+'" style="margin-bottom:16px"><h2><span class="rn">'+(i+1)+'</span>'+esc(p[0])+(p[4]?' <span class="opt">可選</span>':'')+'</h2><p class="rd">'+esc(p[1])+'</p>'+(p[5]>=0&&!p[3].some(k=>WARN[k]&&WARN[k][0]===p[5])?'<p class="pcp"><a href="#route" data-go="route" data-rti="'+p[5]+'">這時該做的 NPC 選擇：'+esc(ROUTE[p[5]][0])+' →</a></p>':'')+p[3].map(routeDiagram).join('')+'</section>').join('');
+ if(mode!=='hs')return '<p class="crumb">總覽</p><h1>燈與燈之間的路線</h1><p class="en">共 '+ks.length+' 段：'+ok+' 段已畫完，'+(ks.length-ok)+' 段有部分查不到</p>'+modeSw()+play;
+ return '<p class="crumb">總覽</p><h1>燈與燈之間的路線</h1><p class="en">共 '+ks.length+' 段：'+ok+' 段已畫完，'+(ks.length-ok)+' 段有部分查不到</p>'+modeSw()+'<div class="warn">現在依墓碑（地理位置）分組，不是遊玩順序。想照順序走，切回「依推薦遊玩順序」。</div>'+
+ '<div class="warn">每段路線依 Fextralife Wiki（少數用 GamerGuides）的攻略整理成步驟圖，標出捷徑、電梯、梯子、NPC 和收集品。「部分待補」表示來源沒寫清楚的地方，頁面上會寫出缺什麼，不自己編。虛線框是特殊移動，例如被抓走、搭馬車或傳送。</div>'+
+ '<div class="rleg">'+Object.values(RTT).map(t=>'<span class="rk '+t[1]+'">'+t[0]+'</span>').join('')+'</div>'+
+ HS.map(hs=>{const ks2=ks.filter(k=>hs.l.includes(k.split('-')[0]));return ks2.length?'<section class="card wide" style="margin-bottom:16px"><h2>'+hs.n+' <b>'+ks2.length+' 段</b></h2>'+ks2.map(routeDiagram).join('')+'</section>':''}).join('');
+}
+function questView(){
+ const T={good:'較好的結果',bad:'不好的結果',neutral:'取捨'};
+ const card=q=>'<section class="card wide q" id="q-'+q.k+'"><h3>'+q.n+' <small>'+esc(q.e)+'</small></h3><p>'+esc(q.d)+'</p>'+
+  (q.miss?'<div class="miss"><b>會錯過的條件</b>'+esc(q.miss)+'</div>':'')+
+  '<h4>步驟</h4><ol class="steps">'+q.s.map(s=>'<li>'+chip(s[0])+'<br>'+esc(s[1])+'</li>').join('')+'</ol>'+
+  (q.r?'<h4>沿途獎勵</h4><ul class="rw">'+q.r.map(r=>'<li><b>'+esc(r[0])+'</b>'+esc(r[1])+'</li>').join('')+'</ul>':'')+
+  '<h4>分歧與結局</h4><div class="br">'+q.b.map(b=>'<div class="'+b[3]+'"><span class="bt">'+T[b[3]]+'</span><p class="bc">如果：'+esc(b[0])+'</p><p>結果：'+esc(b[1])+'</p><p class="bo">得到：'+esc(b[2])+'</p></div>').join('')+'</div>'+
+  (()=>{const txt=JSON.stringify(q);const pl=PLACES.filter(x=>new RegExp(x[0]==='大教堂'?'大教堂(?!區)':x[0]).test(txt));return pl.length?'<h4>這條支線提到的地點</h4><ul class="rw pl">'+pl.map(x=>'<li><b>'+x[0]+'</b>'+chip(x[1])+'<br>'+esc(x[2])+'</li>').join('')+'</ul>':''})()+
+  (q.note?'<div class="src"><b>來源說法不一</b>'+esc(q.note)+'</div>':'')+'</section>';
+ return '<p class="crumb">總覽</p><h1>NPC 支線一覽</h1><p class="en">每條支線都列出步驟、分歧選擇、各自的結果與獎勵</p>'+
+ '<div class="warn">避難所怎麼選：NPC 會問你要去「亞丹小教堂」（大教堂區提燈所在的建築）還是「約瑟夫卡診所」（遊戲開場的診所）。診所裡的約瑟夫卡是冒牌貨，送去的人都會被改造成怪物，所以大多選小教堂。例外：可疑的乞丐要送診所，偏執的老人要「叫他去診所」（他會反著去小教堂）。</div>'+
+ '<section class="card wide" style="margin-bottom:18px"><h2>容易錯過的時機</h2><ul class="rw">'+MISS.map(m=>'<li>'+chip(m[0])+'<b style="min-width:0;color:var(--red2)">'+esc(m[1])+'</b>'+esc(m[2])+'</li>').join('')+'</ul></section>'+'<nav class="qidx">'+QUESTS.map(q=>'<a href="#q-'+q.k+'" data-go="q-'+q.k+'">'+q.n+'</a>').join('')+'</nav>'+
+ '<div class="grid">'+QUESTS.map(card).join('')+'</div>';
+}
+const CHAL=[
+ ['蘇美魯金杯','Pthumeru Chalice','舊雅南：擊敗渴血怪獸','第 2 層首領給蘇美魯根源聖杯；第 3 層首領給中央蘇美魯金杯'],
+ ['中央蘇美魯金杯','Central Pthumeru Chalice','蘇美魯金杯地牢第 3 層首領','第 2 層側墓的寶箱有亨特墓金杯；第 3 層首領給下層蘇美魯金杯'],
+ ['亨特墓金杯','Hintertomb Chalice','中央蘇美魯地牢第 2 層的側墓寶箱','第 3 層首領給下層亨特墓金杯'],
+ ['下層蘇美魯金杯','Lower Pthumeru Chalice','中央蘇美魯金杯地牢第 3 層首領','第 4 層首領給被詛咒的污穢金杯'],
+ ['下層亨特墓金杯','Lower Hintertomb Chalice','亨特墓金杯地牢第 3 層首領','第 3 層首領也給「短儀式根源聖杯」'],
+ ['被詛咒的污穢金杯','Cursed and Defiled Chalice','下層蘇美魯金杯地牢第 4 層首領','詛咒地牢：你的最大血量減半。第 3 層首領給大蘇美魯伊爾金杯'],
+ ['大蘇美魯伊爾金杯','Great Pthumeru Ihyll Chalice','污穢金杯地牢第 3 層首領','儀式要用曼希斯之腦掉的「活體絲線」；蘇美魯女王雅南在這裡'],
+ ['病患羅蘭金杯','Ailing Loran Chalice','教學大樓路線：擊敗亞彌達拉','第 3 層首領給下層羅蘭金杯'],
+ ['下層羅蘭金杯','Lower Loran Chalice','病患羅蘭金杯地牢第 3 層首領','第 3 層首領給下層病患羅蘭根源聖杯'],
+ ['伊茲大金杯','Great Isz Chalice','絕望祭壇：擊敗伊碧塔絲','第 3 層首領給伊茲根源聖杯']];
+/* shared chalice glyphs: copied exactly from Fextralife (Shared Chalice Dungeons; Blood Rock page). status unknown */
+const ROOTC={
+ pr:['蘇美魯根源聖杯','Pthumeru Root Chalice','1','蘇美魯金杯第 2 層首領（無情的看守者）','儀式之血(1)×2、墓地黴菌(1)×3、1,000 回響'],
+ cpr:['中央蘇美魯根源聖杯','Central Pthumeru Root Chalice','2','中央蘇美魯金杯第 2 層首領（古神看守者）','儀式之血(2)×8、墓地黴菌(2)×6、1,800 回響'],
+ lpr:['下層蘇美魯根源聖杯','Lower Pthumeru Root Chalice','3','下層蘇美魯金杯第 3 層首領（羅姆）','儀式之血(3)×12、墓地黴菌(3)×8、3,200 回響'],
+ hr:['亨特墓根源聖杯','Hintertomb Root Chalice','2','亨特墓金杯第 2 層首領（不死巨人）','儀式之血(2)×8、墓地黴菌(2)×10、充血的眼球×3、1,800 回響'],
+ lhr:['下層亨特墓根源聖杯','Lower Hintertomb Root Chalice','3','下層亨特墓金杯第 2 層首領（被遺忘的瘋子）','儀式之血(3)×12、墓地黴菌(3)×3、充血的眼球×6、3,200 回響'],
+ alr:['病患羅蘭根源聖杯','Ailing Loran Root Chalice','4','病患羅蘭金杯第 2 層首領（渴血怪獸）','儀式之血(4)×14、冷血花苞×3、墓地黴菌(4)×3、5,500 回響'],
+ llr:['下層羅蘭根源聖杯','Lower Loran Root Chalice','5','下層羅蘭金杯第 3 層首領（羅蘭黑暗怪獸）；Fextralife 的金杯表寫成 Lower Ailing Loran Root','儀式之血(5)×13、盛開的冷血花×4、墓地黴菌(5)×5、紅色果凍×1、11,500 回響'],
+ pir:['蘇美魯伊爾根源聖杯','Pthumeru Ihyll Root Chalice','5','大蘇美魯伊爾金杯第 2 層首領（無頭放血野獸）','儀式之血(5)×15、墓地黴菌(5)×15、紅色果凍×2、11,500 回響'],
+ ir:['伊茲根源聖杯','Isz Root Chalice','5','伊茲大金杯第 3 層首領（伊碧塔絲）','儀式之血(5)×13、墓地黴菌(5)×5、珍珠蛞蝓×3、紅色果凍×1、11,500 回響'],
+ slpr:['險惡下層蘇美魯根源聖杯','Sinister Lower Pthumeru Root Chalice','3','下層蘇美魯金杯第 4 層的信使賣，9,000 回響','做儀式時還要放險惡之鐘'],
+ spir:['險惡蘇美魯伊爾根源聖杯','Sinister Pthumeru Ihyll Root Chalice','5','大蘇美魯伊爾金杯裡的信使賣，16,000 回響','做儀式時還要放險惡之鐘'],
+ sllr:['險惡下層羅蘭根源聖杯','Sinister Lower Loran Root Chalice','5','下層羅蘭金杯裡的信使賣，18,000 回響','做儀式時還要放險惡之鐘'],
+ sir:['險惡伊茲根源聖杯','Sinister Isz Root Chalice','5','伊茲大金杯裡的信使賣，20,000 回響','做儀式時還要放險惡之鐘'],
+ def:['被詛咒的污穢金杯','Cursed and Defiled Chalice','4','下層蘇美魯金杯第 4 層首領','見上方「儀式與材料」表'],
+ shr:['險惡亨特墓根源聖杯','Sinister Hintertomb Root Chalice','3','下層亨特墓金杯裡的信使賣，10,000 回響','做儀式時還要放險惡之鐘'],
+ defr:['污穢根源聖杯（蘇美魯污穢）','Pthumerian Defilement (root)','4','本站用的 Fextralife 金杯表沒有列；The Hunter\'s Dream 上 vwa6kcqd 這個地牢第 2 層有被詛咒的污穢根源聖杯','本站沒查到']};
+/* The Hunter's Dream (bbhost / shadPS4 server) curated glyphs, copied from thehuntersdream.com category lists (Fixed Seed entries, anomalies excluded) */
+const HDG=[
+ ['wpn','uzstf5pm','lpr','','第 1 層首燈前的額外房：詭異教會石槌（Uncanny Kirkhammer）。說明寫不加額外儀式。'],
+ ['wpn','rm9skkef','defr','詛咒','第 1 層首燈前的額外房：路德維希的詭異聖劍（說明寫要加詛咒）；不加儀式的版本，第 1 層首領前的額外房有詭異雷特帕拉施。'],
+ ['wpn','ngtwe44v','pir','腐臭、腐敗、詛咒（說明寫）','第 1 層首領前的額外房：遺失千景（Lost Chikage）。'],
+ ['wpn','k52km3m3','slpr','險惡之鐘','第 1 層首燈前的額外房：遺失鋸肉刀（Lost Saw Cleaver）。說明寫 no rites，列表標險惡。'],
+ ['wpn','fearrfan','pr','','假深度地牢：用深度 1 的蘇美魯根源儀式，裡面卻是病患羅蘭的地圖。第 1 層首燈前額外房：詭異野獸爪；首領前額外房：詭異雷霆錘。'],
+ ['wpn','5jne4scm','pr','','假深度地牢：第 1 層首燈前額外房洛格力斯的詭異車輪；第 2 層首燈前額外房詭異千景。'],
+ ['wpn','8i29rqz3','pr','','第 1 層主區的浴盆信使賣 DLC 武器的詭異、遺失版（要先拿到原版）；第 2 層：詭異鋸肉刀。'],
+ ['wpn','86en47tc','shr','險惡之鐘','第 1 層首燈前的額外房：詭異獵人斧（Uncanny Hunter Axe）。列表寫亨特墓、深度 2。'],
+ ['wpn','68nqfbsq','cpr','腐臭（說明寫）','第 1 層首領前的額外房：詭異鋸槍（Uncanny Saw Spear）。'],
+ ['wpn','5ay8n3p5','cpr','','第 1 層首領前：詭異鋸槍，可以提早拿到。'],
+ ['wpn','2fvj36xy','lpr','','第 1 層：詭異步槍矛（Uncanny Rifle Spear）。'],
+ ['wpn','7h87j4h7','defr','腐臭、腐敗、詛咒','第 1 層詭異千景；第 2 層洛格力斯的詭異車輪、湖符文；第 3 層詭異雷特帕拉施。'],
+ ['wpn','x98va7xn','alr','','第 1 層首領前的額外房：詭異雷霆錘（Uncanny Tonitrus）。'],
+ ['wpn','3bv8tww5','alr','','第 1 層首領前：遺失獵人斧（Lost Hunter Axe）。'],
+ ['wpn','2336ttcm','alr','','第 1 層首燈前詭異野獸爪；首領前遺失步槍矛。'],
+ ['wpn','r4qs4gux','alr','腐敗','第 1 層消散湖符文（2 階）；第 2 層詭異雷霆錘；第 3 層消退湖符文、遺失步槍矛。'],
+ ['wpn','xeqqu3t7','llr','腐臭、腐敗、詛咒','第 1 層遺失野獸爪；第 2 層血之岩（羅蘭類）。'],
+ ['farm','hgwxeehp','pir','腐臭、腐敗、詛咒（說明寫）','血石塊：第 2 層電梯房提燈旁的兩隻石像鬼，掉率約 13.5%，建議裝眼符文。這是「可怕詛咒」地牢，血量會被砍 75%。'],
+['farm','s9fzztyf','pr','','深度 1、好進：假深度地牢。血石塊：第 3 層拉桿房的石像鬼會掉（網站原文寫到「Blood Chunks and Nouri」就斷了，沒寫數量和掉率）。第 1 層第一個額外房的無情看守者可以刷 20% 物理／火／雷／秘法寶石。'],
+ ['farm','8dt8wjve','pir','腐臭、腐敗、詛咒（說明寫）','紅色果凍：第 3 到第 4 層共 22 個。'],
+ ['farm','smki9ww3','ir','','黃色背骨：第 2 到第 3 層共 9 個。'],
+ ['farm','crd4ss4s','ir','','儀式之血：第 1 層第一個房間 4 個（3 個寶箱，其中一個在煙霧後面）。'],
+ ['farm','xry6t3xt','pr','','假深度伊茲地牢：第 2 層有 3 個羅蘭的私生子，夠做一次三種額外儀式（FRC）。'],
+ ['farm','vwa6kcqd','pr','','假深度污穢地牢（去掉詛咒）：第 2 層有 FRC 儀式材料和被詛咒的污穢根源聖杯。'],
+ ['farm','xsxjwisk','pr','','假深度污穢地牢：儀式之血第 1 層 5 個、第 2 層 5 個、第 3 層 3 個。'],
+ ['farm','ux2bg9mk','pr','','假深度下層蘇美魯地牢：第 2 層首領前額外房的寶箱有奧秘之霧。'],
+ ['farm','ammxna7f','pir','','洞見：打完整個地牢，說明算起來共 41 洞見（偉大存在的智慧加首領）。'],
+ ['farm','uxbxrvhc','pr','','第 1 層首燈前的額外區：第一次是火紙，之後每次重來都變成狂人智慧，可快速刷洞見（說明作者自己寫「如果沒記錯」）。'],
+ ['farm','w6qvjakg','pir','腐臭、腐敗、詛咒（說明寫）','血之回響：第 1 層提燈附近的骨灰獵人和該隱赫斯特獵人，都可以背刺。'],
+ ['farm','c6anzq4k','pr','','首燈前額外房的浴盆信使賣全部的險惡聖杯。'],
+ ['farm','pxmq3t98','pr','','第 1 層浴盆信使賣險惡蘇美魯伊爾根源聖杯。'],
+ ['gem','5pwujscd','ir','腐臭、腐敗、詛咒','27.2% 物理：第 1 層首領「無情的看守者」掉三角型寶石，物理攻擊 +27.2%，另外帶一個隨機的負面效果（詛咒寶石）。同一隻也會掉 27.2% 火屬性的三角型。'],
+ ['gem','f6gvvh26','pir','腐臭、腐敗、詛咒','27.2% 物理：說明只寫「刷 27.2% 放射型寶石用的地牢」，沒寫哪隻首領掉。網站預測的首領是第 1 層古神看守者、第 2 層被遺忘的瘋子、第 3 層無情的看守者，頁面標了血量詛咒。'],
+ ['gem','zbc6bqes','ir','腐臭、腐敗、詛咒','27.2% 物理：說明只寫「刷 27.2% 三角型寶石用的地牢」，沒寫哪隻首領掉。'],
+ ['gem','e2g7c7hf','pir','腐臭、腐敗、詛咒（說明寫）','第 3 層放血野獸（油池）：放射型深淵寶石，物理 +24.8% 加追加物理 15；另一種是力量補正 +65。'],
+ ['gem','5ia5hdn6','pir','腐臭、詛咒（說明寫）','第 3 層無頭放血野獸：放射型沉重寶石，力量補正 +65。'],
+ ['gem','cr7sp9kc','pir','腐臭、腐敗、詛咒（說明寫）','第 1 層不死巨人（鎖鏈版）：放射型熟練寶石，打擊／穿刺 +28.7%。'],
+ ['gem','casu4dqm','pir','腐臭、腐敗、詛咒（說明寫）','第 1 層提燈旁睡著的野獸附身之魂：三角型愚者寶石，滿血時物理 +29.3%。'],
+ ['gem','qjpktusu','pir','腐臭、腐敗、詛咒（說明寫）','第 1 層第一個額外區的迷宮瘋子：放射型愚者寶石，滿血時物理 +26.6%。'],
+['gem','jmtghz7a','pr','','深度 1、好進：假深度地牢（用深度 1 的蘇美魯根源儀式，裡面是高深度的地圖）。第 1 層首領前，紅色光環的災厄野獸掉三角型削減寶石，火／雷／物理 +22.3%。'],
+['gem','etqwwzd5','pr','','深度 1、好進：假深度地牢。第 1 層首領前可拿到放射型物理攻擊 +20.3%～21.8% 的寶石，網站沒寫是寶箱、地上或哪隻怪掉。另外第 1 層提燈前的金色棺材有血質系圓形寶石 +24.3%～26.1%，只能拿一次，建議先備份存檔再開。']];
+const HCAT={wpn:'詭異・遺失武器',farm:'刷素材（血石塊、儀式材料、洞見、回響）',gem:'物理・力量系血寶石（含 27.2% 物理）'};
+const GLY=[
+ ['rock','jrwffkyp','pir','','血之岩：過了封印之間後的第一個前置區，小心胖子敵人（Blood Rock 頁）。共享表也列第 2 層烏頓蠕動、第 3 層湖符文。','Fextralife 共享表、Blood Rock 頁；Thanatos6293，2015-04-06',1],
+ ['rock','6rxwxu3e','','','血之岩：第 1 層第一個額外門。來源寫「不需要額外儀式」，聖杯名稱寫 Lower Loran Chalice。','Fextralife Blood Rock 頁',1],
+ ['rock','gftbrfx6','ir','','血之岩×2：第 3 層首領前的額外房間一個、蘇美魯長老掉一個。','Fextralife Blood Rock 頁'],
+ ['rock','wbgypzky','ir','','血之岩：第 1 層第一個岔路、第二盞提燈前。','Fextralife Blood Rock 頁',1],
+ ['rock','7guktqyg','llr','腐臭','血之岩：第 1 層首領房前的側區。','Fextralife Blood Rock 頁'],
+ ['rock','zziz2qbx','pir','詛咒、腐臭、腐敗','血之岩：第 2 層首領房前的前置區。','Fextralife Blood Rock 頁'],
+ ['rock','hdmg5dzw','spir','險惡之鐘','血之岩：第 3 層打倒首領（蘇美魯後裔）之後。','Fextralife Blood Rock 頁'],
+ ['wpn','4rjs6399','pr','','第 2 層：詭異鋸肉刀（Uncanny Saw Cleaver）。','Fextralife 共享表；Zabbitt92，2015-04-06'],
+ ['wpn','462yygcg','','','第 1 層：詭異鋸肉刀（Uncanny Saw Cleaver）。來源沒寫是哪種聖杯。','Fextralife 共享表；FreeQuebec86，2015-03-27',1],
+ ['wpn','wg6c9sib','cpr','腐臭','第 2 層：詭異機關手杖（Uncanny Threaded Cane）。','Fextralife 共享表；Anedime，2015-03-28'],
+ ['wpn','zc8654cz','lpr','','第 1 層遺失鋸肉刀；第 2 層詭異步槍矛；第 3 層詭異教會石槌。','Fextralife 共享表；Rafahil，2015-04-02'],
+ ['wpn','xk329uc8','lhr','腐臭、腐敗','第 1 層：詭異打樁機（Uncanny Stake Driver）。','Fextralife 共享表；Arcerinex，2015-03-31'],
+ ['wpn','evuke3qg','alr','腐臭','第 1 層遺失獵人斧；第 2 層詭異雷霆錘；第 3 層詭異野獸爪。','Fextralife 共享表；LONER1，2015-03-31'],
+ ['wpn','rgk6qk9a','def','詛咒','第 1 層：詭異千景（Uncanny Chikage）。','Fextralife 共享表；TheDarknessZero，2015-04-03'],
+ ['wpn','5bfq7tyk','pir','腐臭','第 1 層婚約戒指；第 3 層遺失千景（Lost Chikage）。','Fextralife 共享表；Scudman_Omega，2015-04-08'],
+ ['wpn','aecve32n','ir','','第 1 層遺失教會石槌；第 2 層路德維希的遺失聖劍；第 3 層血之岩。','Fextralife 共享表；Fulcrum96，2015-03-30',1],
+ ['wpn','zb2vswup','spir','險惡之鐘','第 1 層遺失千景；第 3 層洛格力斯的遺失車輪、繼承人符文、血之岩。','Fextralife 共享表；KaptinSkorge，2016-01-25'],
+ ['wpn','3wnsz2pa','ir','腐臭、腐敗','第 1 層：來源寫有全部 DLC 的遺失和詭異武器。','Fextralife 共享表；TwilightTitan，2015-11-28'],
+ ['gem','u37b5h48','ir','腐臭、腐敗、詛咒','第 1 層遺失機關手杖、最高階「眼」符文；第 2 層最高階奧秘湖符文；第 3 層血之岩。','Fextralife 共享表；Xeno_future，2015-04-24'],
+ ['gem','kmcwckhw','ir','腐臭、腐敗','第 2 層大湖符文；第 3 層深海符文。','Fextralife 共享表；M37_Falcon_Punch，2015-04-06'],
+ ['gem','y5wesi8v','llr','腐臭、腐敗、詛咒','第 1 層詭異葬送之刃、清澈深海符文；第 2 層詭異慈悲之刃；第 3 層驚人深海符文。來源聖杯寫 Lower Ailing Loran Root。','Fextralife 共享表；Akseptance，2015-12-11']];
+const GCAT={rock:'找血之岩（武器 +10）',wpn:'詭異・遺失武器',gem:'高階符文・血寶石'};
+const CDEP=[['1','蘇美魯金杯','儀式之血(1)×2','1,000'],['2','中央蘇美魯金杯','儀式之血(2)×6','1,800'],['3','下層蘇美魯金杯','儀式之血(3)×9','3,200'],['4','被詛咒的污穢金杯','儀式之血(4)×9、羅蘭的私生子×2、奧秘之霧×22','5,500'],['5','大蘇美魯伊爾金杯','儀式之血(5)×9、紅色果凍×4、奧秘之霧×25、活體絲線×1','11,500']];
+const CRITE=[['腐臭','Fetid Offering','地牢裡的敵人攻擊力提高，比較難，血寶石掉落變多。'],['腐敗','Rotted Offering','敵人變多、陷阱比較常出現，血寶石掉落變多。'],['詛咒','Cursed Offering','你的最大血量減半，掉落的血寶石都變成帶負面效果的詛咒型。'],['險惡之鐘','Sinister Bell','其他玩家可以入侵你。']];
+/* weapon upgrade page: numbers copied from Fextralife weapon pages and material pages */
+const UPW=[
+ ['鋸肉刀','Saw Cleaver','力量 8、技術 7',[90,99,108,117,126,135,144,153,162,171,180],'DDDDDDDDCCC','EEEEEDDDDDD','#e0b860'],
+ ['獵人斧','Hunter Axe','力量 9、技術 8',[98,107,116,125,134,143,152,161,170,179,196],'DDDDDCCCCCB','EEEEEEEEDDD','#5ad1d1'],
+ ['教會石槌','Kirkhammer','力量 16、技術 10',[105,115,125,135,145,155,165,175,185,195,210],'CCBBBBBAAAA','EEEEEEEEEEE','#c49ae0'],
+ ['路德維希聖劍','Ludwig\'s Holy Blade','力量 16、技術 12',[100,110,120,130,140,150,160,170,180,190,200],'DDCCCBBBBBB','DDDDCCCBBBB','#ff7a8a']];
+const UPM=[
+ ['+1 到 +3','血石碎片','Blood Stone Shard','3、5、8 個（共 16 個）','雅南中部、大教堂區、舊雅南都撿得到，狼人、獵犬、綁架者等也會掉；地下監獄提燈旁樓梯的兩個綁架者幾乎都會掉。','觸碰阿梅利亞首領房間裡的畸形頭骨後，浴盆信使的洞見商店賣，2,000 血之回響或 1 洞見一個。'],
+ ['+4 到 +6','雙血石碎片','Twin Blood Stone Shards','3、5、8 個（共 16 個）','大教堂區、醫療教會工坊、漢威克、禁忌森林、噩夢邊境；到禁忌森林之前很少，之後就多了。','拿到宇宙之眼獵人徽章後信使賣 10,000 血之回響；打倒羅姆後洞見商店賣 2 洞見。'],
+ ['+7 到 +9','血石塊','Blood Stone Chunk','3、5、8 個（共 16 個）','禁忌森林、該隱赫斯特、亞哈古爾、教學大樓、曼希斯、噩夢邊境、大教堂區上層，以及 DLC 各區。Fextralife 說最快的方法是刷聖杯地牢。','打倒再誕者後洞見商店賣，20 洞見一個。'],
+ ['+10','血之岩','Blood Rock','Fextralife 的血之岩頁沒寫數量','本篇每一輪只有 1 個：曼希斯的夢魘中層閣樓，要用鐵門鑰匙開門。其餘靠聖杯地牢（見聖杯地牢頁的代碼）。','打倒梅高的奶媽後洞見商店賣，60 洞見。']];
+function upChart(){
+ const W=640,H=300,L=46,R=16,T=14,B=34,x=i=>L+i*(W-L-R)/10,y=v=>T+(H-T-B)*(1-(v-80)/(220-80));
+ let g='';for(let v=80;v<=220;v+=20)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#2e2838"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#9a91a8">'+v+'</text>';
+ for(let i=0;i<=10;i++)g+='<text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="#9a91a8">+'+i+'</text>';
+ g+=UPW.map(w=>'<polyline fill="none" stroke="'+w[6]+'" stroke-width="2.5" points="'+w[3].map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+w[3].map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+w[6]+'"><title>'+w[0]+' +'+i+'：'+v+'</title></circle>').join('')+'<text x="'+(x(10)-4)+'" y="'+(y(w[3][10])-7)+'" text-anchor="end" font-size="12" font-weight="700" fill="'+w[6]+'">'+w[0]+' '+w[3][10]+'</text>').join('');
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="四把武器從 +0 到 +10 的物理攻擊力" style="width:100%;height:auto;display:block">'+g+'</svg>';
+}
+/* trophy page: names and descriptions are the PS4 Traditional Chinese text (as listed on Exophase); grades from gamepressure; conditions cross-checked with PowerPyx, Gamer Guides and Fextralife */
+const TGR={p:['白金','tg-p'],g:['金','tg-g'],s:['銀','tg-s'],b:['銅','tg-b']};
+const TWB=[// [中文（本站譯名）, English, 取得方式, 連結（燈/支線/頁）]
+['鋸肉刀','Saw Cleaver','開場在夢境選的那把直接有；其他的拿到鋸刃獵人徽章後，在夢境的信使商店買。','cy'],
+['獵人斧','Hunter Axe','同上：開場選，或鋸刃獵人徽章後購買。','cy'],
+['機關手杖','Threaded Cane','同上：開場選，或鋸刃獵人徽章後購買。','cy'],
+['獵人手槍','Hunter Pistol','同上：開場選，或鋸刃獵人徽章後購買。','cy'],
+['獵人散彈槍','Hunter Blunderbuss','同上：開場選，或鋸刃獵人徽章後購買。','cy'],
+['鋸矛','Saw Spear','雅南中部渡槽建築裡；也可用鋸刃獵人徽章購買。','cy'],
+['火把','Torch','雅南中部大門前，獵人爪牙守著的屍體。','cy'],
+['教會石槌','Kirkhammer','打倒聖職者野獸拿到劍獵人徽章後購買。','gb'],
+['連發手槍','Repeating Pistol','同上：劍獵人徽章後購買。','gb'],
+['木盾','Wooden Shield','大教堂區，亞丹小教堂附近上鎖柵門旁。','cw'],
+['步槍長矛','Rifle Spear','舊雅南，花瓶底下的屍體。','oy'],
+['獵人火把','Hunter\'s Torch','舊雅南，第一段往下跳之後的陷阱後方。','oy'],
+['打樁機','Stake Driver','火藥桶獵人徽章，做杜拉的支線取得（殺了他也會掉）。','q-djura'],
+['慈悲之刃','Blade of Mercy','烏鴉獵人徽章，做完艾琳的支線（或殺了她）取得。','q-eileen'],
+['加農砲','Cannon','禁忌森林的村子裡。','fw'],
+['路德維希聖劍','Ludwig\'s Holy Blade','光輝之劍獵人徽章（醫療教會工坊上層寶箱）後購買。','aow'],
+['路德維希步槍','Ludwig\'s Rifle','同上：光輝之劍獵人徽章後購買。','aow'],
+['噴火器','Flamesprayer','同上：光輝之劍獵人徽章後購買。','aow'],
+['雷霆錘','Tonitrus','地下監獄地面區域最左邊。','hg'],
+['迷迭香','Rosmarinus','宇宙之眼獵人徽章（大教堂區上層）後購買。','ucw'],
+['騎士劍槍','Reiterpallasch','該隱赫斯特城堡一樓樓梯右側。','fcc'],
+['伊芙琳','Evelyn','該隱赫斯特城堡，很多尖叫女鬼的房間寶箱。','fcc'],
+['千景','Chikage','加入污穢之血族契約拿到該隱赫斯特徽章後購買。','vqc'],
+['洛格力斯車輪','Logarius\' Wheel','車輪獵人徽章，做阿爾弗雷德的支線取得。','q-alfred'],
+['獸爪','Beast Claw','衰弱羅倫城金杯地牢第 2 層。','chalice'],
+['葬送之刃','Burial Blade','古老獵人徽章：拒絕杰爾曼並打倒他。拿到後馬上進下一輪，在新一輪的夢境購買。','dream']];
+const TTL=[
+['古老獵人骨頭','Old Hunter Bone','廢棄舊工場外面。','aow'],
+['野獸咆哮','Beast Roar','禁忌森林，岔路支線的小屋裡。','fw'],
+['空洞的幻象外殼','Empty Phantasm Shell','拜爾金沃斯頂樓寶箱。','byr'],
+['小型雷霆','Tiny Tonitrus','未見之村亞哈革的寶箱。','yv'],
+['伊碧塔絲的預兆','Augur of Ebrietas','教學大樓，用講堂鑰匙打開的房間。','lb'],
+['彼方的呼喚','A Call Beyond','明花花園，天庭使者首領戰附近、可打破的窗邊屍體。','lfg'],
+['信使的禮物','Messenger\'s Gift','噩夢邊境毒沼中段的大洞穴。','nf'],
+['處刑者手套','Executioner\'s Gloves','該隱赫斯特城堡圖書室寶箱（和騎士套裝同一處）。','fcc'],
+['聖歌團之鈴','Choir Bell','梅高的房間：中央之後，往血之岩路上的建築寶箱。','mlm']];
+const TWD=[// DLC 16
+['迴旋鋸','Whirligig Saw','hn'],['爆裂錘','Boom Hammer','hn'],['獵獸曲刀','Beasthunter Saif','hn'],['亞彌達拉之臂','Amygdalan Arm','hn'],
+['神聖月光之劍','Holy Moonlight Sword','ucp'],['葛拉提亞之拳','Fist of Gratia','ucp'],['洛克盾','Loch Shield','rh'],['西蒙的弓刃','Simon\'s Bowblade','lh'],['科斯寄生蟲','Kos Parasite','coast'],
+['野獸切割者','Beast Cutter',''],['放血者','Bloodletter',''],['教會鎬','Church Pick',''],['落葉','Rakuyo',''],['加特林機槍','Gatling Gun',''],['穿刺步槍','Piercing Rifle',''],['教會加農砲','Church Cannon','']];
+const TRO=[// [id, 官方名, en, 等級, 組, 官方說明, 做法, 連結[], 清單]
+['plat','Bloodborne','Bloodborne','p','plat','已獲得所有獎盃，向您致敬！','拿到本篇另外 33 個就會跳。DLC 的 6 個不算在白金裡。',[]],
+['sun','雅南日出','Yharnam Sunrise','g','end','您在獵殺行動中倖存，迎接新的一天。','打倒梅高的奶媽後回夢境，接受杰爾曼的提議（把命交給他）。打倒奶媽後還能回各地收集；選完結局才會馬上進下一輪、沒辦法回頭。',['dream']],
+['wish','表彰願望','Honouring Wishes','g','end','您被月亮的存在而迷惑， 發誓監視獵人夢境。','拒絕杰爾曼的提議並打倒他。這一輪不要吃滿 3 個三分之一的臍帶。打倒杰爾曼也會拿到古老獵人徽章（葬送之刃要用）。',['dream']],
+['child','童年開端','Childhood\'s Beginning','g','end','您成為了一位幼年幼古神祇，帶領人類進入他們的下一段童年。','找杰爾曼之前先吃掉 3 個三分之一的臍帶，然後拒絕他、打倒他，再打倒月之魔物。臍帶全遊戲 4 個，要 3 個：病房的冒牌約瑟夫卡、亞莉安娜的嬰兒、廢棄舊工場、奶媽。',['dream','sick','tomb','aow','wnl']],
+['ess','獵人的本質','Hunter\'s Essence','g','col','獲得所有獵人武器。','本篇 26 把（右手 15、左手 11），拿到就算，不用裝備。葬送之刃要打倒杰爾曼後在下一輪買；慈悲之刃、打樁機、洛格力斯車輪、千景要靠 NPC 支線或契約。',['quests'],'w'],
+['craft','獵人的經驗','Hunter\'s Craft','g','col','獲得所有獵人特別的武器。','這裡的「特別的武器」是獵人道具（秘法道具），本篇 9 樣。黑天之眼等其他道具是 DLC 的，不算。',[],'t'],
+['wm','武器大師','Weapon Master','s','col','獲得最高等級武器。','任一把武器升到 +10。+10 要血之岩，本篇固定只有梅高的房間：中央之後那 1 個，其他要去聖杯地牢。',['upgrade','mlm']],
+['gm','血寶石大師','Blood Gem Master','s','col','獲得一個相當寶貴的血寶石。','要很高級的血寶石，主線拿不到，要去聖杯地牢。各攻略說的門檻寫法不一，最穩是深度 4、5 的地牢撿到的寶石；PowerPyx 建議打衰弱羅倫城金杯第 1 層首領。',['chalice']],
+['rm','符文大師','Rune Master','s','col','獲得一個相當寶貴的卡爾符文。','最快：醫療教會工坊電梯往上、從窗戶跳到屋頂陽台的寶箱，最高級的「無形的亞丹」。不用去殺亞丹小教堂居民。',['aow']],
+['gc1','血寶石契約','Blood Gem Contact','b','col','獲得灌注獵人武器特殊力量的血寶石。','撿到任何一顆血寶石就跳，大教堂區附近就有。',['cw']],
+['rc1','符文連結','Rune Contact','b','col','獲得給予獵人特殊力量的卡爾符文。','撿到任何一個卡雷爾符文就跳。',['cw']],
+['cain','該隱赫斯特','Cainhurst','s','area','得以進入該隱赫斯特，失落且破敗的城堡。','在約瑟夫卡診所拿「該隱赫斯特的召喚信」，再到漢威克陰森小巷，女巫前面懸崖邊的大墓碑，會有馬車接你。',['sick','hcl']],
+['choir','聖歌團','The Choir','s','area','得以進入身為治癒教會高層的 聖歌團領域。','用未見之村拿到的「大教堂區上層鑰匙」打開大教堂區的門。',['yv','ucw']],
+['src','夢境之源','The Source of the Dream','s','area','發現廢棄舊工場， 獵人的夢境之源。','打倒渴血怪獸後，大教堂區提燈旁的門打開，搭電梯上去、沿外牆跳到廢棄舊工場。',['aow']],
+['lec','惡夢演講廳','Nightmare Lecture Building','s','area','得以進入拜爾金沃斯教學大樓， 它在惡夢的領域內飄盪。','打倒重生古神後在降生廣場附近；或帶著扁桃石被小亞彌達拉抓走。',['lb']],
+['b1','蓋斯柯恩神父','Father Gascoigne','b','boss','擊敗曾是蓋斯柯恩神父的怪獸。','',['tomb']],
+['b2','阿梅莉亞主教','Vicar Amelia','b','boss','擊敗曾是阿梅莉亞主教的怪獸。','',['gc']],
+['b3','雅南之影子','Shadow of Yharnam','b','boss','擊敗雅南之影子。','',['fg']],
+['b4','愚笨蜘蛛羅姆','Rom, the Vacuous Spider','b','boss','擊敗古神祇 ─ 愚笨蜘蛛羅姆。','',['ml']],
+['b5','重生古神祗','The One Reborn','b','boss','擊敗重生古神祇。','',['ap']],
+['b6','惡夢主人密寇賴許','Micolash, Host of the Nightmare','b','boss','擊敗惡夢主人密寇賴許。','',['mlm']],
+['b7','梅高的奶媽','Mergo\'s Wet Nurse','b','boss','擊敗古神祇 ─ 梅高的奶媽。','',['wnl']],
+['b8','聖職員野獸','Cleric Beast','b','boss','擊敗聖職員野獸。','可選首領，但打了才有劍獵人徽章（教會石槌、連發手槍）。',['gb']],
+['b9','渴血怪獸','Blood-starved Beast','b','boss','擊敗渴血怪獸。','',['cgc']],
+['b10','漢威克女巫','The Witch of Hemwick','b','boss','擊敗漢威克女巫。','',['wa']],
+['b11','黑獸帕爾','Darkbeast Paarl','b','boss','擊敗黑獸帕爾。','',['gdb']],
+['b12','亞彌達拉','Amygdala','b','boss','擊敗古神祇 ─ 亞彌達拉。','',['ac']],
+['b13','烈士洛格力斯','Martyr Logarius','b','boss','擊敗烈士洛格力斯。','',['ls']],
+['b14','神聖使者','Celestial Emissary','b','boss','擊敗古神祇 ─ 神聖使者。','',['lfg']],
+['b15','宇宙之女伊碧塔絲','Ebrietas, Daughter of the Cosmos','b','boss','擊敗古神祇 ─ 宇宙之女伊碧塔絲。','',['aod']],
+['ch1','蘇美魯金杯','Chalice of Pthumeru','b','chal','獲得蘇美魯金杯， 它封存了雅南地下深處複雜墓穴。','打倒渴血怪獸取得。',['cgc']],
+['ch2','衰弱羅倫城金杯','Chalice of Ailing Loran','b','chal','獲得衰弱羅倫城金杯， 它封存了悲慘之地，消失在砂礫之中。','打倒亞彌達拉取得。',['ac']],
+['ch3','伊茲金杯','Chalice of Isz','b','chal','獲得伊茲大金杯， 它封存了宇宙族類之家。','打倒伊碧塔絲取得。',['aod']],
+['queen','雅南蘇美魯女王','Yharnam, Pthumerian Queen','g','chal','擊敗雅南古迷宮的血族女王。','照固定金杯一路打到大蘇美魯伊爾地牢第 3 層。最後一關要用「活體絲線」當儀式材料（梅高的房間：中央之後，殺死曼希斯之腦取得）。順序見聖杯地牢頁。',['chalice','mlm']],
+['d1','古老獵人的本質','Old Hunter\'s Essence','g','dlc','獲得所有古老獵人武器。','DLC 的 16 把武器。不算在白金裡。',[],'d'],
+['d2','科斯的孤兒','Orphan of Kos','s','dlc','擊敗古神祇 ─ 科斯的孤兒。','',['coast']],
+['d3','聖劍路德維希','Ludwig, the Holy Blade','b','dlc','擊敗曾經是聖劍路德維希的怪獸。','',['ucp']],
+['d4','星辰鐘塔的瑪麗亞女士','Lady Maria of the Astral Clocktower','b','dlc','擊敗星辰鐘塔的瑪麗亞女士。','',['act']],
+['d5','失敗者','Living Failures','b','dlc','擊敗沒能成為古神祇的人。','',['lwg']],
+['d6','第一任主教勞倫斯','Laurence, the First Vicar','b','dlc','擊敗曾經是第一任主教勞倫斯的怪獸。','',['ngc']]];
+const TGRP=[['end','三個結局（一輪只能拿一個）'],['col','收集'],['area','進入地區'],['boss','本篇首領'],['chal','聖杯地牢'],['dlc','DLC：遠古獵人（不算白金）'],['plat','白金']];
+function tLink(x){if(x.startsWith('q-')){const q=QUESTS.find(q=>'q-'+q.k===x);return '<span class="chip" data-go="'+x+'">支線：'+(q?q.n:x)+'</span>'}
+ const pg={dream:'獵人夢境',chalice:'聖杯地牢',upgrade:'武器強化',quests:'NPC 支線一覽'};if(pg[x])return '<span class="chip" data-go="'+x+'">'+pg[x]+'</span>';
+ return L[x]?'<span class="chip" data-go="'+x+'">'+L[x][0]+'</span>':''}
+function tSub(list,pre,dlc){return '<ul class="items tsub">'+list.map(w=>{const k=pre+':'+w[1],g=got.has(k),ln=dlc?w[2]:w[3],how=dlc?'':w[2];
+ return '<li'+(g?' class="got"':'')+'><input type="checkbox" data-k="'+esc(k)+'" aria-label="已取得 '+esc(w[0])+'"'+(g?' checked':'')+'><div><span class="nm">'+esc(w[0])+' <small>'+esc(w[1])+'</small></span>'+wikiA(w[1])+(how||ln?'<br>':'')+esc(how)+(ln?' '+tLink(ln):(dlc?'位置見「看圖」頁。':''))+'</div></li>'}).join('')+'</ul>'}
+function preG(){
+ const miss=(arr,pre)=>arr.filter(w=>!got.has(pre+':'+w[1])).map(w=>w[0]);
+ const tr=TRO.filter(t=>t[4]!=='dlc'&&t[4]!=='end'&&t[0]!=='plat'&&!got.has('tr:'+t[0]));
+ const mw=miss(TWB,'tw').filter(n=>n!=='葬送之刃'),mt=miss(TTL,'tt');
+ const li=(h,b)=>'<li><b>'+h+'</b>'+b+'</li>';
+ return '<ul class="rw">'+
+  li('先備份存檔','模擬器可以把整個存檔資料夾複製一份。這樣三個結局都能從同一個存檔拿，不用重玩。')+
+  li('臍帶','要拿「童年開端」：和杰爾曼說話前吃下 3 個三分之一的臍帶（打倒奶媽後身上應該已有奶媽那個）。')+
+  li('還沒勾的本篇獎盃',tr.length?tr.map(t=>'<a href="#tr-'+t[0]+'" data-cs="tr-'+t[0]+'">'+esc(t[1])+'</a>').join('、'):'都勾了。')+
+  li('還沒拿的武器',mw.length?mw.length+' 把：'+mw.map(esc).join('、')+'。葬送之刃要下一輪才買得到，不用現在拿。':'除了葬送之刃都拿了。')+
+  li('還沒拿的獵人道具',mt.length?mt.length+' 樣：'+mt.map(esc).join('、'):'都拿了。')+
+  li('DLC','遠古獵人的 6 個獎盃不算白金，但想這一輪打的話也要在找杰爾曼前打完。')+
+  li('不急的','聖杯地牢（女王、血寶石大師）和三個結局下一輪也能做。')+'</ul>';
+}
+function trophyView(){
+ const done=TRO.filter(t=>got.has('tr:'+t[0])),base=TRO.filter(t=>t[4]!=='dlc'),bd=base.filter(t=>got.has('tr:'+t[0])).length;
+ const row=t=>{const k='tr:'+t[0],g=got.has(k),gr=TGR[t[3]];
+  return '<li'+(g?' class="got"':'')+' id="tr-'+t[0]+'"><input type="checkbox" data-k="'+k+'" aria-label="已取得 '+esc(t[1])+'"'+(g?' checked':'')+'><div><span class="nm">'+esc(t[1])+' <small>'+esc(t[2])+'</small></span> <span class="tg '+gr[1]+'">'+gr[0]+'</span>'+
+  '<br><span class="tdesc">「'+esc(t[5])+'」</span>'+(t[6]?'<br>'+esc(t[6]):'')+(t[7].length?'<br>'+t[7].map(tLink).join(''):'')+
+  (t[8]==='w'?'<details class="tdet"><summary>26 把武器清單（勾選表示已拿到）</summary>'+tSub(TWB,'tw')+'</details>':'')+
+  (t[8]==='t'?'<details class="tdet"><summary>9 樣道具清單</summary>'+tSub(TTL,'tt')+'</details>':'')+
+  (t[8]==='d'?'<details class="tdet"><summary>16 把 DLC 武器清單</summary>'+tSub(TWD,'twd',1)+'</details>':'')+
+  '</div></li>'};
+ return '<p class="crumb">總覽</p><h1>全獎盃收集</h1><p class="en">Trophies：本篇 34 個（含白金）＋ DLC 6 個</p>'+
+ '<div class="grid"><section class="card wide"><h2>先看這裡</h2><ul class="rw">'+
+ '<li><b>進度</b>本篇 '+bd+' / 34，全部 '+done.length+' / 40。勾選會存在這台裝置的瀏覽器裡。</li>'+
+ '<li><b>白金</b>只要本篇 34 個，DLC 的 6 個不算。</li>'+
+ '<li><b>三個結局</b>一輪只能拿一個。打完杰爾曼就直接進下一輪、不能回頭，所以要嘛玩三輪，要嘛在找杰爾曼之前備份存檔。你用模擬器，可以先把存檔資料夾整個複製一份，打完再換回來。</li>'+
+ '<li><b>最容易漏的</b>慈悲之刃（艾琳）、打樁機（杜拉）、洛格力斯車輪（阿爾弗雷德）、千景（加入血族契約）靠支線；葬送之刃只能打倒杰爾曼後在下一輪買；臍帶要 3 個（共 4 個）。</li>'+
+ '<li><b>建議順序</b>第一輪把支線、武器、道具、聖杯女王都做完，最後吃 3 個臍帶打「童年開端」；第二輪買葬送之刃，再拿另外兩個結局（或用備份存檔）。</li></ul>'+
+ '<p class="legend">獎盃名稱和引號裡的說明照 PS4 繁體中文版（Exophase 收錄）；等級照 GamePressure；做法參考 PowerPyx、Gamer Guides、Fextralife。武器和道具的中文是本站的翻譯，不一定和遊戲一樣，可以按「看圖」對照。</p></section>'+
+ '<section class="card wide" id="tr-check"><h2>找杰爾曼之前要確認</h2><p style="margin:0 0 8px">打倒梅高的奶媽後還能回各地；回夢境和杰爾曼說話選結局，這一輪就結束、直接進下一輪。下面照你的勾選，自動列出這一輪還缺的：</p>'+preG()+'</section>'+
+ TGRP.map(g=>'<section class="card wide"><h2>'+g[1]+' <b>'+TRO.filter(t=>t[4]===g[0]&&got.has('tr:'+t[0])).length+' / '+TRO.filter(t=>t[4]===g[0]).length+'</b></h2><ul class="items">'+TRO.filter(t=>t[4]===g[0]).map(row).join('')+'</ul></section>').join('')+'</div>'}
+function upgradeView(){
+ const lv=[0,1,2,3,4,5,6,7,8,9,10];
+ const tbl=w=>'<div class="tbl"><table class="upt"><thead><tr><th>強化</th>'+lv.map(i=>'<th>+'+i+'</th>').join('')+'</tr></thead><tbody>'+
+  '<tr><td>物理攻擊</td>'+w[3].map((v,i)=>'<td'+(i&&v-w[3][i-1]!==w[3][1]-w[3][0]?' class="jump"':'')+'>'+v+'</td>').join('')+'</tr>'+
+  '<tr><td>力量補正</td>'+[...w[4]].map((c,i)=>'<td'+(i&&c!==w[4][i-1]?' class="up"':'')+'>'+c+'</td>').join('')+'</tr>'+
+  '<tr><td>技術補正</td>'+[...w[5]].map((c,i)=>'<td'+(i&&c!==w[5][i-1]?' class="up"':'')+'>'+c+'</td>').join('')+'</tr></tbody></table></div>';
+ return '<p class="crumb">總覽</p><h1>武器強化與攻擊力</h1><p class="en">強化等級 +0 到 +10，對攻擊力和能力補正的影響</p>'+
+ '<div class="grid"><section class="card wide"><h2>先講結論</h2><ul class="rw">'+
+ '<li><b>攻擊力</b>每升一級，武器本身的物理攻擊加一個固定值，大約是 +0 的一成；到 +10 剛好是 +0 的兩倍左右（鋸肉刀 90 → 180）。</li>'+
+ '<li><b>補正</b>升級也會讓力量、技術補正的字母變好（例如路德維希聖劍力量 D → B）。字母越好，你的力量或技術加的傷害越多。</li>'+
+ '<li><b>材料是瓶頸</b>+1 到 +6 的材料打倒阿梅利亞、羅姆之後就買得到；+7 到 +9 的血石塊要到後段才買得到；+10 的血之岩本篇只有 1 個。</li>'+
+ '<li><b>建議</b>材料集中在一把主武器。+6 之前很便宜，能升就升；血石塊先給主武器；血之岩只留給你最常用的那一把。</li></ul></section>'+
+ '<section class="card wide"><h2>物理攻擊力 +0 到 +10</h2>'+upChart()+'<p class="sub" style="margin:8px 0 0">這是武器面板上的基礎物理攻擊，不含你的力量、技術加成，也不含血寶石。實際打出的傷害會更高。</p></section>'+
+ UPW.map(w=>'<section class="card wide"><h2>'+w[0]+' <b>'+esc(w[1])+'・需求 '+w[2]+'</b></h2>'+tbl(w)+'</section>').join('')+
+ '<section class="card wide"><p class="sub" style="margin:0">表格裡綠色的字母是那一級補正變好的地方。黃色數字是那一級加得比平常多：獵人斧 +10 比 +9 多 17、教會石槌 +10 比 +9 多 15，數字照 Fextralife 原表。補正字母的效果是「你的能力值越高，加的傷害越多」，加多少要看你的能力值，本頁不估算。</p></section>'+
+ '<section class="card wide"><h2>強化材料</h2><div class="tbl"><table><thead><tr><th>等級</th><th>材料</th><th>每級要幾個</th><th>哪裡拿</th><th>哪裡買</th></tr></thead><tbody>'+
+ UPM.map(m=>'<tr><td>'+m[0]+'</td><td><span class="nm">'+m[1]+'</span><br><small>'+m[2]+'</small></td><td>'+esc(m[3])+'</td><td>'+esc(m[4])+'</td><td>'+esc(m[5])+'</td></tr>').join('')+
+ '</tbody></table></div><p class="sub" style="margin:10px 0 0">強化要在獵人夢境的工坊做。每一級要花的血之回響，本站用的來源沒寫，這裡不列。</p></section>'+
+ '<section class="card wide"><div class="src" style="margin:0"><b>來源</b>攻擊力和補正字母照 Fextralife 各武器頁的強化表（鋸肉刀、獵人斧、教會石槌、路德維希聖劍）；材料的數量、地點和價格照 Fextralife 的血石碎片、雙血石碎片、血石塊、血之岩頁。Fextralife 的表也列了神秘補正，本頁只列力量和技術。</div></section></div>';
+}
+function chaliceView(){
+ const nav=[['cs-what','聖杯地牢是什麼'],['cs-when','什麼時候進去'],['cs-rite','儀式與材料'],['cs-glyph','進別人的地牢'],['cs-codes','好東西的地牢代碼'],['cs-list','固定金杯一覽']];
+ return '<p class="crumb">總覽</p><h1>聖杯地牢（金杯系統）</h1><p class="en">Chalice Dungeons，可選內容，不影響主線與結局</p>'+
+ '<nav class="qidx">'+nav.map(x=>'<a href="#'+x[0]+'" data-cs="'+x[0]+'">'+x[1]+'</a>').join('')+'</nav>'+
+ '<div class="grid"><section class="card wide" id="cs-what"><h2>聖杯地牢是什麼</h2><ul>'+
+ '<li>雅南地底的大型地下遺跡。把「金杯」放在獵人夢境的儀式祭壇、付材料和血之回響做「儀式」，之後從祭壇旁的墓碑進去。</li>'+
+ '<li>每個地牢分 3 到 4 層。每層要找拉桿打開往首領的門，打倒那一層的首領才能往下；每層都有提燈，可以回夢境補給。</li>'+
+ '<li><b>深度</b>決定難度：深度 1 最簡單，深度 5 非常難。蘇美魯金杯是深度 1，大蘇美魯伊爾金杯和伊茲大金杯是深度 5。</li>'+
+ '<li><b>固定金杯</b>（例如蘇美魯金杯）每次都是同一張地圖、同樣的首領和寶物。<b>根源聖杯</b>每次儀式都隨機生成地圖，還可以加上額外儀式（見下方）。</li>'+
+ '<li>為什麼要下去：武器 +7 到 +9 要用的血石塊在地牢很常見；+10 用的血之岩本篇地圖上只有一個，其餘都靠地牢。地牢也有特殊武器、血寶石和符文。</li></ul></section>'+
+ '<section class="card wide" id="cs-when"><h2>什麼時候進去</h2><ul class="rw">'+
+ '<li><b>最早</b>在舊雅南打倒渴血怪獸會掉第一個金杯：蘇美魯金杯（深度 1）。照本站的推薦順序，就是第 3 段「舊雅南：渴血怪獸」之後。</li>'+
+ '<li><b>材料</b>第一次儀式要儀式之血(1)×2：舊雅南掛著野獸屍體的那棟建築，祭壇上就有 2 個。打倒渴血怪獸後，夢境的信使也賣，一個 2,500 血之回響。</li>'+
+ '<li><b>等級</b>Fextralife 的金杯頁沒有給建議等級。蘇美魯金杯是最簡單的深度 1，拿到就可以試；打不過就先回主線，晚點再來。</li>'+
+ '<li><b>往下走</b>每個固定金杯打完最後一層，會拿到下一個金杯（見最下方一覽），難度一路往上。深度 4、5 要的材料（奧秘之霧、羅蘭的私生子、紅色果凍）主要在更深的地牢裡；深度 5 的大蘇美魯伊爾金杯還要活體絲線，那是遊戲後段曼希斯之腦的掉落。</li>'+
+ '<li><b>主線卡關時</b>地牢是練等和拿血石塊強化武器的好地方，也可以當作卡關時的另一條路。</li>'+
+ '<li><b>不急的話</b>地牢沒有時限，也不影響 NPC 支線和結局，什麼時候進都可以，破關後再打也行。</li></ul></section>'+
+ '<section class="card wide" id="cs-rite"><h2>儀式與材料</h2><p class="sub" style="margin:0 0 8px">蘇美魯這一條線每個深度的儀式花費（Fextralife）：</p><div class="tbl"><table><thead><tr><th>深度</th><th>金杯</th><th>材料</th><th>血之回響</th></tr></thead><tbody>'+
+ CDEP.map(c=>'<tr><td>'+c[0]+'</td><td><span class="nm">'+c[1]+'</span></td><td>'+c[2]+'</td><td>'+c[3]+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<h3 style="margin:16px 0 6px">根源聖杯的額外儀式</h3><p class="sub" style="margin:0 0 8px">只有根源聖杯能加，做儀式時要多放材料。加了之後比較難，但掉落比較好。</p><ul class="rw">'+
+ CRITE.map(r=>'<li><b>'+r[0]+'</b><span class="sub">'+r[1]+'</span><br>'+r[2]+'</li>').join('')+'</ul></section>'+
+ '<section class="card wide" id="cs-glyph"><h2>進別人的地牢（代碼）要注意</h2><p style="margin:0 0 8px">每個上傳的地牢都有一組 8 碼的「代碼」（Chalice Glyph）。在夢境的儀式祭壇選搜尋地牢，輸入代碼，就能進別人生成好的地牢。玩家常用它去撿固定位置的血之岩或特殊武器。</p><ul class="rw">'+
+ '<li><b>要有 PS Plus</b>分享或下載地牢資料都要連上 PlayStation 的伺服器並有 PS Plus。用 PC 或 shadPS4 模擬器的話，可以改連玩家架的 The Hunter\'s Dream 伺服器，代碼見下面「PC／模擬器用」那區。</li>'+
+ '<li><b>自己要先做過</b>要先自己做過同一種金杯的儀式，連額外儀式也要一樣，才能搜尋、進入那種地牢。例如想進別人的「蘇美魯根源・腐臭」地牢，自己要先做過一次同樣的儀式。做過三種額外儀式都有的根源儀式，就能進那一類的所有根源地牢。短儀式根源聖杯不受這個限制。</li>'+
+ '<li><b>不會再扣材料</b>用搜尋進別人的地牢，不會再消耗儀式材料。</li>'+
+ '<li><b>先看深度和儀式</b>代碼地牢的深度和額外儀式都照原本那個人設定的。深度 5、詛咒（血量減半）或險惡之鐘（會被入侵）的代碼，等級不夠或不想被入侵就先別進。</li>'+
+ '<li><b>合作只算房主的進度</b>找人一起打時，只有房主的進度會存，被召喚的人打完每個首領就會離開。要整個打完，兩個人要輪流當房主。</li>'+
+ '<li><b>小心被刪掉的地牢</b>房主超過一週沒玩、也沒有人持有代碼的地牢，可能被伺服器刪除。在已經被刪的地牢裡直接登出遊戲，可能弄壞存檔，所以結束時先從提燈回夢境再關遊戲。</li>'+
+ '<li><b>找代碼</b>下一段整理了玩家分享、有好東西的代碼。</li></ul></section>'+
+ '<section class="card wide" id="cs-codes"><h2>好東西的地牢代碼 <b>PS4／PS5 '+GLY.length+' 組・PC／模擬器 '+HDG.length+' 組</b></h2>'+
+ '<p style="margin:0 0 10px">代碼分兩區，要看你連的是哪個伺服器：<a href="#cs-psn" data-cs="cs-psn">PS4／PS5（官方 PSN）用</a>、<a href="#cs-pc" data-cs="cs-pc">PC（bbhost）和 shadPS4 模擬器用</a>。</p>'+
+ '<h3 id="cs-psn" style="margin:10px 0 6px">PS4／PS5（官方伺服器 PSN）用</h3>'+
+ '<div class="rwarn"><p class="rwh">用之前先看這三點</p><ul>'+
+ '<li><b>狀態不明：</b>共享表的代碼是 2015、2016 年玩家分享的，血之岩頁的代碼沒寫日期，本站都沒辦法測試。房主很久沒玩、也沒人保存代碼的地牢會被伺服器刪掉，所以有些可能已經失效。</li>'+
+ '<li><b>要先自己做過：</b>要先自己做過同一種根源聖杯的儀式，額外儀式也要一樣，才搜得到；做過三種額外儀式都有的那種根源儀式，就能進那一類的所有根源地牢。險惡聖杯要先自己做過險惡儀式。下面的表有每種聖杯怎麼拿、要什麼材料。</li>'+
+ '<li><b>要有 PS Plus：</b>下載別人的地牢要連線和 PS Plus。這一節的代碼都是 PS4 官方伺服器（PSN）上的。</li></ul></div>'+
+ '<p class="sub" style="margin:10px 0">代碼照 Fextralife 原文抄錄，一個字都沒改。點代碼可以整段選取。輸入時在獵人夢境的儀式祭壇選搜尋地牢，再輸入代碼。</p>'+
+ Object.keys(GCAT).map(c=>'<h3 style="margin:16px 0 6px">'+GCAT[c]+'</h3><div class="tbl"><table class="gly"><thead><tr><th>代碼</th><th>聖杯（深度）與額外儀式</th><th>有什麼</th></tr></thead><tbody>'+
+  GLY.filter(g=>g[0]===c).map(g=>{const r=ROOTC[g[2]];return '<tr><td><code class="glc">'+g[1]+'</code><br><small>狀態未知</small>'+(g[6]?'<br><small class="both">PC 伺服器上也有</small>':'')+'</td><td>'+(r?'<span class="nm">'+r[0]+'</span>（深度 '+r[2]+'）<br><small>'+esc(r[1])+'</small>':'<span class="sub">來源沒寫</span>')+(g[3]?'<br>額外儀式：'+g[3]:'<br><small>沒有額外儀式</small>')+'</td><td>'+esc(g[4])+'<br><small>來源：'+esc(g[5])+'</small></td></tr>'}).join('')+'</tbody></table></div>').join('')+
+ '<h3 style="margin:20px 0 6px">要先自己做過的聖杯：怎麼拿、要什麼材料</h3><div class="tbl"><table><thead><tr><th>聖杯（深度）</th><th>從哪裡拿</th><th>儀式材料</th></tr></thead><tbody>'+
+ [...new Set(GLY.map(g=>g[2]).filter(Boolean))].map(k=>{const r=ROOTC[k];return '<tr><td><span class="nm">'+r[0]+'</span>（深度 '+r[2]+'）<br><small>'+esc(r[1])+'</small></td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'}).join('')+'</tbody></table></div>'+
+ '<p class="sub" style="margin:10px 0 0">額外儀式要多放的材料（Fextralife 金杯頁）：腐臭放賢者手腕或賢者頭髮；腐敗放受傷的內臟或黃色背骨；詛咒放羅蘭的私生子；險惡之鐘放奧秘之霧。數量依聖杯不同。</p>'+
+ '<p class="sub" style="margin:6px 0 0">完整的代碼表：<a href="https://bloodborne.wiki.fextralife.com/Shared_Chalice_Dungeons">Fextralife 共享聖杯地牢</a>、<a href="https://bloodborne.wiki.fextralife.com/Blood+Rock">Fextralife 血之岩頁</a>。</p>'+
+ '<h3 id="cs-pc" style="margin:24px 0 6px">PC（bbhost）和 shadPS4 模擬器用：The Hunter\'s Dream 伺服器</h3>'+
+ '<div class="rwarn"><p class="rwh">這一區只給連 The Hunter\'s Dream 的人用</p><ul>'+
+ '<li><b>是什麼：</b>The Hunter\'s Dream（thehuntersdream.com）是玩家自己架的 Bloodborne 連線伺服器，給 PC 的 bbhost 和 shadPS4 模擬器用，和 PlayStation 不互通。</li>'+
+ '<li><b>代碼來源：</b>下面的代碼抄自網站地牢列表的「裝備、刷素材、血寶石」分類，都是網站整理好、有寫寶物位置的地牢（建立者標 Fixed Seed）。寶物說明是網站上的英文原文，本站翻成中文，沒有實際進去測過。</li>'+
+ '<li><b>避開異常地牢：</b>網站標「Anomaly（異常）」的地牢，頁面寫可能讓遊戲當掉或弄壞存檔，本站全部沒收。</li>'+
+ '<li><b>要先自己做過：</b>規則和 PS4 一樣，要先自己做過同一種聖杯的儀式（額外儀式也要一樣）才進得去。列表有時沒標額外儀式，寫「說明寫」的是從寶物說明裡看到的。</li>'+
+ '<li><b>27.2% 物理寶石：</b>血寶石表最上面 3 組就是。都要做腐臭、腐敗、詛咒三種額外儀式，詛咒會讓你最大血量減半，掉出來的寶石也都帶負面效果。</li>'+
+ '<li><b>假深度地牢：</b>寫「假深度」的，是用深度 1 的蘇美魯根源儀式做出來、裡面卻是更深地牢的地圖和寶物，門檻低，很適合早一點去拿好東西。</li></ul></div>'+
+ Object.keys(HCAT).map(c=>'<h3 style="margin:16px 0 6px">'+HCAT[c]+'</h3><div class="tbl"><table class="gly"><thead><tr><th>代碼</th><th>要先做過的聖杯與額外儀式</th><th>有什麼</th></tr></thead><tbody>'+
+  HDG.filter(g=>g[0]===c).map(g=>{const r=ROOTC[g[2]];return '<tr><td><code class="glc">'+g[1]+'</code></td><td><span class="nm">'+r[0]+'</span>（深度 '+r[2]+'）<br><small>'+esc(r[1])+'</small>'+(g[3]?'<br>額外儀式：'+g[3]:'<br><small>沒有額外儀式</small>')+'</td><td>'+esc(g[4])+'</td></tr>'}).join('')+'</tbody></table></div>').join('')+
+ '<p class="sub" style="margin:10px 0 0">PS4 那區標「PC 伺服器上也有」的 5 組（jrwffkyp、6rxwxu3e、wbgypzky、462yygcg、aecve32n），The Hunter\'s Dream 也收了同一組代碼，PC 和模擬器也能用，所以這裡不重列。</p>'+
+ '<h3 style="margin:20px 0 6px">PC 這區要先做過的聖杯</h3><div class="tbl"><table><thead><tr><th>聖杯（深度）</th><th>從哪裡拿</th><th>儀式材料</th></tr></thead><tbody>'+
+ [...new Set(HDG.map(g=>g[2]))].filter(k=>!GLY.some(x=>x[2]===k)).map(k=>{const r=ROOTC[k];return '<tr><td><span class="nm">'+r[0]+'</span>（深度 '+r[2]+'）<br><small>'+esc(r[1])+'</small></td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'}).join('')+'</tbody></table></div><p class="sub" style="margin:6px 0 0">其他聖杯（蘇美魯根源、伊茲根源等）的取得方式和材料，見上面 PS4 那區的表。</p>'+
+ '<h3 style="margin:20px 0 6px">在 The Hunter\'s Dream 自己找</h3><ol class="steps"><li>打開 <a href="https://thehuntersdream.com/chalice">The Hunter\'s Dream 的地牢列表</a>。</li><li>最右邊的分類選單選 Equipment（裝備）、Farming（刷素材）或 Bloodgems（血寶石），按 Search。</li><li>有寫寶物說明、建立者是 Fixed Seed 的，就是網站整理過的；標 Anomaly 的先別進。</li><li>點進地牢可以看預測的各層首領和地圖。</li></ol></section>'+
+ '<section class="card wide" id="cs-list"><h2>固定金杯的取得順序</h2><div class="tbl"><table><thead><tr><th>金杯</th><th>從哪裡拿到</th><th>打完後</th></tr></thead><tbody>'+
+ CHAL.map(c=>'<tr><td><span class="nm">'+c[0]+'</span><br><small>'+esc(c[1])+'</small></td><td>'+esc(c[2])+'</td><td>'+esc(c[3])+'</td></tr>').join('')+
+ '</tbody></table></div><p class="sub" style="margin:10px 0 0">每層首領與詳細路線本站沒有收錄，請參考 <a href="https://bloodborne.wiki.fextralife.com/Chalice+Dungeon">Fextralife 的聖杯地牢頁</a>。</p></section>'+
+ '<section class="card wide"><div class="src" style="margin:0"><b>來源</b>深度、儀式花費、額外儀式效果、合作與刪除地牢的提醒依 Fextralife 的聖杯地牢頁；PS Plus 和「要先做過同樣儀式」依 Fextralife 的共享聖杯地牢頁；儀式之血(1) 的位置和價格依 Fextralife 的儀式之血頁。金杯取得順序依 game-checklists 與 GamePressure 的金杯清單整理。「險惡」聖杯的商店位置各站寫法不同，本頁不列。</div></section></div>';
+}
+function dreamView(){
+ const li=a=>'<li><span class="nm">'+esc(a[0])+' <small>'+esc(a[1])+'</small></span><br>'+esc(a[2])+'</li>';
+ return '<p class="crumb">據點</p><h1>獵人夢境</h1><p class="en">Hunter\'s Dream</p>'+mapBlock('')+
+ '<div class="grid"><section class="card"><h2>NPC</h2><ul>'+DREAM.npc.map(li).join('')+'</ul></section>'+
+ '<section class="card"><h2>夢境裡的東西</h2><ul>'+DREAM.item.map(li).join('')+'</ul><p style="margin:12px 0 0;color:var(--dim);font-size:14px">墓碑在台階兩側，點左側選單即可依墓碑找提燈。</p></section>'+
+ '<section class="card wide"><h2>三種結局</h2><p style="margin:0 0 10px">打倒梅高的奶媽後夢境會燒起來，但還能用墓碑回各地。和杰爾曼說話選結局才是回不去的那一刻，之後直接進下一輪。找他之前先看<span class="chip" data-go="trophies">全獎盃收集</span>的檢查清單。</p><div class="end">'+DREAM.end.map(e=>'<div><h3>'+e[0]+'</h3><p class="sub" style="margin:0 0 6px">'+esc(e[1])+'</p>'+esc(e[2])+'</div>').join('')+'</div></section>'+
+ '<section class="card wide"><h2>主線必打首領順序</h2><p style="margin:0">'+['gb','tomb','gc','fg','ml','ap','mlm','wnl'].map(chip).join('')+'</p><p class="sub" style="margin:8px 0 0">聖職者野獸其實可選，但打了才能買獵人首領紋章，一般會先打。</p></section></div>';
+}
+
+/* ---------- 3D area maps ---------- */
+/* layouts: l = lamps [x,y,height], x = exits to other areas [x,y,height], lm = landmark blocks [x,y,w,d,height,label]; u = places whose position or height is uncertain */
+const AMAP={
+central:{n:'雅南中部',l:{sick:[90,330,0],cy:[180,240,2],gb:[330,70,4],tomb:[520,250,1]},x:{cw:[610,150,3],fw:[60,385,-1]},
+ lm:[[30,290,130,80,0,'約瑟夫卡診所'],[210,130,130,60,2,'噴泉廣場'],[250,40,190,50,4,'大橋'],[220,300,250,70,-2,'下水道'],[460,205,150,90,1,'墓園']],
+ u:['歐頓墓地的高度：攻略只寫先下到下水道、再走上墓園，實際高低差沒有資料','往禁忌森林的捷徑出口位置（診所後門）只是大概方向']},
+cathedral:{n:'大教堂區（含工坊、廢棄舊工場）',l:{cw:[220,250,3],gc:[420,90,7],aow:[540,330,2]},x:{tomb:[40,300,1],oy:[200,385,-3],fw:[620,170,2],hcl:[620,55,6],lb:[470,20,7],yv:[330,20,7],hn:[70,150,3],hg:[60,385,3],ucw:[620,385,8]},
+ lm:[[160,215,120,70,3,'亞丹小教堂'],[280,120,130,60,5,'圓形廣場'],[370,55,120,60,7,'大教堂'],[470,230,140,60,2,'醫療教會工坊'],[60,110,120,50,3,'墓碑區']],
+ u:['廢棄舊工場的高度：攻略寫要搭升降梯，但沒寫比小教堂高還是低','舊雅南在大教堂區下方，靠升降梯往下，高低差是推估']},
+upper:{n:'大教堂區上層',l:{ucw:[110,280,8],lfg:[340,140,10],aod:[530,250,7]},x:{aow:[40,370,2]},
+ lm:[[170,190,150,80,8,'聖歌團大廳'],[270,90,150,60,10,'孤兒院一帶'],[460,210,140,80,7,'絕望祭壇']],u:['絕望祭壇相對孤兒院的高低']},
+oldy:{n:'舊雅南',l:{oy:[110,90,2],cgc:[500,300,-2],gdb:[300,360,0]},x:{cw:[50,40,6],hg:[150,385,0]},
+ lm:[[160,150,130,60,1,'教堂一帶'],[290,90,130,50,3,'杜拉的鐘樓'],[400,250,160,60,-2,'渴血怪獸']],u:['被抓到監獄的位置只表示「從這一帶被帶走」']},
+hemwick:{n:'漢威克陰森小巷',l:{hcl:[110,110,3],wa:[510,300,0]},x:{gc:[40,50,6],fcc:[610,385,0]},
+ lm:[[140,170,130,55,2,'斷頭推車'],[290,140,120,55,1,'穀倉'],[390,230,140,55,0,'女巫屋']],u:['女巫屋和穀倉的相對位置']},
+woods:{n:'禁忌森林',l:{fw:[120,110,4],fg:[490,280,0]},x:{cw:[40,40,6],byr:[610,330,0],sick:[40,385,-1]},
+ lm:[[200,150,120,55,4,'村子'],[320,190,110,50,2,'風車'],[60,260,140,55,0,'毒水洞穴'],[400,240,130,50,0,'墓地出口']],u:['森林很大、岔路多，這張只畫主線方向','通往診所後門的捷徑方向']},
+byr:{n:'拜爾金沃斯',l:{byr:[130,180,2],ml:[500,280,-2]},x:{fg:[40,240,0]},
+ lm:[[200,110,150,60,2,'學舍'],[390,220,200,100,-2,'月畔湖']],u:['月畔湖其實是掉下陽台後進入的另一個空間，這裡只示意成「更低處」']},
+yahargul:{n:'亞哈古爾（監獄與未見之村）',l:{hg:[120,300,0],yv:[300,100,3],yc:[430,200,4],ap:[560,320,6]},x:{gdb:[40,385,-1],lb2:[620,385,8]},
+ lm:[[60,260,130,60,0,'監獄建築'],[360,160,140,60,4,'亞哈古爾小教堂'],[490,280,130,60,6,'降生廣場']],u:['被抓來的監獄和之後自己走來的村子入口是兩條路，這裡畫在同一張']},
+cainhurst:{n:'該隱赫斯特城堡',l:{fcc:[100,300,0],ls:[330,110,4],vqc:[530,200,6]},x:{wa:[40,385,0]},
+ lm:[[150,200,150,60,1,'大廳與圖書館'],[260,60,150,50,4,'屋頂'],[460,160,140,60,6,'女王房間']],u:['城堡內部樓層的確切高度']},
+lecture:{n:'教學大樓',l:{lb:[150,270,0],lb2:[330,110,4]},x:{gc:[40,340,0],ap:[40,60,4],nf:[620,300,0],nom:[620,60,4]},
+ lm:[[90,230,140,70,0,'一樓'],[270,70,140,70,4,'二樓']],u:['教學大樓是夢境中的空間，靠道具或劇情進出，不是走路接上其他地區']},
+frontier:{n:'噩夢邊境',l:{nf:[100,290,6],ac:[530,110,6]},x:{lb:[40,370,6]},
+ lm:[[200,230,170,70,0,'毒沼'],[260,120,110,50,3,'三岔路'],[380,70,120,50,6,'帕奇的橋']],u:['三岔路到毒沼的高低差','亞彌達拉所在平台的高度']},
+mensis:{n:'曼希斯的夢魘',l:{nom:[100,300,2],mlb:[300,330,0],mlm:[390,150,6],wnl:[570,80,10]},x:{lb2:[40,385,2]},
+ lm:[[150,170,140,60,4,'梅高的城堡'],[300,60,140,50,6,'米寇賴許的迷宮'],[460,140,130,50,8,'城堡上層']],u:['城堡上層各樓的高度','米寇賴許迷宮的位置']},
+nightmare:{n:'獵人的夢魘（DLC）',l:{hn:[90,300,2],ngc:[230,220,1],nc:[320,110,4],ucp:[480,280,3]},x:{cw:[40,385,2],rh:[620,385,2]},
+ lm:[[140,60,170,50,4,'血河'],[360,180,150,60,3,'路德維希一帶'],[170,180,140,50,1,'夢魘大教堂']],u:['夢魘大教堂和路德維希一帶的高低','往研究大廳的出口方向']},
+research:{n:'研究大廳（DLC）',l:{rh:[120,300,2],lwg:[330,120,5],act:[530,220,8]},x:{ngc:[40,385,2],fh:[620,385,8]},
+ lm:[[60,230,150,70,2,'研究大廳'],[260,80,150,50,5,'明樹花園'],[470,180,130,60,8,'星辰鐘塔']],u:['研究大廳內部是螺旋往上的塔，這裡只用三層平台表示']},
+hamlet:{n:'小漁村（DLC）',l:{fh:[100,110,6],lh:[350,240,3],coast:[560,340,0]},x:{act:[40,40,8]},
+ lm:[[60,70,140,60,6,'漁村上方'],[290,200,130,60,3,'燈塔小屋'],[480,300,140,60,0,'海岸']],u:['漁村的高度是依「從上往下走到海邊」推估']}
+};
+const MK={sc:['#5fbf8a','捷徑'],up:['#6aa0e0','電梯'],ld:['#6aa0e0','梯子'],npc:['#c49ae0','NPC'],it:['#e0b860','收集品'],boss:['#ff5a72','首領'],key:['#e08a5f','條件']};
+const mapOf=id=>Object.keys(AMAP).find(k=>AMAP[k].l[id]);
+const ICAT={key:['#ffd34d','關鍵道具'],rune:['#5ad1d1','符文・血寶石'],use:['#8fe07a','道具・消耗品・材料'],gear:['#e07ad1','裝備'],badge:['#b0a0ff','徽章'],drop:['#ff9a5a','首領掉落']};
+const icat=en=>{const t=itypes(en)[0];return 'kcg'.includes(t)?'key':'rj'.includes(t)?'rune':'utm'.includes(t)?'use':t==='b'?'badge':'gear'};
+let m3I=true;
+function m3Items(k,steps){
+ const M=AMAP[k],out=[];let n=0;
+ const find=(id,nm)=>{const key=nm.replace(/[×x]\s*\d+$/,'').replace(/（.*?）/g,'').trim();if(key.length<2)return null;
+  return steps.find(x=>x.a===id&&x.tx.includes(key))||steps.find(x=>x.b===id&&x.tx.includes(key))||null};
+ Object.keys(M.l).forEach(id=>{const d=L[id];
+  d[9].forEach(it=>{n++;out.push({n,nm:it[0],en:it[1],wh:it[2],cat:icat(it[1]),lamp:id,at:find(id,it[0])})});
+  d[8].forEach(b=>{const m=b[3].match(/[^。]*(掉落|得到)[^。]*。?/);if(m){n++;out.push({n,nm:b[0]+'的掉落',en:b[1],wh:m[0],cat:'drop',lamp:id,at:steps.find(x=>x.t==='boss'&&(x.b===id||x.a===id))||null})}});
+ });
+ return out;
+}
+function m3Data(k){
+ const M=AMAP[k],segs=[],steps=[];let n=0;
+ for(const s of Object.keys(RT).sort(bySO)){
+  const [a,b]=s.split('-');if(!M.l[a]&&!M.l[b])continue;
+  const pa=M.l[a]||M.x[a],pb=M.l[b]||M.x[b];if(!pa||!pb)continue;
+  const g={k:s,a,b,pa,pb,dash:DASH.includes(s),part:RT[s][0]==='part',st:[]};
+  if(M.l[a])RT[s][2].filter(x=>MK[x[0]]).forEach(x=>{n++;const o={n,t:x[0],tx:x[1],a,b};g.st.push(o);steps.push(o)});
+  segs.push(g);
+ }
+ return {M,segs,steps,items:m3Items(k,steps)};
+}
+function m3View(k,hl){
+ const {M,segs,steps,items}=m3Data(k),A=AREAS[L[Object.keys(M.l)[0]][2]];
+ const parts=segs.filter(g=>g.part),iest=items.filter(x=>!x.at).length;
+ return '<p class="crumb">總覽</p><h1>3D 區域地圖</h1><p class="en">'+M.n+'：提燈、燈與燈之間的路線，以及沿路的捷徑、電梯、梯子、NPC、收集品和首領</p>'+
+ '<nav class="qidx m3tabs">'+Object.keys(AMAP).map(a=>'<a href="#m3-'+a+'" data-go="m3-'+a+'"'+(a===k?' class="on"':'')+'>'+AMAP[a].n.replace(/（.*）/,'')+'</a>').join('')+'</nav>'+
+ '<div class="warn">這是我依攻略文字和提燈的前後關係自己搭的示意模型，用簡單的方塊和平台表示高低層次和相對位置，<b>不是遊戲實際的地形或比例</b>，也沒有取用或描摹任何人的地圖和模型檔。高度都是推估；查不清楚的地方畫成橘色並加上「?」，下方也逐條列出。</div>'+
+ '<div class="m3wrap"><div class="m3box" id="m3box" data-k="'+k+'" data-hl="'+(hl||'')+'"><div class="m3lab" id="m3lab"></div><p class="m3msg" id="m3msg">正在載入 3D 地圖…</p>'+
+ '<div class="m3ctl"><button type="button" id="m3reset">重設視角</button><button type="button" id="m3side">側視</button><button type="button" id="m3top">俯視</button><button type="button" id="m3exag" aria-pressed="false">誇大高度</button><button type="button" id="m3items" aria-pressed="true">收集品</button></div></div>'+
+ '<p class="m3hint">手機：單指拖曳旋轉、雙指捏合縮放、雙指拖曳平移。電腦：左鍵拖曳旋轉、滾輪縮放、右鍵拖曳平移。點提燈名稱可跳到那盞燈的頁面，點路上的標記看說明。</p>'+
+ '<div class="m3info" id="m3info" aria-live="polite">點地圖上的彩色標記，這裡會顯示說明。</div>'+
+ '<div class="hleg"><span>高度：</span><i></i><span>低（下層）→ 高（上層）。方塊的顏色、柱子長度和後方的高度尺都表示高度，以本區最低處到最高處為準；電梯和梯子是藍色的直柱，上下有箭頭。</span></div><div class="aleg"><span><i style="background:#ff5a72;border-radius:50%"></i>提燈</span><span><i style="background:#8b8496;border-radius:50%"></i>通往其他區域</span>'+['sc','up','npc','it','boss','key'].map(t=>'<span><i class="s-'+t+'" style="background:'+MK[t][0]+'"></i>'+(t==='up'?'電梯／梯子':MK[t][1])+'</span>').join('')+'<span><i class="ln"></i>路線</span><span><i class="ln dsh"></i>特殊移動（被抓走、馬車、傳送）</span><span><i class="ln unc"></i>有部分查不到的路線</span></div></div>'+
+ '<div class="aleg ileg"><span>收集品（菱形，編號前有 ◆）：</span>'+Object.keys(ICAT).map(c=>'<span><i style="background:'+ICAT[c][0]+';transform:rotate(45deg);border-radius:2px"></i>'+ICAT[c][1]+'</span>').join('')+'</div>'+
+ '<div class="grid"><section class="card wide"><h2>收集品與首領掉落 <b>'+items.length+' 個，編號和地圖上的 ◆ 一樣</b></h2>'+(items.length?'<p class="sub" style="margin:0 0 8px">能對上路線步驟的，就畫在那個步驟旁邊；只知道在哪盞燈這一帶的（'+iest+' 個），圍在那盞提燈旁邊，標「位置是估計」。</p><ol class="alist ilist">'+items.map(x=>'<li id="m3i-'+x.n+'"><b style="background:'+ICAT[x.cat][0]+'">◆'+x.n+'</b><span class="ak">'+ICAT[x.cat][1]+'</span><span class="nm">'+esc(x.nm)+'</span> <span class="sub">'+esc(x.en)+'</span><br>'+esc(x.wh)+' <span class="sub">（'+L[x.lamp][0]+(x.at?'，在路線標記 '+x.at.n+' 旁':'，位置是估計')+'）</span></li>').join('')+'</ol>':'<p class="none">這一區沒有列出收集品。</p>')+'</section>'+
+ '<section class="card wide"><h2>沿路標記 <b>'+steps.length+' 個，編號和地圖上一樣</b></h2>'+(steps.length?'<ol class="alist">'+steps.map(x=>'<li id="m3s-'+x.n+'"><b style="background:'+MK[x.t][0]+'">'+x.n+'</b><span class="ak">'+(x.t==='ld'?'梯子':MK[x.t][1])+'</span>'+esc(x.tx)+' <span class="sub">（'+L[x.a][0]+' → '+L[x.b][0]+'）</span></li>').join('')+'</ol>':'<p class="none">這一區沒有標記。</p>')+'</section>'+
+ '<section class="card"><h2>位置不確定的地方</h2><ul>'+M.u.map(t=>'<li>'+esc(t)+'</li>').join('')+parts.map(g=>'<li>'+L[g.a][0]+' → '+L[g.b][0]+'：'+esc(RT[g.k][3]||'部分步驟查不到')+'</li>').join('')+'</ul></section>'+
+ '<section class="card"><h2>對照玩家做的地圖</h2><ul>'+
+ '<li><a href="'+A[1]+'">dsmap.link：'+esc(A[0])+'的 3D 互動地圖</a><br><span class="sub">玩家做的 3D 地圖，地形是從遊戲裡來的，比我的示意模型準確得多。</span></li>'+
+ '<li><a href="'+A[2]+'">Fextralife：'+esc(A[0])+'攻略與地圖</a></li>'+
+ '<li><a href="https://bloodborne.wiki.fextralife.com/Overall+World+Maps">Fextralife：整體世界地圖</a><br><span class="sub">玩家拼的平面總圖。</span></li>'+
+ '<li><a href="https://www.gamesradar.com/meet-the-minecraft-modder-rebuilding-bloodborne-block-by-block">GamesRadar：玩家在 Minecraft 重建雅南</a><br><span class="sub">粉絲做的 3D 重建，適合看氣氛，不是攻略地圖。</span></li></ul></section></div>';
+}
+let T3=null,V3=null,m3X=false;
+function load3(){
+ if(window.THREE)return Promise.resolve();if(T3)return T3;
+ const one=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=()=>{e.remove();j()};document.head.appendChild(e)});
+ const urls=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js'];
+ T3=urls.reduce((p,u)=>p.catch(()=>one(u)),Promise.reject()).then(()=>{if(!window.THREE)throw 0}).catch(e=>{T3=null;throw e});
+ return T3;
+}
+function stop3(){if(!V3)return;cancelAnimationFrame(V3.raf);V3.ro&&V3.ro.disconnect();try{V3.ren.dispose();V3.ren.forceContextLoss()}catch(e){}V3.ren.domElement.remove();V3=null}
+function mount3(){
+ const box=document.getElementById('m3box');if(!box)return;
+ load3().then(()=>{if(box.isConnected)build3(box)}).catch(()=>{if(box.isConnected)$('#m3msg').textContent='3D 引擎載入失敗（可能是網路擋住了）。下方的標記清單和來源連結還是可以用。'});
+}
+function build3(box){
+ stop3();const T=THREE,k=box.dataset.k,hl=box.dataset.hl,{M,segs,items}=m3Data(k),S=m3X?5:2.8;
+ let ren;try{ren=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('#m3msg').textContent='這台裝置的瀏覽器不支援 WebGL，無法顯示 3D。下方的標記清單還是可以用。';return}
+ const mg=$('#m3msg');if(mg)mg.remove();
+ const W=()=>box.clientWidth,H=()=>box.clientHeight;
+ ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));ren.setSize(W(),H());box.prepend(ren.domElement);
+ const sc=new T.Scene();sc.fog=new T.Fog(0x141118,70,150);
+ const cam=new T.PerspectiveCamera(45,W()/H(),0.1,400);
+ sc.add(new T.HemisphereLight(0xd8d0ea,0x1a1520,0.95));const dl=new T.DirectionalLight(0xffe2c4,0.75);dl.position.set(-20,45,25);sc.add(dl);
+ const P=(p,dy)=>new T.Vector3(p[0]/10-32,p[2]*S+(dy||0),p[1]/10-20);
+ const hs=[].concat(Object.values(M.l),Object.values(M.x),M.lm.map(r=>[0,0,r[4]])).map(p=>p[2]),hmin=Math.min(...hs),hmax=Math.max(...hs),g0=hmin*S-1.5;
+ const tn=h=>(h-hmin)/((hmax-hmin)||1),lo=new T.Color(0x24324f),hi=new T.Color(0xc98a4a),hc=h=>lo.clone().lerp(hi,tn(h));
+ const tier=h=>{const t=tn(h);return t>.66?'上層':t>.33?'中層':'下層'};
+ box.dataset.lo=hmin;box.dataset.hi=hmax;
+ const mat=c=>new T.MeshLambertMaterial({color:c});
+ const fl=new T.Mesh(new T.PlaneGeometry(76,52),mat(0x1b1722));fl.rotation.x=-Math.PI/2;fl.position.y=g0;sc.add(fl);
+ const gr=new T.GridHelper(76,38,0x2e2838,0x241f2c);gr.position.y=g0+.02;sc.add(gr);
+ const labs=[],hits=[],lab=$('#m3lab');lab.innerHTML='';
+ const tag=(v,html,cls,go)=>{const e=document.createElement(go?'button':'span');e.className='m3t '+cls;e.innerHTML=html;if(go){e.type='button';e.dataset.go=go}lab.appendChild(e);labs.push([v,e])};
+ M.lm.forEach(r=>{const top=r[4]*S,h=top-g0,b=new T.Mesh(new T.BoxGeometry(r[2]/10,h,r[3]/10),[0,1,2,3,4,5].map(i=>new T.MeshLambertMaterial({color:i===2?hc(r[4]):hc(r[4]).multiplyScalar(i===3?.25:.55)})));b.position.set((r[0]+r[2]/2)/10-32,g0+h/2,(r[1]+r[3]/2)/10-20);sc.add(b);
+  const ed=new T.LineSegments(new T.EdgesGeometry(b.geometry),new T.LineBasicMaterial({color:0x8a8296}));ed.position.copy(b.position);sc.add(ed);
+  tag(new T.Vector3(b.position.x,top+.2,b.position.z),esc(r[5])+'<small>'+tier(r[4])+'・高度 '+r[4]+'</small>','lm')});
+ const pin=(p,col,r)=>{const v=P(p);const base=new T.Mesh(new T.CylinderGeometry(r*1.6,r*1.8,.35,20),mat(0x3a3344));base.position.copy(v);base.position.y+=.17;sc.add(base);
+  const pole=new T.Mesh(new T.CylinderGeometry(.12,.12,Math.max(v.y-g0,.01),8),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.55}));const sh=new T.Mesh(new T.CircleGeometry(r*1.9,24),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.45}));sh.rotation.x=-Math.PI/2;sh.position.set(v.x,g0+.04,v.z);sc.add(sh);pole.position.set(v.x,(v.y+g0)/2,v.z);sc.add(pole);
+  const s=new T.Mesh(new T.SphereGeometry(r,20,14),new T.MeshLambertMaterial({color:col,emissive:col,emissiveIntensity:.45}));s.position.copy(v);s.position.y+=r+.35;sc.add(s);return s};
+ Object.keys(M.l).forEach(id=>{const on=id===hl,s=pin(M.l[id],0xff5a72,on?1:.75);s.userData={go:id};hits.push(s);
+  tag(P(M.l[id],on?2.6:2.2),esc(L[id][0])+'<small>'+tier(M.l[id][2])+'</small>','lp'+(on?' on':''),id)});
+ Object.keys(M.x).forEach(id=>{const s=pin(M.x[id],0x8b8496,.55);s.userData={go:id};hits.push(s);tag(P(M.x[id],1.7),'↗ '+esc(L[id][0]),'ex',id)});
+ const geo={boss:new T.OctahedronGeometry(.62),up:new T.BoxGeometry(.7,1.3,.7),ld:new T.BoxGeometry(.7,1.3,.7),npc:new T.ConeGeometry(.5,1.1,14),it:new T.SphereGeometry(.42,14,10),sc:new T.TorusGeometry(.4,.16,8,18),key:new T.TetrahedronGeometry(.6)};
+ segs.forEach(g=>{
+  const a=P(g.pa,.6),b=P(g.pb,.6),mid=a.clone().add(b).multiplyScalar(.5),d=b.clone().sub(a),off=new T.Vector3(-d.z,0,d.x).normalize().multiplyScalar(d.length()*.12);
+  mid.add(off);mid.y=(a.y+b.y)/2+1+d.length()*.03;
+  const cv=new T.QuadraticBezierCurve3(a,mid,b),col=g.dash?0x9fb0c8:g.part?0xe0a040:0xc8233f;
+  if(g.dash){for(let i=0;i<=24;i++){const m=new T.Mesh(new T.SphereGeometry(.13,8,6),new T.MeshBasicMaterial({color:col}));m.position.copy(cv.getPoint(i/24));sc.add(m)}}
+  else sc.add(new T.Mesh(new T.TubeGeometry(cv,48,.16,8,false),new T.MeshLambertMaterial({color:col,emissive:col,emissiveIntensity:.3})));
+  if(g.part)tag(cv.getPoint(.5).add(new T.Vector3(0,.9,0)),'?','unc');
+  g.st.forEach((x,i)=>{const t=(i+1)/(g.st.length+1),m=new T.Mesh(geo[x.t],new T.MeshLambertMaterial({color:new T.Color(MK[x.t][0]),emissive:new T.Color(MK[x.t][0]),emissiveIntensity:.25}));
+   m.position.copy(cv.getPoint(t));m.position.y+=.9;m.userData={st:x};x.pos=m.position.clone();sc.add(m);
+   if(x.t==='up'||x.t==='ld'){const ya=Math.min(a.y,b.y),yb=Math.max(a.y,b.y),y0=yb-ya<1.5?m.position.y-2.5:ya-.6,y1=yb-ya<1.5?m.position.y+2.5:yb+.6,c=new T.Color(MK[x.t][0]);
+    const bar=new T.Mesh(new T.CylinderGeometry(.22,.22,y1-y0,10),new T.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:.4}));bar.position.set(m.position.x,(y0+y1)/2,m.position.z);sc.add(bar);
+    [[y1,1],[y0,-1]].forEach(([y,s1])=>{const cn=new T.Mesh(new T.ConeGeometry(.5,.8,12),new T.MeshLambertMaterial({color:c}));cn.position.set(m.position.x,y+s1*.4,m.position.z);if(s1<0)cn.rotation.x=Math.PI;sc.add(cn)})}hits.push(m);tag(m.position.clone().add(new T.Vector3(0,.95,0)),String(x.n),'num')});
+ });
+ if(m3I){const ig=new T.OctahedronGeometry(.42),ring=new T.RingGeometry(.55,.7,4),cnt={};
+  items.forEach(x=>{let v;
+   if(x.at&&x.at.pos){const c=cnt['s'+x.at.n]=(cnt['s'+x.at.n]||0)+1;v=x.at.pos.clone().add(new T.Vector3(1.1*c,.4+.5*(c-1),.6))}
+   else{const ls=items.filter(y=>!y.at&&y.lamp===x.lamp),i=ls.indexOf(x),a=i/ls.length*Math.PI*2+.4,r=2.6+(i%2)*1.1;v=P(M.l[x.lamp]).add(new T.Vector3(Math.cos(a)*r,1.6,Math.sin(a)*r))}
+   const c=new T.Color(ICAT[x.cat][0]),m=new T.Mesh(ig,new T.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:.4}));m.scale.y=1.5;m.position.copy(v);m.userData={it:x};sc.add(m);hits.push(m);
+   if(!x.at){const rg=new T.Mesh(ring,new T.MeshBasicMaterial({color:c,transparent:true,opacity:.6,side:T.DoubleSide}));rg.rotation.x=-Math.PI/2;rg.position.set(v.x,v.y-.75,v.z);sc.add(rg)}
+   tag(v.clone().add(new T.Vector3(0,.95,0)),'◆'+x.n+(x.at?'':'?'),'itn');labs[labs.length-1][1].style.background=ICAT[x.cat][0]})}
+ {const rx=33,rz=-23,top=hmax*S;const rod=new T.Mesh(new T.CylinderGeometry(.12,.12,top-g0,8),new T.MeshBasicMaterial({color:0xebe5d8}));rod.position.set(rx,(top+g0)/2,rz);sc.add(rod);
+  for(let h=Math.ceil(hmin);h<=hmax;h++){const tk=new T.Mesh(new T.BoxGeometry(1.4,.12,.12),new T.MeshBasicMaterial({color:hc(h)}));tk.position.set(rx+.7,h*S,rz);sc.add(tk);
+   if((h-Math.ceil(hmin))%2===0||h===Math.floor(hmax))tag(new T.Vector3(rx+2.2,h*S,rz),'高度 '+h,'rl')}
+  tag(new T.Vector3(rx,top+1.4,rz),'高度尺','rl')}
+ /* camera: own orbit controls (mouse, wheel, touch) */
+ const C={th:-.62,ph:1.12,r:Math.min(120,62*Math.max(1,1.5/(W()/H()))),t:new T.Vector3(0,(g0+4)/2,0)};const home={...C,t:C.t.clone()};
+ const place=()=>{C.ph=Math.min(Math.max(C.ph,.08),1.45);C.r=Math.min(Math.max(C.r,12),130);cam.position.set(C.t.x+C.r*Math.sin(C.ph)*Math.sin(C.th),C.t.y+C.r*Math.cos(C.ph),C.t.z+C.r*Math.sin(C.ph)*Math.cos(C.th));cam.lookAt(C.t)};
+ const pan=(dx,dy)=>{const f=C.r/H()*1.1,rt=new T.Vector3(Math.cos(C.th),0,-Math.sin(C.th)),fw=new T.Vector3(-Math.sin(C.th),0,-Math.cos(C.th));C.t.addScaledVector(rt,-dx*f).addScaledVector(fw,dy*f)};
+ const el=ren.domElement,pt=new Map();let mode='',moved=0,pinch=0,mid0=null;
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);moved=0;mode=pt.size>1?'two':(e.button===2||e.shiftKey?'pan':'rot');
+  if(pt.size===2){const[p,q]=[...pt.values()];pinch=Math.hypot(p[0]-q[0],p[1]-q[1]);mid0=[(p[0]+q[0])/2,(p[1]+q[1])/2]}});
+ el.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
+  if(mode==='two'&&pt.size===2){const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(pinch)C.r*=pinch/d;pinch=d;pan(m[0]-mid0[0],m[1]-mid0[1]);mid0=m}
+  else if(mode==='pan')pan(dx,dy);else if(mode==='rot'){C.th-=dx*.008;C.ph-=dy*.008}place()});
+ const up=e=>{const was=pt.has(e.pointerId);pt.delete(e.pointerId);if(pt.size===1&&mode==='two'){mode='rot';pinch=0}if(!pt.size)mode='';
+  if(was&&e.type==='pointerup'&&moved<8&&!pt.size)pick(e)};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('wheel',e=>{e.preventDefault();C.r*=Math.exp(e.deltaY*.0012);place()},{passive:false});
+ const rc=new T.Raycaster();
+ function pick(e){const r=el.getBoundingClientRect();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);
+  const h=rc.intersectObjects(hits)[0];if(!h)return;const u=h.object.userData;if(u.go){go(u.go);return}
+  if(u.it){const x=u.it;$('#m3info').innerHTML='<b style="background:'+ICAT[x.cat][0]+'">◆'+x.n+'</b><span class="ak">'+ICAT[x.cat][1]+'</span><span class="nm">'+esc(x.nm)+'</span> <span class="sub">'+esc(x.en)+'</span><br>'+esc(x.wh)+'<br><span class="sub">'+(x.at?'畫在路線標記 '+x.at.n+' 旁邊。':'來源只說在這盞燈這一帶，地圖上的位置是估計。')+'</span> '+chip(x.lamp);return}
+  const x=u.st;$('#m3info').innerHTML='<b style="background:'+MK[x.t][0]+'">'+x.n+'</b><span class="ak">'+(x.t==='ld'?'梯子':MK[x.t][1])+'</span>'+esc(x.tx)+'<br><span class="sub">路段：</span>'+chip(x.a)+'<span class="arr">→</span>'+chip(x.b)}
+ $('#m3reset').onclick=()=>{Object.assign(C,{...home,t:home.t.clone()});place()};
+ $('#m3top').onclick=()=>{C.ph=.08;C.th=0;place()};
+ $('#m3side').onclick=()=>{C.ph=1.42;place()};
+ const ex=$('#m3exag');ex.setAttribute('aria-pressed',m3X);ex.classList.toggle('on',m3X);ex.onclick=()=>{m3X=!m3X;build3(box)};
+ const ib=$('#m3items');ib.setAttribute('aria-pressed',m3I);ib.classList.toggle('on',m3I);ib.textContent=m3I?'隱藏收集品':'顯示收集品';ib.onclick=()=>{m3I=!m3I;build3(box)};
+ const v=new T.Vector3();
+ function frame(){if(!box.isConnected){stop3();return}
+  ren.render(sc,cam);const w=W(),h=H();
+  for(const[p,e]of labs){v.copy(p).project(cam);const vis=v.z<1&&v.x>-1.1&&v.x<1.1&&v.y>-1.1&&v.y<1.1;e.style.display=vis?'':'none';if(vis)e.style.transform='translate('+((v.x+1)/2*w).toFixed(1)+'px,'+((1-v.y)/2*h).toFixed(1)+'px) translate(-50%,-50%)'}
+  V3.raf=requestAnimationFrame(frame)}
+ V3={ren,raf:0};
+ V3.ro=new ResizeObserver(()=>{ren.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()});V3.ro.observe(box);
+ place();frame();
+}
+function m3Card(id){const k=mapOf(id);return k?'<section class="card wide m3card"><h2>3D 區域地圖 <b>'+AMAP[k].n+'</b></h2><p style="margin:0 0 10px">可以旋轉、縮放的 3D 示意模型，看這一區的高低層次、路線，以及沿路的捷徑、電梯、NPC 和收集品。</p><button type="button" class="m3go" data-go="m3-'+k+'">打開 3D 地圖</button></section>':''}
+
+/* ---------- router ---------- */
+let cur='';
+function go(id,push){
+ stop3();const prev=cur;
+ if(id==='maps3d')id='m3-'+(mapOf(prev)||'central');
+ const m3k=/^m3-/.test(id)&&AMAP[id.slice(3)]?id.slice(3):'';
+ const qk=/^q-/.test(id)&&QUESTS.some(q=>'q-'+q.k===id)?id:'';
+ if(!(id in L)&&id!=='quests'&&id!=='dream'&&id!=='chalice'&&id!=='upgrade'&&id!=='trophies'&&id!=='route'&&id!=='routes'&&!qk&&!m3k)id='cy';
+ cur=id;
+ const isQ=id==='quests'||!!qk;
+ $('#view').innerHTML=isQ?questView():id==='dream'?dreamView():id==='chalice'?chaliceView():id==='upgrade'?upgradeView():id==='trophies'?trophyView():id==='route'?routeView():id==='routes'?routesView():m3k?m3View(m3k,AMAP[m3k].l[prev]?prev:''):lampView(id);
+ if(m3k)mount3();
+ tree(id);
+ document.querySelectorAll('#navtop button').forEach(b=>b.classList.toggle('on',b.dataset.go===(isQ?'quests':m3k?'maps3d':id)));
+ $('#bartitle').textContent=m3k?'3D 區域地圖':isQ?'NPC 支線一覽':id==='route'?'最佳 NPC 選擇路線':id==='routes'?'燈與燈之間的路線':id==='upgrade'?'武器強化與攻擊力':id==='trophies'?'全獎盃收集':id==='chalice'?'聖杯地牢':id==='dream'?'獵人夢境':L[id][0];
+ document.title=(id in L?L[id][0]+' | ':'')+'血源詛咒提燈攻略';
+ st.set('bb-last',id);
+ if(push!==false&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ closeMenu();
+ const t=qk&&document.getElementById(qk);
+ if(t&&t.scrollIntoView)t.scrollIntoView();else window.scrollTo(0,0);
+}
+function closeMenu(){$('#app').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-go]');
+ const rt=e.target.closest('[data-rt]');
+ if(rt){e.preventDefault();const s=document.getElementById('rt-'+rt.dataset.rt);if(s&&s.scrollIntoView)s.scrollIntoView({behavior:'smooth'});return}
+ const md=e.target.closest('[data-mode]');
+ if(md){mode=md.dataset.mode;st.set('bb-mode',mode);ORDER=mode==='hs'?HORDER:PORDER;go(cur,false);return}
+ const cs=e.target.closest('[data-cs]');
+ if(cs){e.preventDefault();const s4=document.getElementById(cs.dataset.cs);if(s4&&s4.scrollIntoView)s4.scrollIntoView({behavior:'smooth'});return}
+ const pl=e.target.closest('[data-pl]');
+ if(pl){e.preventDefault();const s2=document.getElementById('pl-'+pl.dataset.pl);if(s2&&s2.scrollIntoView)s2.scrollIntoView({behavior:'smooth'});return}
+ if(t){e.preventDefault();const ri=t.dataset.rti;go(t.dataset.go);if(ri!=null){const s3=document.getElementById('rt-'+ri);if(s3&&s3.scrollIntoView)s3.scrollIntoView()}return}
+ if(e.target.id==='menu'){const o=$('#app').classList.toggle('open');e.target.setAttribute('aria-expanded',o)}
+ if(e.target.id==='scrim')closeMenu();
+});
+document.addEventListener('change',e=>{
+ const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+ e.target.checked?got.add(k):got.delete(k);st.set('bb-got',[...got]);
+ e.target.closest('li').classList.toggle('got',e.target.checked);
+});
+$('#q').addEventListener('input',()=>tree(cur));
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur)go(h,false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+go(location.hash.slice(1)||st.get('bb-last','cy'),false);
+}
+</script>
+</body>
+</html>
