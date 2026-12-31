@@ -11,6 +11,6 @@ Bloodborne（血源詛咒）非官方繁體中文攻略，單一 HTML 頁面，�
 - 武器強化與攻擊力
 - 全獎盃收集（可勾選，進度存在瀏覽器裡）
 
-資料來源：Fextralife Bloodborne Wiki、Gamer Guides、PowerPyx、GamePressure、Exophase、The Hunter's Dream 等，頁面中各段落都有標註。地圖與圖示皆為原創，不轉載遊戲或其他網站的圖片。
+資料來源：Fextralife Bloodborne Wiki、Gamer Guides、PowerPyx、GamePressure、Exophase、The Hunter's Dream 等，頁面中各段落都有標註。地圖與示意圖皆為原創。收集品圖片是瀏覽時直接從 Fextralife Bloodborne Wiki 載入（儲存庫裡不存任何遊戲圖片），版權屬遊戲版權方與原網站。
 
 本專案與 Sony Interactive Entertainment、FromSoftware 無關。Bloodborne 是其各自擁有者的商標。
